@@ -22,7 +22,7 @@ test("floors: 11 floors with drawn shapes and nodes", async () => {
   assert.ok(f.some((x) => x.buildingId === "MECH"));
   assert.ok(f.every((x) => x.shapes.length >= 5 && x.nodes.length >= 5));
   for (const id of ["ECG", "EC1", "EC2", "MC1", "MC2"]) {
-    assert.ok(f.find((x) => x.id === id)?.mapImage?.startsWith("/maps/"), `${id} photo plan`);
+    assert.ok(f.find((floor) => floor.id === id)?.mapImage?.startsWith("/maps/"), `${id} supplied map image`);
   }
   assert.ok(f.flatMap((x) => x.shapes).some((s) => Array.isArray(s.pts)), "polygons come back as arrays");
 });
@@ -87,6 +87,8 @@ test("ECE and Mechanical cross-building routing and outdoor map", async () => {
   assert.equal(outdoor.geographicAlignment, "pending-survey");
   assert.equal(outdoor.mapImage, "/maps/campus-overview.jpeg");
   assert.deepEqual([outdoor.width, outdoor.height], [1026, 768]);
+  assert.ok(!outdoor.shapes, "campus map uses the original image, not footprint boxes");
+  assert.ok(outdoor.nodes.some((node) => node.id === "O_ADMIN" && node.y === 390));
   assert.ok(outdoor.nodes.some((n) => n.id === "O_GATE1"));
   assert.ok(outdoor.entrances.length >= 3);
   const routes = [

@@ -40,7 +40,7 @@
       "kind": "junction",
       "name": "Main Circular Junction",
       "x": 500,
-      "y": 520,
+      "y": 500,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -51,7 +51,7 @@
       "kind": "junction",
       "name": "East Pedestrian Junction",
       "x": 650,
-      "y": 540,
+      "y": 520,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -128,7 +128,7 @@
       "kind": "building",
       "name": "Admin Block",
       "x": 500,
-      "y": 550,
+      "y": 390,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -138,7 +138,7 @@
       "id": "O_ECE",
       "kind": "building",
       "name": "ECE and Communication Department",
-      "x": 300,
+      "x": 330,
       "y": 440,
       "latitude": null,
       "longitude": null,
@@ -149,8 +149,8 @@
       "id": "O_MECH",
       "kind": "building",
       "name": "Civil and Mechanical Department",
-      "x": 245,
-      "y": 304,
+      "x": 230,
+      "y": 330,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -160,7 +160,7 @@
       "id": "O_LIBRARY",
       "kind": "facility",
       "name": "Library and MDAA",
-      "x": 738,
+      "x": 650,
       "y": 150,
       "latitude": null,
       "longitude": null,
@@ -171,8 +171,8 @@
       "id": "O_CANTEEN",
       "kind": "facility",
       "name": "Canteen",
-      "x": 730,
-      "y": 485,
+      "x": 685,
+      "y": 410,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -183,7 +183,7 @@
       "kind": "facility",
       "name": "Temple",
       "x": 400,
-      "y": 557,
+      "y": 532,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -194,7 +194,7 @@
       "kind": "facility",
       "name": "Hostel",
       "x": 952,
-      "y": 72,
+      "y": 100,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -204,7 +204,7 @@
       "id": "O_NIRAMAYA",
       "kind": "facility",
       "name": "Niramaya",
-      "x": 210,
+      "x": 310,
       "y": 142,
       "latitude": null,
       "longitude": null,
@@ -216,7 +216,7 @@
       "kind": "facility",
       "name": "Workshop",
       "x": 493,
-      "y": 34,
+      "y": 65,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -227,7 +227,7 @@
       "kind": "facility",
       "name": "Power House",
       "x": 332,
-      "y": 50,
+      "y": 78,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -237,7 +237,7 @@
       "id": "O_PARKING",
       "kind": "facility",
       "name": "Two Wheeler Parking",
-      "x": 163,
+      "x": 268,
       "y": 660,
       "latitude": null,
       "longitude": null,
@@ -251,176 +251,154 @@
       "toId": "O_G1R",
       "distance": 10.6,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_G1R",
       "toId": "O_J1",
-      "distance": 22.2,
+      "distance": 23.6,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_J1",
       "toId": "O_J3",
       "distance": 18.2,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_J3",
       "toId": "O_G2R",
-      "distance": 10.5,
+      "distance": 12.8,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_G2R",
       "toId": "O_GATE2",
       "distance": 10.5,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_J1",
       "toId": "O_ADMIN",
-      "distance": 3.6,
+      "distance": 13.2,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_ADMIN",
       "toId": "O_J2",
-      "distance": 34.7,
+      "distance": 23.7,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_J2",
       "toId": "O_NW",
       "distance": 18,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_NW",
       "toId": "O_NORTH",
       "distance": 18,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_NORTH",
       "toId": "O_NE",
       "distance": 23,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_NE",
       "toId": "O_EAST",
       "distance": 16.8,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_EAST",
       "toId": "O_J1",
-      "distance": 32.2,
+      "distance": 30.6,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_J2",
       "toId": "O_MECH",
-      "distance": 8.6,
+      "distance": 9.8,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_J2",
       "toId": "O_ECE",
-      "distance": 13.3,
+      "distance": 13.4,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_NORTH",
       "toId": "O_WORKSHOP",
-      "distance": 11,
+      "distance": 7.2,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_NW",
       "toId": "O_NIRAMAYA",
-      "distance": 19.5,
+      "distance": 8.8,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_NW",
       "toId": "O_POWER",
-      "distance": 17.3,
+      "distance": 14,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_NE",
       "toId": "O_LIBRARY",
-      "distance": 8.5,
+      "distance": 6,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_EAST",
       "toId": "O_CANTEEN",
-      "distance": 19.2,
+      "distance": 9.6,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_J1",
       "toId": "O_TEMPLE",
-      "distance": 12.8,
+      "distance": 12.6,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_G2R",
       "toId": "O_HOSTEL",
-      "distance": 74.5,
+      "distance": 71.5,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     },
     {
       "fromId": "O_G1R",
       "toId": "O_PARKING",
-      "distance": 22.6,
+      "distance": 10.5,
       "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
+      "accessible": true
     }
   ],
   "entrances": [
@@ -452,7 +430,7 @@
       "verificationStatus": "provisional"
     }
   ],
-  "mapImage": "/maps/campus-overview.jpeg",
   "width": 1026,
-  "height": 768
+  "height": 768,
+  "mapImage": "/maps/campus-overview.jpeg"
 }

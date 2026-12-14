@@ -43,7 +43,7 @@ try {
       edges: campusGraph.edges,
     },
     "meta.json": {
-      mode: "read-only-demo",
+      mode: "static-site",
       generatedAt: new Date().toISOString(),
       gpsAlignment: "pending-survey",
       wifiPositioning: "disabled-without-database-and-physical-calibration",

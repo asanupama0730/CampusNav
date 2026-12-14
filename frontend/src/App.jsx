@@ -6,7 +6,6 @@ import CampusMaps from "./pages/CampusMaps";
 import QrScanner from "./components/QrScanner";
 import { DEMO_MODE, getFloors, getOutdoorMap, listPlaces, search } from "./services/api";
 import { useCurrentLocation } from "./hooks/useCurrentLocation";
-import DemoBanner from "./components/DemoBanner";
 
 /**
  * home | faculty | navigate | maps. "From" follows the detected location (QR, beacon, GPS)
@@ -52,7 +51,7 @@ export default function App() {
   const onScanned = async (text) => { setScan(false); setManual(false); await loc.fromQr(text); };
 
   if (loadError) return (
-    <div className="fullstate"><h1>Map data didn’t load</h1><p>{DEMO_MODE ? "The static demonstration data could not be loaded. Try again." : "Check your connection (or that the backend is running) and try again."}</p>
+    <div className="fullstate"><h1>Map data didn’t load</h1><p>{DEMO_MODE ? "Campus map data could not be loaded. Try again." : "Check your connection (or that the backend is running) and try again."}</p>
       <button className="btn" onClick={load}>Reload maps</button></div>
   );
   if (!floors && view !== "maps") return <div className="fullstate"><span className="spinner" /><p>Loading floor maps…</p></div>;

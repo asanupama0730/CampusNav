@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Icon from "../components/Icon";
 import AppHeader from "../components/AppHeader";
 import { listFaculty } from "../services/api";
-import DemoBanner from "../components/DemoBanner";
+import MapStatusBanner from "../components/MapStatusBanner";
 
 export default function Faculty({ demoMode, onBack, onPick }) {
   const [list, setList] = useState(null);
@@ -17,7 +17,7 @@ export default function Faculty({ demoMode, onBack, onPick }) {
   return (
     <>
       <AppHeader left={<button className="icon-btn icon-btn--soft" onClick={onBack} aria-label="Back"><Icon name="back" /></button>} />
-      {demoMode && <DemoBanner />}
+      {demoMode && <MapStatusBanner />}
       <main className="page">
         <h1 className="page__title">Leadership & staff rooms</h1>
         <label className="search__field search__field--solo">

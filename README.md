@@ -1,6 +1,6 @@
 # CampusNav
 
-CampusNav is a React/Vite website with an Express API and MySQL map data for SMVITM. It preserves the existing Admin Block map and adds the supplied campus, ECE, and Civil/Mechanical photo plans to the existing searchable routing experience.
+CampusNav is a React/Vite website with an Express API and MySQL map data for SMVITM. It preserves the existing Admin Block map and displays the supplied campus, ECE, and Civil/Mechanical images without box overlays. Digitized geometry continues to power searchable routing.
 
 ## Status and limitations
 
@@ -8,7 +8,7 @@ CampusNav is a React/Vite website with an Express API and MySQL map data for SMV
 - Indoor Wi-Fi positioning needs real BSSID/RSSI fingerprints collected with the Android companion. It reports an uncalibrated or unknown result until there is sufficient real data.
 - The ECE and Civil/Mechanical floor drawings, doors, stairs, and cross-floor paths require physical verification. Do not treat simulated route preview as live tracking.
 - Browser GPS requires HTTPS (localhost is allowed). Android Wi-Fi scanning requires a compatible Android phone and a reachable HTTPS API.
-- The public read-only demonstration is available at [https://frontend-dusky-two-27.vercel.app](https://frontend-dusky-two-27.vercel.app). It serves a static campus-data snapshot without a hosted backend or database.
+- The public site is available at [https://frontend-dusky-two-27.vercel.app](https://frontend-dusky-two-27.vercel.app). It serves a static campus-data snapshot without a hosted backend or database.
 - In the public demo, browser GPS readings are not snapped to the schematic map; indoor Wi-Fi positioning, survey/calibration writes, and admin operations are disabled. The survey URLs display an explanatory notice.
 
 See [docs/IMPLEMENTATION_PROGRESS.md](./docs/IMPLEMENTATION_PROGRESS.md), [docs/CAMPUS_CALIBRATION.md](./docs/CAMPUS_CALIBRATION.md), and [docs/ANDROID_COMPANION.md](./docs/ANDROID_COMPANION.md) for the current verification state and field procedures.
@@ -46,7 +46,7 @@ npm run db:init
 npm run db:migrate
 ```
 
-For an existing database, do not run `db:init`. Review `backend/scripts/migrate-db.js` and back up the database before running `npm run db:migrate`. The migration preserves Admin Block records and refreshes the provisional campus paths and mapped ECE/Civil/Mechanical floor geometry. Afterward, refresh the read-only website snapshot with `npm --prefix backend run demo:export`.
+For an existing database, do not run `db:init`. Review `backend/scripts/migrate-db.js` and back up the database before running `npm run db:migrate`. The migration preserves Admin Block data and refreshes the supplied ECE/Civil/Mechanical plan images, their routing geometry, and provisional campus paths. Afterward, refresh the static website snapshot with `npm --prefix backend run demo:export`.
 
 Run tests and a production frontend build:
 
@@ -103,9 +103,9 @@ Pop-Location
 
 The APK output is `android-wifi-scanner\app\build\outputs\apk\debug\app-debug.apk`. The scanner is not considered device-tested until installed on a physical Android phone and connected to the deployed HTTPS API. See [docs/ANDROID_COMPANION.md](./docs/ANDROID_COMPANION.md).
 
-## Static Vercel demo and presentation QR
+## Static Vercel site and presentation QR
 
-The public site is hosted on the Vercel Hobby plan at [https://frontend-dusky-two-27.vercel.app](https://frontend-dusky-two-27.vercel.app). This is a static, read-only demonstration: no Railway service, hosted MySQL database, backend API, or paid hosting resource was provisioned. The frontend uses the snapshot in `frontend/public/demo-data/` and computes shortest routes in the browser.
+The public site is hosted on the Vercel Hobby plan at [https://frontend-dusky-two-27.vercel.app](https://frontend-dusky-two-27.vercel.app). It is a static site: no Railway service or hosted MySQL database/API is provisioned. The frontend uses the snapshot in `frontend/public/demo-data/` and computes shortest routes in the browser.
 
 The existing Vercel project is named `frontend` and remains linked locally under `frontend\.vercel`; do not create or link a second project. GitHub auto-deploy integration is not connected because Vercel could not access `asanupama0730/CampusNav`. After granting Vercel's GitHub App access to that repository, retry from the `frontend` directory with `vercel git connect https://github.com/asanupama0730/CampusNav.git`.
 

@@ -2,7 +2,7 @@ import * as demo from "./demo.js";
 
 /**
  * Local development uses the MySQL API. A production build without VITE_API_URL
- * uses the read-only static demonstration data instead.
+ * uses the static campus-data snapshot instead.
  */
 const API = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 export const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true" || (import.meta.env.PROD && !API);

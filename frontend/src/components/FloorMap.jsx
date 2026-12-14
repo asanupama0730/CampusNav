@@ -111,7 +111,7 @@ export default function FloorMap({ floor, segment, startNode, youNode, destNode,
         onPointerDown={down} onPointerUp={up} onPointerCancel={up} onPointerMove={move} onWheel={(e) => zoom(e.deltaY < 0 ? 1.12 : 0.89)}>
         <g transform={`translate(${v.x} ${v.y}) scale(${v.k})`}>
           {floor.mapImage && <image href={floor.mapImage} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />}
-          {floor.shapes.map((s, i) => {
+          {!floor.mapImage && floor.shapes.map((s, i) => {
             const cls = `shape shape--${s.type}${s.roomId && s.roomId === destRoomId ? " is-dest" : ""}`;
             const geo = s.pts ? <polygon className={cls} points={s.pts.map((p) => p.join(",")).join(" ")} />
               : s.d ? <path className={cls} d={s.d} />

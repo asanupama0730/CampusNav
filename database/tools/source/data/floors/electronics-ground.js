@@ -2,8 +2,12 @@
 export default {
   id: "EC_G", name: "Ground floor", short: "G", building: "Electronics & Communication",
   dept: "Electronics & Communication", w: 1164, h: 768, fs: 16, mpu: 0.08,
-  mapImage: "/maps/electronics-ground-floor.jpeg", roomPrefix: "EC",
+  mapImage: "/maps/electronics-ground-floor.jpeg",
+  roomPrefix: "EC",
   shapes: [
+    ["hall","Central Hall",[[380,170],[760,170],[760,335],[380,335]],570,250],
+    ["corridor","West Corridor",[[280,275],[360,275],[360,560],[280,560]],320,420],
+    ["corridor","East Corridor",[[760,270],[850,270],[850,570],[760,570]],805,420],
     ["room","B001",[[0,502],[150,500],[165,620],[112,690],[0,650]],80,590,"B001"],
     ["room","B002",[[118,214],[315,260],[260,408],[72,370]],195,315,"B002"],
     ["room","Embedded System Lab",[[238,375],[430,430],[360,602],[190,568]],310,485,"EMBED"],

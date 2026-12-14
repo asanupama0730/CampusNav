@@ -2,8 +2,11 @@
 export default {
   id: "CM_F2", name: "Second floor", short: "2", building: "Civil & Mechanical",
   dept: "Civil & Mechanical", w: 768, h: 1164, fs: 17, mpu: 0.08,
-  mapImage: "/maps/civil-mechanical-second-floor.jpeg", roomPrefix: "CM",
+  mapImage: "/maps/civil-mechanical-second-floor.jpeg",
+  roomPrefix: "CM",
   shapes: [
+    ["hall","Central Hall",[[320,330],[520,360],[570,455],[535,610],[500,830],[340,800],[405,585],[350,500]],445,565],
+    ["corridor","Lower Corridor",[[300,700],[520,735],[555,850],[500,900],[325,850]],430,810],
     ["room","Chemistry Lab",[[120,18],[450,88],[390,250],[78,175]],276,132,"CHEM"],
     ["room","Design Lab",[[55,190],[330,260],[263,448],[18,365]],164,318,"DESIGN"],
     ["room","C204",[[18,820],[160,778],[232,986],[90,1038]],120,908,"C204"],

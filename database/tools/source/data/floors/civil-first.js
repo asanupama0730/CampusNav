@@ -2,8 +2,11 @@
 export default {
   id: "CM_F1", name: "First floor", short: "1", building: "Civil & Mechanical",
   dept: "Civil & Mechanical", w: 1026, h: 768, fs: 16, mpu: 0.08,
-  mapImage: "/maps/civil-mechanical-first-floor.jpeg", roomPrefix: "CM",
+  mapImage: "/maps/civil-mechanical-first-floor.jpeg",
+  roomPrefix: "CM",
   shapes: [
+    ["corridor","North Corridor",[[345,185],[755,185],[755,285],[345,285]],550,230],
+    ["hall","Central Hall",[[450,270],[560,270],[560,410],[610,520],[760,455],[790,500],[565,590],[450,430]],520,425],
     ["room","C107",[[172,20],[348,22],[348,78],[172,78]],260,48,"C107"],
     ["room","C106",[[170,80],[348,80],[348,138],[170,138]],260,108,"C106"],
     ["room","Staff Room 2",[[154,140],[340,145],[340,325],[154,320]],246,230,"STAFF2"],

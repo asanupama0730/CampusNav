@@ -40,24 +40,21 @@
       "name": "ECE Ground floor",
       "short": "G",
       "buildingId": "ECE",
-      "verificationStatus": "provisional",
-      "mapImage": "/maps/electronics-ground-floor.jpeg"
+      "verificationStatus": "provisional"
     },
     {
       "id": "EC1",
       "name": "ECE First floor",
       "short": "1",
       "buildingId": "ECE",
-      "verificationStatus": "provisional",
-      "mapImage": "/maps/electronics-first-floor.jpeg"
+      "verificationStatus": "provisional"
     },
     {
       "id": "EC2",
       "name": "ECE Second floor",
       "short": "2",
       "buildingId": "ECE",
-      "verificationStatus": "provisional",
-      "mapImage": "/maps/electronics-second-floor.jpeg"
+      "verificationStatus": "provisional"
     },
     {
       "id": "MCG",
@@ -71,16 +68,14 @@
       "name": "Civil and Mechanical First floor",
       "short": "1",
       "buildingId": "MECH",
-      "verificationStatus": "provisional",
-      "mapImage": "/maps/civil-mechanical-first-floor.jpeg"
+      "verificationStatus": "provisional"
     },
     {
       "id": "MC2",
       "name": "Civil and Mechanical Second floor",
       "short": "2",
       "buildingId": "MECH",
-      "verificationStatus": "provisional",
-      "mapImage": "/maps/civil-mechanical-second-floor.jpeg"
+      "verificationStatus": "provisional"
     }
   ],
   "nodes": [
@@ -2495,7 +2490,7 @@
       "floorId": null,
       "buildingId": "ADMIN",
       "x": 500,
-      "y": 550,
+      "y": 390,
       "name": "Admin Block",
       "kind": "building",
       "via": "Admin Block"
@@ -4502,155 +4497,155 @@
     {
       "from": "O_GATE1",
       "to": "O_G1R",
-      "type": "pedestrian",
       "distance": 10.6,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_G1R",
       "to": "O_J1",
-      "type": "pedestrian",
       "distance": 22.2,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_J1",
       "to": "O_J3",
-      "type": "pedestrian",
       "distance": 18.2,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_J3",
       "to": "O_G2R",
-      "type": "pedestrian",
       "distance": 10.5,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_G2R",
       "to": "O_GATE2",
-      "type": "pedestrian",
       "distance": 10.5,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_J1",
       "to": "O_ADMIN",
+      "distance": 15.6,
       "type": "pedestrian",
-      "distance": 3.6,
       "accessible": true
     },
     {
       "from": "O_ADMIN",
       "to": "O_J2",
+      "distance": 23.7,
       "type": "pedestrian",
-      "distance": 34.7,
       "accessible": true
     },
     {
       "from": "O_J2",
       "to": "O_NW",
-      "type": "pedestrian",
       "distance": 18,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_NW",
       "to": "O_NORTH",
-      "type": "pedestrian",
       "distance": 18,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_NORTH",
       "to": "O_NE",
-      "type": "pedestrian",
       "distance": 23,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_NE",
       "to": "O_EAST",
-      "type": "pedestrian",
       "distance": 16.8,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_EAST",
       "to": "O_J1",
-      "type": "pedestrian",
       "distance": 32.2,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_J2",
       "to": "O_MECH",
-      "type": "pedestrian",
       "distance": 8.6,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_J2",
       "to": "O_ECE",
-      "type": "pedestrian",
       "distance": 13.3,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_NORTH",
       "to": "O_WORKSHOP",
-      "type": "pedestrian",
       "distance": 11,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_NW",
       "to": "O_NIRAMAYA",
-      "type": "pedestrian",
       "distance": 19.5,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_NW",
       "to": "O_POWER",
-      "type": "pedestrian",
       "distance": 17.3,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_NE",
       "to": "O_LIBRARY",
-      "type": "pedestrian",
       "distance": 8.5,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_EAST",
       "to": "O_CANTEEN",
-      "type": "pedestrian",
       "distance": 19.2,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_J1",
       "to": "O_TEMPLE",
-      "type": "pedestrian",
       "distance": 12.8,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_G2R",
       "to": "O_HOSTEL",
-      "type": "pedestrian",
       "distance": 74.5,
+      "type": "pedestrian",
       "accessible": true
     },
     {
       "from": "O_G1R",
       "to": "O_PARKING",
-      "type": "pedestrian",
       "distance": 22.6,
+      "type": "pedestrian",
       "accessible": true
     }
   ]

@@ -5,7 +5,7 @@ import FloorMap from "../components/FloorMap";
 import FloorTabs from "../components/FloorTabs";
 import RouteSheet from "../components/RouteSheet";
 import OutdoorMap from "../components/OutdoorMap";
-import DemoBanner from "../components/DemoBanner";
+import MapStatusBanner from "../components/MapStatusBanner";
 import { getOutdoorMap, getRoute } from "../services/api";
 
 const HOP_MS = 1300;
@@ -95,7 +95,7 @@ export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, fr
   return (
     <div className="nav">
       <AppHeader left={<button className="icon-btn icon-btn--glass" onClick={onBack} aria-label="Back to search"><Icon name="back" /></button>} />
-      {demoMode && <DemoBanner />}
+      {demoMode && <MapStatusBanner />}
       <div className="routebar">
         <span className="routebar__rail"><Icon name={from.current ? "myLocation" : "originDot"} size={18} /><i /><Icon name="pin" size={18} /></span>
         <span className="routebar__txt">

@@ -1,4 +1,4 @@
-// The supplied photo plans provide the mapped floors and campus overview; routes remain provisional until surveyed.
+// The scanned plans stay unaltered in the viewer; this geometry backs routing and is pending an on-site survey.
 import CAMPUS_MAP from "./floors/campus.js";
 import ECG_PLAN from "./floors/electronics-ground.js";
 import EC1_PLAN from "./floors/electronics-first.js";
@@ -205,12 +205,6 @@ applyPlan(MECHANICAL_FLOORS, "MC2", MC2_PLAN, {
   CHEM: "CHEMLAB", DESIGN: "DESLAB", STAFF: "MC2STF", BOYS: "MC2BW",
 });
 
-export const OUTDOOR_MAP = {
-  mapImage: CAMPUS_MAP.mapImage,
-  width: CAMPUS_MAP.w,
-  height: CAMPUS_MAP.h,
-};
-
 const OUTDOOR_NODE_INFO = {
   GATE1: { id: "O_GATE1", kind: "gate", name: "Gate 1" },
   GATE2: { id: "O_GATE2", kind: "gate", name: "Gate 2" },
@@ -234,6 +228,12 @@ const OUTDOOR_NODE_INFO = {
   WORKSHOP: { id: "O_WORKSHOP", kind: "facility", name: "Workshop" },
   POWER: { id: "O_POWER", kind: "facility", name: "Power House" },
   PARKING: { id: "O_PARKING", kind: "facility", name: "Two Wheeler Parking" },
+};
+
+export const OUTDOOR_MAP = {
+  mapImage: CAMPUS_MAP.mapImage,
+  width: CAMPUS_MAP.w,
+  height: CAMPUS_MAP.h,
 };
 
 export const OUTDOOR_FACILITIES = Object.entries(OUTDOOR_NODE_INFO).map(([key, info]) => {

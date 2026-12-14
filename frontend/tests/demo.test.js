@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import {
+  BUILDING_FLOORS,
+  MECHANICAL_FLOORS,
+  OUTDOOR_FACILITIES,
+  OUTDOOR_MAP,
+} from "../../database/tools/source/data/extended-campus.js";
 
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async (url) => {
@@ -15,22 +21,48 @@ test.after(() => {
   globalThis.fetch = originalFetch;
 });
 
-test("static snapshot includes all indoor floors and the unaligned outdoor map", async () => {
+test("backend map sources retain plan images and routing geometry for extension floors", () => {
+  for (const floor of [...BUILDING_FLOORS, ...MECHANICAL_FLOORS]) {
+    if (["ECG", "EC1", "EC2", "MC1", "MC2"].includes(floor.id)) {
+      assert.ok(floor.mapImage?.startsWith("/maps/"), `${floor.id} keeps its supplied plan image`);
+    }
+    assert.ok(floor.shapes.some((shape) => ["hall", "corridor"].includes(shape[0])), `${floor.id} has circulation geometry`);
+  }
+
+  assert.equal(OUTDOOR_MAP.mapImage, "/maps/campus-overview.jpeg");
+  assert.ok(OUTDOOR_FACILITIES.every((facility) => Number.isFinite(facility.sx) && Number.isFinite(facility.sy)));
+  assert.ok(OUTDOOR_FACILITIES.some((facility) => facility.id === "O_ADMIN"));
+  assert.ok(OUTDOOR_FACILITIES.some((facility) => facility.id === "O_ECE"));
+  assert.ok(OUTDOOR_FACILITIES.some((facility) => facility.id === "O_MECH"));
+});
+
+test("static snapshot includes supplied plan images and routing geometry", async () => {
   const floors = await demo.getFloors();
   assert.equal(floors.length, 11);
   assert.ok(floors.every((floor) => floor.shapes.length > 0 && floor.nodes.length > 0));
+  for (const source of [...BUILDING_FLOORS, ...MECHANICAL_FLOORS]) {
+    assert.equal(floors.find((floor) => floor.id === source.id)?.shapes.length, source.shapes.length, `${source.id} source geometry`);
+  }
   assert.ok(floors.some((floor) => floor.buildingId === "ECE"));
   assert.ok(floors.some((floor) => floor.buildingId === "MECH"));
+  const civilFloors = floors.filter((floor) => floor.buildingId === "MECH");
+  assert.deepEqual(civilFloors.map((floor) => floor.id), ["MCG", "MC1", "MC2"]);
+  assert.equal(civilFloors[0].mapImage, null, "ground floor uses the existing vector plan");
+  assert.ok(civilFloors.slice(1).every((floor) => floor.mapImage?.startsWith("/maps/")), "both supplied Civil floor images are present");
   for (const id of ["ECG", "EC1", "EC2", "MC1", "MC2"]) {
-    assert.ok(floors.find((floor) => floor.id === id)?.mapImage?.startsWith("/maps/"), `${id} photo plan`);
+    assert.ok(floors.find((floor) => floor.id === id)?.mapImage?.startsWith("/maps/"), `${id} supplied plan image`);
   }
+  assert.ok(floors.filter((floor) => ["ECG", "EC1", "EC2", "MC1", "MC2"].includes(floor.id))
+    .every((floor) => floor.shapes.some((shape) => Array.isArray(shape.pts) || shape.x != null)), "ECE and Civil/Mechanical plans are digitized");
 
   const outdoor = await demo.getOutdoorMap();
   assert.equal(outdoor.mode, "SCHEMATIC");
   assert.equal(outdoor.geographicAlignment, "pending-survey");
   assert.equal(outdoor.mapImage, "/maps/campus-overview.jpeg");
   assert.deepEqual([outdoor.width, outdoor.height], [1026, 768]);
+  assert.ok(!outdoor.shapes, "campus image is not obscured by footprint boxes");
   assert.ok(outdoor.nodes.some((node) => node.id === "O_CANTEEN"));
+  assert.ok(outdoor.nodes.some((node) => node.id === "O_ADMIN" && node.y === 390));
   assert.ok(outdoor.nodes.every((node) => node.latitude === null && node.longitude === null));
 });
 
@@ -71,5 +103,5 @@ test("QR start resolves while GPS remains unsnapped and Wi-Fi remains disabled",
   assert.equal(gps.status, "alignment-pending");
   assert.equal(gps.rawPosition.lat, 13.2);
   assert.equal(gps.snappedPosition, null);
-  await assert.rejects(demo.wifiUnavailable(), /disabled in this read-only demo/);
+  await assert.rejects(demo.wifiUnavailable(), /requires a connected backend and physical campus calibration/);
 });

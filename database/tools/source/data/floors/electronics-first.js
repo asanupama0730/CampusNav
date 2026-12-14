@@ -2,8 +2,12 @@
 export default {
   id: "EC_F1", name: "First floor", short: "1", building: "Electronics & Communication",
   dept: "Electronics & Communication", w: 1164, h: 768, fs: 16, mpu: 0.08,
-  mapImage: "/maps/electronics-first-floor.jpeg", roomPrefix: "EC",
+  mapImage: "/maps/electronics-first-floor.jpeg",
+  roomPrefix: "EC",
   shapes: [
+    ["hall","Main Corridor",[[380,170],[820,170],[820,295],[380,295]],600,230],
+    ["corridor","West Corridor",[[270,300],[385,300],[385,565],[270,565]],325,425],
+    ["corridor","East Corridor",[[785,280],[900,280],[900,520],[785,520]],840,400],
     ["room","Communication / Analog Electronics Lab",[[78,430],[224,360],[312,508],[154,607]],180,485,"ANALOG"],
     ["room","Digital Electronics Lab",[[222,240],[350,190],[430,340],[306,430]],320,310,"DIGITAL"],
     ["room","Staff Room",[[300,500],[430,432],[494,570],[367,645]],395,535,"STAFF_L"],

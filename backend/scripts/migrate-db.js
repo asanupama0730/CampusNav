@@ -1,5 +1,4 @@
-// Additive, repeatable database migration runner.
-// It never drops tables or clears existing records.
+// Repeatable migration: Admin Block records are preserved; extension geometry and paths are refreshed.
 import "dotenv/config";
 import mysql from "mysql2/promise";
 import { readFileSync } from "node:fs";
@@ -11,6 +10,7 @@ const sqlFile = new URL("../../database/migrations/001_extension.sql", import.me
 const sql = readFileSync(sqlFile, "utf8").replace(/USE campusnav;/g, `USE \`${dbName}\`;`);
 
 const conn = await mysql.createConnection({ ...dbConfig, database: undefined, multipleStatements: true });
+let transactionStarted = false;
 
 async function hasColumn(table, column) {
   const [rows] = await conn.query(
@@ -49,6 +49,8 @@ try {
     await conn.query("ALTER TABLE positioning_sessions ADD COLUMN last_position JSON NULL AFTER reference_point_id");
   }
 
+  await conn.beginTransaction();
+  transactionStarted = true;
   await conn.query("UPDATE floors SET building_id = 'ADMIN' WHERE building_id IS NULL");
   await conn.query("UPDATE nodes n JOIN floors f ON f.id = n.floor_id SET n.building_id = f.building_id");
 
@@ -61,14 +63,16 @@ try {
   );
 
   const allFloors = [...BUILDING_FLOORS, ...MECHANICAL_FLOORS];
-  const mappedFloorIds = allFloors.filter((floor) => floor.mapImage).map((floor) => floor.id);
-  await conn.query(
-    `DELETE e FROM edges e
-       LEFT JOIN nodes a ON a.id = e.from_id
-       LEFT JOIN nodes b ON b.id = e.to_id
-      WHERE a.floor_id IN (?) OR b.floor_id IN (?)`,
-    [mappedFloorIds, mappedFloorIds],
-  );
+  const extensionFloorIds = allFloors.map((floor) => floor.id);
+  if (extensionFloorIds.length) {
+    await conn.query(
+      `DELETE e FROM edges e
+         LEFT JOIN nodes a ON a.id = e.from_id
+         LEFT JOIN nodes b ON b.id = e.to_id
+        WHERE a.floor_id IN (?) OR b.floor_id IN (?)`,
+      [extensionFloorIds, extensionFloorIds],
+    );
+  }
 
   for (const [index, floor] of allFloors.entries()) {
     await conn.query(
@@ -82,7 +86,7 @@ try {
         floor.buildingId, floor.verificationStatus, floor.mapImage ?? null],
     );
 
-    if (floor.mapImage) await conn.query("DELETE FROM floor_shapes WHERE floor_id=?", [floor.id]);
+    await conn.query("DELETE FROM floor_shapes WHERE floor_id=?", [floor.id]);
 
     const nodeKinds = new Map(floor.shapes
       .filter((shape) => typeof shape[shape.length - 1] === "string")
@@ -249,10 +253,19 @@ try {
       (SELECT COUNT(*) FROM wifi_reference_points) AS wifi_reference_points,
       (SELECT COUNT(*) FROM wifi_measurements) AS wifi_measurements`,
   );
+  await conn.commit();
+  transactionStarted = false;
   console.log(`Migration complete for "${dbName}".`);
   console.log(JSON.stringify(counts));
 } catch (err) {
-  console.error("Migration failed; no destructive cleanup was run:", err.message);
+  if (transactionStarted) {
+    try {
+      await conn.rollback();
+    } catch (rollbackError) {
+      console.error("Migration rollback failed:", rollbackError.message);
+    }
+  }
+  console.error(`Migration failed for "${dbName}":`, err.message);
   process.exitCode = 1;
 } finally {
   await conn.end();

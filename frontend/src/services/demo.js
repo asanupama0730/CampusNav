@@ -120,5 +120,5 @@ export function updateGpsPosition(position) {
 }
 
 export function wifiUnavailable() {
-  return Promise.reject(new Error("Indoor Wi-Fi positioning is disabled in this read-only demo; it requires the database-backed service and physical calibration."));
+  return Promise.reject(new Error("Indoor Wi-Fi positioning requires a connected backend and physical campus calibration."));
 }

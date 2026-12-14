@@ -1,6 +1,6 @@
 {
-  "mode": "read-only-demo",
-  "generatedAt": "2026-12-14T17:54:39.337Z",
+  "mode": "static-site",
+  "generatedAt": "2026-12-14T18:18:30.960Z",
   "gpsAlignment": "pending-survey",
   "wifiPositioning": "disabled-without-database-and-physical-calibration",
   "floorCount": 11,

@@ -3,7 +3,7 @@ import Icon from "../components/Icon";
 import AppHeader from "../components/AppHeader";
 import PlacePicker from "../components/PlacePicker";
 import OutdoorMap from "../components/OutdoorMap";
-import DemoBanner from "../components/DemoBanner";
+import MapStatusBanner from "../components/MapStatusBanner";
 import { listFaculty } from "../services/api";
 import { COLLEGE } from "../data/college";
 
@@ -25,7 +25,7 @@ export default function Home({ demoMode, places, outdoor, from, to, setFrom, set
     <>
       <AppHeader right={<button className="icon-btn icon-btn--glass" onClick={onFaculty} aria-label="Leadership and staff rooms"><Icon name="people" /></button>} />
       <main className="home">
-        {demoMode && <DemoBanner />}
+        {demoMode && <MapStatusBanner />}
         <section className="hero">
           <h1>Find your way around campus.</h1>
           <p>Search rooms across campus, choose where you’re going, and follow the route floor by floor.</p>
@@ -71,7 +71,7 @@ export default function Home({ demoMode, places, outdoor, from, to, setFrom, set
         {demoMode
           ? <section className="tracking-tools" aria-label="Indoor Wi-Fi positioning disabled">
               <h2 className="section-title">Indoor Wi-Fi positioning is unavailable</h2>
-              <p>This read-only website has no persistent database or calibrated Wi-Fi fingerprints. Use a QR checkpoint or choose a starting place.</p>
+              <p>Indoor Wi-Fi location is unavailable until a scanner is connected and campus fingerprints are collected. Use a QR checkpoint or choose a starting place.</p>
             </section>
           : <section className="tracking-tools" aria-label="Indoor Wi-Fi pairing">
               <h2 className="section-title">Indoor Wi-Fi positioning</h2>

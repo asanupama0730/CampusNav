@@ -2,8 +2,12 @@
 export default {
   id: "EC_F2", name: "Second floor", short: "2", building: "Electronics & Communication",
   dept: "Electronics & Communication", w: 1026, h: 768, fs: 16, mpu: 0.08,
-  mapImage: "/maps/electronics-second-floor.jpeg", roomPrefix: "EC",
+  mapImage: "/maps/electronics-second-floor.jpeg",
+  roomPrefix: "EC",
   shapes: [
+    ["hall","Main Corridor",[[320,175],[710,175],[710,305],[320,305]],515,240],
+    ["corridor","West Corridor",[[200,300],[320,300],[320,610],[200,610]],260,450],
+    ["corridor","East Corridor",[[710,280],[850,280],[850,610],[710,610]],780,450],
     ["room","B201",[[105,205],[270,255],[215,410],[50,360]],155,310,"B201"],
     ["room","B202",[[52,370],[215,420],[152,575],[0,526]],105,475,"B202"],
     ["room","Staff Room",[[320,408],[400,442],[360,568],[278,540]],335,480,"STAFF"],

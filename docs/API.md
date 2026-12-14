@@ -21,7 +21,7 @@ Existing endpoints remain backward compatible:
 
 `GET /api/outdoor`
 
-Floor responses include `buildingId`, `verificationStatus`, map dimensions, and a nullable `mapImage` path. The outdoor response includes `mapImage`, `width`, and `height` for the supplied campus overview; outdoor paths remain provisional and are not GPS-aligned.
+Floor responses include `buildingId`, `verificationStatus`, map dimensions, vector room shapes, and a nullable `mapImage` path for the supplied plan background. The outdoor response includes the original campus image and map dimensions; outdoor route lines and node positions are overlaid without replacing or boxing the buildings.
 
 ### GPS
 

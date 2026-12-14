@@ -4,7 +4,7 @@ The digital maps and schematic paths are not a substitute for an on-site survey.
 
 ## Current deployment limitation
 
-The public website is a static, read-only demonstration at https://frontend-dusky-two-27.vercel.app. Its `/gps-survey.html` and `/wifi-calibration.html` routes intentionally show a disabled notice; it has no public Express API, database, or admin-token workflow. Do not enter credentials on the public demo. The source collection tools can be exercised against the local development backend at `http://localhost:5173` and `http://localhost:5000`; real campus data must still be collected in person. Public calibration requires a separately secured HTTPS backend and deliberately enabled survey pages.
+The public website is a static site at https://frontend-dusky-two-27.vercel.app. Its `/gps-survey.html` and `/wifi-calibration.html` routes show an unavailable notice; it has no public Express API, database, or admin-token workflow. Do not enter credentials on the public site. The source collection tools can be exercised against the local development backend at `http://localhost:5173` and `http://localhost:5000`; real campus data must still be collected in person. Public calibration requires a separately secured HTTPS backend and deliberately enabled survey pages.
 
 ## GPS: survey outdoor map nodes
 
@@ -25,7 +25,7 @@ After importing, check `GET /api/gps/coverage` using the admin bearer token and 
 
 ## Wi-Fi: collect indoor fingerprints
 
-The public demo's `/wifi-calibration.html` is disabled. Use `http://localhost:5173/wifi-calibration.html` with the local backend for authorized local testing, or a future secured HTTPS deployment. Build and install the Android companion as described in [ANDROID_COMPANION.md](./ANDROID_COMPANION.md).
+The public site's `/wifi-calibration.html` is unavailable. Use `http://localhost:5173/wifi-calibration.html` with the local backend for authorized local testing, or a future secured HTTPS deployment. Build and install the Android companion as described in [ANDROID_COMPANION.md](./ANDROID_COMPANION.md).
 
 For each known room, laboratory, corridor junction, and staircase landing on every ECE and Civil/Mechanical floor:
 
@@ -43,7 +43,7 @@ Only real phone observations may be used. The Android app's readings should be l
 
 1. Establish real GPS control points and align outdoor paths/entrances to the campus map.
 2. Establish Wi-Fi reference points and verify repeated positions on the physical floors.
-3. After the live pages and API are securely deployed, open the HTTPS site on a phone, allow location permission, and pair the Android scanner using a temporary session token. The current static demo does not perform this transition.
+3. After the live pages and API are securely deployed, open the HTTPS site on a phone, allow location permission, and pair the Android scanner using a temporary session token. The current static site does not perform this transition.
 4. Walk from a surveyed outdoor node through a surveyed building entrance. Confirm the source changes from GPS to resolved Wi-Fi only when reliable companion measurements arrive; verify the building/floor and route node.
 5. Walk between points and confirm the route updates only when a new map-aligned position is received. Try a cross-floor route and physically verify the real stairs/lift before relying on its instructions.
 6. Test the reverse transition outside and record failed or ambiguous transitions. QR is a location fallback, not continuous tracking.
