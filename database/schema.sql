@@ -14,6 +14,7 @@ CREATE TABLE floors (
   width       INT NOT NULL,           -- drawing size (SVG units)
   height      INT NOT NULL,
   font_size   INT NOT NULL,           -- label size used when drawing this floor
+  map_image   VARCHAR(180) NULL,
   sort_order  INT NOT NULL            -- 0 = lowest floor
 ) ENGINE=InnoDB;
 

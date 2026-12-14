@@ -1,4 +1,5 @@
 import { pool } from "../config/db.js";
+import { OUTDOOR_MAP } from "../../../database/tools/source/data/extended-campus.js";
 
 const ENTRANCE_NODE = "G_ENT";
 const json = (v) => (typeof v === "string" ? JSON.parse(v) : v);   // MySQL returns parsed JSON, MariaDB returns text
@@ -7,18 +8,21 @@ const roomHit = (r) => ({
   type: "room", kind: r.kind, id: r.id, roomId: r.id, nodeId: r.node_id, floorId: r.floor_id,
   buildingId: r.building_id,
   title: r.number || r.name, alias: r.alias || "",
-  subtitle: `${r.number ? "Classroom · " : ""}${r.floor_name} · ${r.dept}`,
+  subtitle: `${r.number ? "Classroom · " : ""}${r.building_name} · ${r.floor_name} · ${r.dept}`,
 });
 const personHit = (p) => ({
   type: "person", kind: "person", id: p.id, roomId: p.room_id, nodeId: p.node_id, floorId: p.floor_id, alias: "",
   buildingId: p.building_id,
-  title: p.name, subtitle: `${p.role} · ${p.room_name}`,
+  title: p.name, subtitle: `${p.role} · ${p.room_name} · ${p.building_name} · ${p.floor_name}`,
 });
 
-const ROOM_SQL = `SELECT r.id, r.name, r.number, r.floor_id, r.node_id, r.kind, r.dept, r.alias, f.name AS floor_name, f.sort_order, f.building_id
-                  FROM rooms r JOIN floors f ON f.id = r.floor_id`;
-const PEOPLE_SQL = `SELECT p.id, p.name, p.role, p.email, p.room_id, r.node_id, r.floor_id, r.name AS room_name, f.sort_order, f.building_id
-                    FROM people p JOIN rooms r ON r.id = p.room_id JOIN floors f ON f.id = r.floor_id`;
+const ROOM_SQL = `SELECT r.id, r.name, r.number, r.floor_id, r.node_id, r.kind, r.dept, r.alias,
+                         f.name AS floor_name, f.sort_order, f.building_id, b.name AS building_name
+                    FROM rooms r JOIN floors f ON f.id = r.floor_id JOIN buildings b ON b.id = f.building_id`;
+const PEOPLE_SQL = `SELECT p.id, p.name, p.role, p.email, p.room_id, r.node_id, r.floor_id, r.name AS room_name,
+                           f.sort_order, f.building_id, f.name AS floor_name, b.name AS building_name
+                      FROM people p JOIN rooms r ON r.id = p.room_id JOIN floors f ON f.id = r.floor_id
+                      JOIN buildings b ON b.id = f.building_id`;
 
 /** Every place grouped by floor (top floor first): feeds the From / To drop-downs. */
 export async function getPlaces() {
@@ -71,9 +75,9 @@ export async function searchPlaces(text) {
     );
     return rooms.map(roomHit).slice(0, 8);
   }
-  const roomWhere = tokens.map(() => "LOWER(CONCAT_WS(' ', r.number, r.name, r.kind, f.name, r.dept, r.alias)) LIKE ?").join(" AND ");
+  const roomWhere = tokens.map(() => "LOWER(CONCAT_WS(' ', r.number, r.name, r.kind, f.name, b.name, r.dept, r.alias)) LIKE ?").join(" AND ");
   const classroomWhere = wantsClassrooms ? " AND (r.name REGEXP '^[A-Z][0-9]{3}$' OR r.number REGEXP '^[A-Z][0-9]{3}$')" : "";
-  const personWhere = tokens.map(() => "LOWER(CONCAT_WS(' ', p.name, p.role, r.name)) LIKE ?").join(" AND ");
+  const personWhere = tokens.map(() => "LOWER(CONCAT_WS(' ', p.name, p.role, r.name, f.name, b.name)) LIKE ?").join(" AND ");
   const [[rooms], [people], [outdoor]] = await Promise.all([
     pool.query(`${ROOM_SQL} WHERE ${roomWhere}${classroomWhere} LIMIT 20`, tokens),
     pool.query(`${PEOPLE_SQL} WHERE ${personWhere} LIMIT 20`, tokens),
@@ -114,8 +118,8 @@ export async function getFaculty() {
 /** Digital maps: floors with their drawn shapes and walkable nodes. */
 export async function getFloors(buildingId) {
   const floorQuery = buildingId
-    ? "SELECT id, name, short_name, dept, width, height, font_size, building_id, verification_status FROM floors WHERE building_id=? ORDER BY sort_order"
-    : "SELECT id, name, short_name, dept, width, height, font_size, building_id, verification_status FROM floors ORDER BY sort_order";
+    ? "SELECT f.id, f.name, f.short_name, f.dept, f.width, f.height, f.font_size, f.building_id, b.name AS building_name, f.verification_status, f.map_image FROM floors f JOIN buildings b ON b.id=f.building_id WHERE f.building_id=? ORDER BY f.sort_order"
+    : "SELECT f.id, f.name, f.short_name, f.dept, f.width, f.height, f.font_size, f.building_id, b.name AS building_name, f.verification_status, f.map_image FROM floors f JOIN buildings b ON b.id=f.building_id ORDER BY f.sort_order";
   const floorArgs = buildingId ? [buildingId] : [];
   const [[floors], [shapes], [nodes]] = await Promise.all([
     pool.query(floorQuery, floorArgs),
@@ -124,6 +128,7 @@ export async function getFloors(buildingId) {
   ]);
   return floors.map((f) => ({
     id: f.id, name: f.name, short: f.short_name, dept: f.dept, w: f.width, h: f.height, fs: f.font_size,
+    buildingName: f.building_name, mapImage: f.map_image,
     buildingId: f.building_id, verificationStatus: f.verification_status,
     shapes: shapes.filter((s) => s.floor_id === f.id).map((s) => {
       const o = { type: s.type, label: s.label, lx: Number(s.label_x), ly: Number(s.label_y) };
@@ -183,6 +188,7 @@ export async function getOutdoorMap() {
     ),
   ]);
   return {
+    ...OUTDOOR_MAP,
     mode: "SCHEMATIC",
     geographicAlignment: "pending-survey",
     nodes: nodes.map((n) => ({

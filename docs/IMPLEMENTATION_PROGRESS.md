@@ -4,7 +4,7 @@
 
 - Public Vercel site: https://frontend-dusky-two-27.vercel.app
 - The existing Vercel `frontend` project serves a static, read-only snapshot. It uses no hosted backend or database; shortest paths are calculated in the browser.
-- The snapshot contains 11 floors, 125 rooms, 263 navigation nodes, and 279 edges. Faculty emails and unverified outdoor GPS coordinates are omitted.
+- The snapshot contains 11 floors, 126 rooms, 278 navigation nodes, and 293 edges. It includes the supplied campus overview and five building-floor photo plans. Faculty emails and unverified outdoor GPS coordinates are omitted.
 - Main presentation QR files are generated under `qr/output/`; that directory is ignored by Git.
 - The public survey and Wi-Fi calibration pages show a disabled-demo notice. The site does not provide live indoor Wi-Fi positioning, administrative operations, or database writes.
 - GitHub auto-deploy connection was attempted but Vercel could not access `asanupama0730/CampusNav`; use the linked-project CLI deployment instructions in the README until repository access is authorized.
@@ -14,16 +14,16 @@
 - Existing React/Vite, Express, MySQL, and shortest-path architecture is retained.
 - Backend services support indoor/outdoor map data, search, shortest paths, GPS readings, paired Android Wi-Fi sessions, QR location, and protected calibration/admin APIs.
 - The static Vercel mode coexists with the original MySQL-backed API mode; local development continues to use the Express backend.
-- Indoor maps include the five Admin Block floors plus ECE and Civil/Mechanical floors. Routes support stairs, lifts, cross-floor and cross-building destinations.
+- Indoor maps include the five existing Admin Block floors plus the ECE and Civil/Mechanical floors. The supplied photo plans share the same searchable, routable map viewer; routes support stairs, lifts, cross-floor and cross-building destinations.
 - The Android companion and repository Gradle wrapper are present. An APK build is not evidence of physical device validation.
 
 ## Automated verification
 
-- Backend/API/algorithm suite: 25 passed, 0 failed.
+- Backend API integration tests require a populated MySQL database and were not run in this environment. Database-independent backend algorithm tests: 4 passed.
 - Frontend static-demo suite: 4 passed, 0 failed.
 - Frontend production build: passed; the build replaces the database-backed survey pages with the read-only notice.
+- Static route graph check: all 147 listed destinations remain reachable from Gate 1, including the photo-mapped floors.
 - Android debug APK build: passed.
-- Browser route checks from the Gate 1 QR start resolved Canteen (730 m), Admin Block (300 m), and Seminar Hall (349 m). These schematic distances are not physical measurements.
 - Tests and builds do not verify GPS accuracy, Wi-Fi fingerprints, real entrances, or physical route accessibility.
 
 ## Remaining field and deployment work

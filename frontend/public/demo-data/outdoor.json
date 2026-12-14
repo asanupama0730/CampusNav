@@ -3,44 +3,11 @@
   "geographicAlignment": "pending-survey",
   "nodes": [
     {
-      "id": "O_ADMIN",
-      "kind": "building",
-      "name": "Admin Block",
-      "x": 500,
-      "y": 450,
-      "latitude": null,
-      "longitude": null,
-      "verificationStatus": "provisional",
-      "buildingId": "ADMIN"
-    },
-    {
-      "id": "O_CANTEEN",
-      "kind": "facility",
-      "name": "Canteen",
-      "x": 790,
-      "y": 620,
-      "latitude": null,
-      "longitude": null,
-      "verificationStatus": "provisional",
-      "buildingId": "CAMPUS"
-    },
-    {
-      "id": "O_ECE",
-      "kind": "building",
-      "name": "ECE and Communication Department",
-      "x": 410,
-      "y": 650,
-      "latitude": null,
-      "longitude": null,
-      "verificationStatus": "provisional",
-      "buildingId": "ECE"
-    },
-    {
       "id": "O_GATE1",
       "kind": "gate",
       "name": "Gate 1",
-      "x": 500,
-      "y": 950,
+      "x": 325,
+      "y": 710,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -50,19 +17,19 @@
       "id": "O_GATE2",
       "kind": "gate",
       "name": "Gate 2",
-      "x": 710,
-      "y": 950,
+      "x": 691,
+      "y": 710,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
       "buildingId": "CAMPUS"
     },
     {
-      "id": "O_HOSTEL",
-      "kind": "facility",
-      "name": "Hostel",
-      "x": 850,
-      "y": 120,
+      "id": "O_G1R",
+      "kind": "junction",
+      "name": "Gate 1 junction",
+      "x": 348,
+      "y": 625,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -73,18 +40,7 @@
       "kind": "junction",
       "name": "Main Circular Junction",
       "x": 500,
-      "y": 550,
-      "latitude": null,
-      "longitude": null,
-      "verificationStatus": "provisional",
-      "buildingId": "CAMPUS"
-    },
-    {
-      "id": "O_J2",
-      "kind": "junction",
-      "name": "West Pedestrian Junction",
-      "x": 300,
-      "y": 700,
+      "y": 520,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -94,63 +50,129 @@
       "id": "O_J3",
       "kind": "junction",
       "name": "East Pedestrian Junction",
-      "x": 730,
-      "y": 750,
+      "x": 650,
+      "y": 540,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
       "buildingId": "CAMPUS"
     },
     {
-      "id": "O_LIBRARY",
-      "kind": "facility",
-      "name": "Library and MDAA",
-      "x": 650,
-      "y": 220,
+      "id": "O_G2R",
+      "kind": "junction",
+      "name": "Gate 2 junction",
+      "x": 670,
+      "y": 625,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
       "buildingId": "CAMPUS"
+    },
+    {
+      "id": "O_J2",
+      "kind": "junction",
+      "name": "West Pedestrian Junction",
+      "x": 312,
+      "y": 330,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "CAMPUS"
+    },
+    {
+      "id": "O_NORTH",
+      "kind": "junction",
+      "name": "North Junction",
+      "x": 500,
+      "y": 125,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "CAMPUS"
+    },
+    {
+      "id": "O_EAST",
+      "kind": "junction",
+      "name": "East Junction",
+      "x": 690,
+      "y": 330,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "CAMPUS"
+    },
+    {
+      "id": "O_NW",
+      "kind": "junction",
+      "name": "Northwest Junction",
+      "x": 365,
+      "y": 190,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "CAMPUS"
+    },
+    {
+      "id": "O_NE",
+      "kind": "junction",
+      "name": "Northeast Junction",
+      "x": 680,
+      "y": 190,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "CAMPUS"
+    },
+    {
+      "id": "O_ADMIN",
+      "kind": "building",
+      "name": "Admin Block",
+      "x": 500,
+      "y": 550,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "ADMIN"
+    },
+    {
+      "id": "O_ECE",
+      "kind": "building",
+      "name": "ECE and Communication Department",
+      "x": 300,
+      "y": 440,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "ECE"
     },
     {
       "id": "O_MECH",
       "kind": "building",
       "name": "Civil and Mechanical Department",
-      "x": 290,
-      "y": 530,
+      "x": 245,
+      "y": 304,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
       "buildingId": "MECH"
     },
     {
-      "id": "O_NIRAMAYA",
+      "id": "O_LIBRARY",
       "kind": "facility",
-      "name": "Niramaya",
-      "x": 330,
-      "y": 180,
+      "name": "Library and MDAA",
+      "x": 738,
+      "y": 150,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
       "buildingId": "CAMPUS"
     },
     {
-      "id": "O_PARKING",
+      "id": "O_CANTEEN",
       "kind": "facility",
-      "name": "Two Wheeler Parking",
-      "x": 100,
-      "y": 850,
-      "latitude": null,
-      "longitude": null,
-      "verificationStatus": "provisional",
-      "buildingId": "CAMPUS"
-    },
-    {
-      "id": "O_POWER",
-      "kind": "facility",
-      "name": "Power House",
-      "x": 340,
-      "y": 60,
+      "name": "Canteen",
+      "x": 730,
+      "y": 485,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -160,8 +182,30 @@
       "id": "O_TEMPLE",
       "kind": "facility",
       "name": "Temple",
-      "x": 500,
-      "y": 760,
+      "x": 400,
+      "y": 557,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "CAMPUS"
+    },
+    {
+      "id": "O_HOSTEL",
+      "kind": "facility",
+      "name": "Hostel",
+      "x": 952,
+      "y": 72,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "CAMPUS"
+    },
+    {
+      "id": "O_NIRAMAYA",
+      "kind": "facility",
+      "name": "Niramaya",
+      "x": 210,
+      "y": 142,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -171,8 +215,30 @@
       "id": "O_WORKSHOP",
       "kind": "facility",
       "name": "Workshop",
-      "x": 470,
+      "x": 493,
+      "y": 34,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "CAMPUS"
+    },
+    {
+      "id": "O_POWER",
+      "kind": "facility",
+      "name": "Power House",
+      "x": 332,
       "y": 50,
+      "latitude": null,
+      "longitude": null,
+      "verificationStatus": "provisional",
+      "buildingId": "CAMPUS"
+    },
+    {
+      "id": "O_PARKING",
+      "kind": "facility",
+      "name": "Two Wheeler Parking",
+      "x": 163,
+      "y": 660,
       "latitude": null,
       "longitude": null,
       "verificationStatus": "provisional",
@@ -182,40 +248,96 @@
   "edges": [
     {
       "fromId": "O_GATE1",
-      "toId": "O_J2",
-      "distance": 120,
+      "toId": "O_G1R",
+      "distance": 10.6,
       "type": "pedestrian",
       "accessible": true,
       "verificationStatus": "provisional"
     },
     {
-      "fromId": "O_GATE2",
-      "toId": "O_J3",
-      "distance": 130,
-      "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
-    },
-    {
-      "fromId": "O_J2",
-      "toId": "O_ADMIN",
-      "distance": 180,
-      "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
-    },
-    {
-      "fromId": "O_ADMIN",
+      "fromId": "O_G1R",
       "toId": "O_J1",
-      "distance": 100,
+      "distance": 22.2,
       "type": "pedestrian",
       "accessible": true,
       "verificationStatus": "provisional"
     },
     {
       "fromId": "O_J1",
-      "toId": "O_ECE",
-      "distance": 150,
+      "toId": "O_J3",
+      "distance": 18.2,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_J3",
+      "toId": "O_G2R",
+      "distance": 10.5,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_G2R",
+      "toId": "O_GATE2",
+      "distance": 10.5,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_J1",
+      "toId": "O_ADMIN",
+      "distance": 3.6,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_ADMIN",
+      "toId": "O_J2",
+      "distance": 34.7,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_J2",
+      "toId": "O_NW",
+      "distance": 18,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_NW",
+      "toId": "O_NORTH",
+      "distance": 18,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_NORTH",
+      "toId": "O_NE",
+      "distance": 23,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_NE",
+      "toId": "O_EAST",
+      "distance": 16.8,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_EAST",
+      "toId": "O_J1",
+      "distance": 32.2,
       "type": "pedestrian",
       "accessible": true,
       "verificationStatus": "provisional"
@@ -223,87 +345,79 @@
     {
       "fromId": "O_J2",
       "toId": "O_MECH",
-      "distance": 170,
+      "distance": 8.6,
       "type": "pedestrian",
       "accessible": true,
       "verificationStatus": "provisional"
     },
     {
-      "fromId": "O_J1",
+      "fromId": "O_J2",
+      "toId": "O_ECE",
+      "distance": 13.3,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_NORTH",
+      "toId": "O_WORKSHOP",
+      "distance": 11,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_NW",
+      "toId": "O_NIRAMAYA",
+      "distance": 19.5,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_NW",
+      "toId": "O_POWER",
+      "distance": 17.3,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_NE",
       "toId": "O_LIBRARY",
-      "distance": 220,
+      "distance": 8.5,
       "type": "pedestrian",
       "accessible": true,
       "verificationStatus": "provisional"
     },
     {
-      "fromId": "O_J3",
+      "fromId": "O_EAST",
       "toId": "O_CANTEEN",
-      "distance": 160,
-      "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
-    },
-    {
-      "fromId": "O_J2",
-      "toId": "O_PARKING",
-      "distance": 170,
-      "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
-    },
-    {
-      "fromId": "O_J2",
-      "toId": "O_TEMPLE",
-      "distance": 180,
-      "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
-    },
-    {
-      "fromId": "O_ADMIN",
-      "toId": "O_TEMPLE",
-      "distance": 200,
+      "distance": 19.2,
       "type": "pedestrian",
       "accessible": true,
       "verificationStatus": "provisional"
     },
     {
       "fromId": "O_J1",
-      "toId": "O_J3",
-      "distance": 170,
+      "toId": "O_TEMPLE",
+      "distance": 12.8,
       "type": "pedestrian",
       "accessible": true,
       "verificationStatus": "provisional"
     },
     {
-      "fromId": "O_NIRAMAYA",
-      "toId": "O_J1",
-      "distance": 260,
-      "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
-    },
-    {
-      "fromId": "O_POWER",
-      "toId": "O_NIRAMAYA",
-      "distance": 100,
-      "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
-    },
-    {
-      "fromId": "O_WORKSHOP",
-      "toId": "O_NIRAMAYA",
-      "distance": 150,
-      "type": "pedestrian",
-      "accessible": true,
-      "verificationStatus": "provisional"
-    },
-    {
-      "fromId": "O_LIBRARY",
+      "fromId": "O_G2R",
       "toId": "O_HOSTEL",
-      "distance": 180,
+      "distance": 74.5,
+      "type": "pedestrian",
+      "accessible": true,
+      "verificationStatus": "provisional"
+    },
+    {
+      "fromId": "O_G1R",
+      "toId": "O_PARKING",
+      "distance": 22.6,
       "type": "pedestrian",
       "accessible": true,
       "verificationStatus": "provisional"
@@ -337,5 +451,8 @@
       "name": "Civil and Mechanical Block Entrance",
       "verificationStatus": "provisional"
     }
-  ]
+  ],
+  "mapImage": "/maps/campus-overview.jpeg",
+  "width": 1026,
+  "height": 768
 }

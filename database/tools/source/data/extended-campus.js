@@ -1,5 +1,10 @@
-// Digitised from Maps/ece_*.jpeg, Maps/mech_*.jpeg and Maps/college_map.jpeg.
-// Door positions and cross-building connections are provisional until physically surveyed.
+// The supplied photo plans provide the mapped floors and campus overview; routes remain provisional until surveyed.
+import CAMPUS_MAP from "./floors/campus.js";
+import ECG_PLAN from "./floors/electronics-ground.js";
+import EC1_PLAN from "./floors/electronics-first.js";
+import EC2_PLAN from "./floors/electronics-second.js";
+import MC1_PLAN from "./floors/civil-first.js";
+import MC2_PLAN from "./floors/civil-second.js";
 
 export const BUILDING_FLOORS = [
   {
@@ -156,32 +161,92 @@ export const MECHANICAL_FLOORS = [
   },
 ];
 
-export const OUTDOOR_FACILITIES = [
-  { id:"O_GATE1", kind:"gate", name:"Gate 1", sx:500, sy:950 },
-  { id:"O_GATE2", kind:"gate", name:"Gate 2", sx:710, sy:950 },
-  { id:"O_ADMIN", kind:"building", name:"Admin Block", sx:500, sy:450, buildingId:"ADMIN" },
-  { id:"O_ECE", kind:"building", name:"ECE and Communication Department", sx:410, sy:650, buildingId:"ECE" },
-  { id:"O_MECH", kind:"building", name:"Civil and Mechanical Department", sx:290, sy:530, buildingId:"MECH" },
-  { id:"O_NIRAMAYA", kind:"facility", name:"Niramaya", sx:330, sy:180 },
-  { id:"O_POWER", kind:"facility", name:"Power House", sx:340, sy:60 },
-  { id:"O_WORKSHOP", kind:"facility", name:"Workshop", sx:470, sy:50 },
-  { id:"O_LIBRARY", kind:"facility", name:"Library and MDAA", sx:650, sy:220 },
-  { id:"O_HOSTEL", kind:"facility", name:"Hostel", sx:850, sy:120 },
-  { id:"O_CANTEEN", kind:"facility", name:"Canteen", sx:790, sy:620 },
-  { id:"O_TEMPLE", kind:"facility", name:"Temple", sx:500, sy:760 },
-  { id:"O_PARKING", kind:"facility", name:"Two Wheeler Parking", sx:100, sy:850 },
-  { id:"O_J1", kind:"junction", name:"Main Circular Junction", sx:500, sy:550 },
-  { id:"O_J2", kind:"junction", name:"West Pedestrian Junction", sx:300, sy:700 },
-  { id:"O_J3", kind:"junction", name:"East Pedestrian Junction", sx:730, sy:750 },
-];
+function applyPlan(floors, id, plan, aliases = {}) {
+  const floor = floors.find((item) => item.id === id);
+  const keyFor = (key) => aliases[key] || key;
+  const nodes = Object.fromEntries(Object.entries(plan.nodes).map(([key, value]) => [keyFor(key), [...value]]));
+  const shapes = plan.shapes.map((raw) => {
+    const shape = [...raw];
+    const doorIndex = shape.length - 1;
+    if (typeof shape[doorIndex] === "string") {
+      shape[doorIndex] = keyFor(shape[doorIndex]);
+      const node = nodes[shape[doorIndex]];
+      if (node && !node[2]) node[2] = shape[1];
+    }
+    return shape;
+  });
+  Object.assign(floor, {
+    w: plan.w,
+    h: plan.h,
+    fs: plan.fs,
+    mpu: plan.mpu,
+    mapImage: plan.mapImage,
+    nodes,
+    shapes,
+    paths: plan.paths.map((path) => path.split("-").map(keyFor).join("-")),
+  });
+}
 
-export const OUTDOOR_EDGES = [
-  ["O_GATE1","O_J2",120,"pedestrian",1],["O_GATE2","O_J3",130,"pedestrian",1],
-  ["O_J2","O_ADMIN",180,"pedestrian",1],["O_ADMIN","O_J1",100,"pedestrian",1],
-  ["O_J1","O_ECE",150,"pedestrian",1],["O_J2","O_MECH",170,"pedestrian",1],
-  ["O_J1","O_LIBRARY",220,"pedestrian",1],["O_J3","O_CANTEEN",160,"pedestrian",1],
-  ["O_J2","O_PARKING",170,"pedestrian",1],["O_J2","O_TEMPLE",180,"pedestrian",1],
-  ["O_ADMIN","O_TEMPLE",200,"pedestrian",1],["O_J1","O_J3",170,"pedestrian",1],
-  ["O_NIRAMAYA","O_J1",260,"pedestrian",1],["O_POWER","O_NIRAMAYA",100,"pedestrian",1],
-  ["O_WORKSHOP","O_NIRAMAYA",150,"pedestrian",1],["O_LIBRARY","O_HOSTEL",180,"pedestrian",1],
-];
+applyPlan(BUILDING_FLOORS, "ECG", ECG_PLAN, {
+  EC_ENT: "ENT", EMBED: "EMBLAB", HOD: "ECHOD", TUTORIAL: "ECTUT",
+  STAFF: "ECSTF", GIRLS: "EGW", BOYS: "EBW",
+});
+applyPlan(BUILDING_FLOORS, "EC1", EC1_PLAN, {
+  ANALOG: "ANLAB", DIGITAL: "DELAB", STAFF_L: "EC1STF", STAFF_R: "EC1STF2",
+  GIRLS: "EC1GW", BOYS: "EC1BW", DSP: "DSPMP", CN: "CNLAB",
+});
+applyPlan(BUILDING_FLOORS, "EC2", EC2_PLAN, {
+  STAFF: "EC2STF", GIRLS: "EC2GW", BOYS: "EC2BW",
+});
+applyPlan(MECHANICAL_FLOORS, "MC1", MC1_PLAN, {
+  ENTRY: "ENT", HOD: "CIVHOD", STAFF1: "MC1STF1", STAFF2: "MC1STF2", GIRLS: "MC1GW",
+});
+applyPlan(MECHANICAL_FLOORS, "MC2", MC2_PLAN, {
+  CHEM: "CHEMLAB", DESIGN: "DESLAB", STAFF: "MC2STF", BOYS: "MC2BW",
+});
+
+export const OUTDOOR_MAP = {
+  mapImage: CAMPUS_MAP.mapImage,
+  width: CAMPUS_MAP.w,
+  height: CAMPUS_MAP.h,
+};
+
+const OUTDOOR_NODE_INFO = {
+  GATE1: { id: "O_GATE1", kind: "gate", name: "Gate 1" },
+  GATE2: { id: "O_GATE2", kind: "gate", name: "Gate 2" },
+  G1R: { id: "O_G1R", kind: "junction", name: "Gate 1 junction" },
+  SOUTH: { id: "O_J1", kind: "junction", name: "Main Circular Junction" },
+  EAST_S: { id: "O_J3", kind: "junction", name: "East Pedestrian Junction" },
+  G2R: { id: "O_G2R", kind: "junction", name: "Gate 2 junction" },
+  WEST: { id: "O_J2", kind: "junction", name: "West Pedestrian Junction" },
+  NORTH: { id: "O_NORTH", kind: "junction", name: "North Junction" },
+  EAST: { id: "O_EAST", kind: "junction", name: "East Junction" },
+  NW: { id: "O_NW", kind: "junction", name: "Northwest Junction" },
+  NE: { id: "O_NE", kind: "junction", name: "Northeast Junction" },
+  ADMIN: { id: "O_ADMIN", kind: "building", name: "Admin Block", buildingId: "ADMIN" },
+  EC: { id: "O_ECE", kind: "building", name: "ECE and Communication Department", buildingId: "ECE" },
+  CIVIL: { id: "O_MECH", kind: "building", name: "Civil and Mechanical Department", buildingId: "MECH" },
+  LIBRARY: { id: "O_LIBRARY", kind: "facility", name: "Library and MDAA" },
+  CANTEEN: { id: "O_CANTEEN", kind: "facility", name: "Canteen" },
+  TEMPLE: { id: "O_TEMPLE", kind: "facility", name: "Temple" },
+  HOSTEL: { id: "O_HOSTEL", kind: "facility", name: "Hostel" },
+  NIRAMAYA: { id: "O_NIRAMAYA", kind: "facility", name: "Niramaya" },
+  WORKSHOP: { id: "O_WORKSHOP", kind: "facility", name: "Workshop" },
+  POWER: { id: "O_POWER", kind: "facility", name: "Power House" },
+  PARKING: { id: "O_PARKING", kind: "facility", name: "Two Wheeler Parking" },
+};
+
+export const OUTDOOR_FACILITIES = Object.entries(OUTDOOR_NODE_INFO).map(([key, info]) => {
+  const [sx, sy] = CAMPUS_MAP.nodes[key];
+  return { ...info, buildingId: info.buildingId || "CAMPUS", sx, sy };
+});
+
+export const OUTDOOR_EDGES = CAMPUS_MAP.paths.flatMap((path) => {
+  const keys = path.split("-");
+  return keys.slice(0, -1).map((from, index) => {
+    const to = keys[index + 1];
+    const a = CAMPUS_MAP.nodes[from], b = CAMPUS_MAP.nodes[to];
+    const distance = Math.round(Math.hypot(a[0] - b[0], a[1] - b[1]) * CAMPUS_MAP.mpu * 10) / 10;
+    return [OUTDOOR_NODE_INFO[from].id, OUTDOOR_NODE_INFO[to].id, distance, "pedestrian", 1];
+  });
+});

@@ -30,6 +30,9 @@ try {
   if (!(await hasColumn("floors", "verification_status"))) {
     await conn.query("ALTER TABLE floors ADD COLUMN verification_status VARCHAR(20) NOT NULL DEFAULT 'verified' AFTER sort_order");
   }
+  if (!(await hasColumn("floors", "map_image"))) {
+    await conn.query("ALTER TABLE floors ADD COLUMN map_image VARCHAR(180) NULL AFTER verification_status");
+  }
   if (!(await hasColumn("rooms", "verification_status"))) {
     await conn.query("ALTER TABLE rooms ADD COLUMN verification_status VARCHAR(20) NOT NULL DEFAULT 'verified' AFTER alias");
   }
@@ -58,21 +61,41 @@ try {
   );
 
   const allFloors = [...BUILDING_FLOORS, ...MECHANICAL_FLOORS];
+  const mappedFloorIds = allFloors.filter((floor) => floor.mapImage).map((floor) => floor.id);
+  await conn.query(
+    `DELETE e FROM edges e
+       LEFT JOIN nodes a ON a.id = e.from_id
+       LEFT JOIN nodes b ON b.id = e.to_id
+      WHERE a.floor_id IN (?) OR b.floor_id IN (?)`,
+    [mappedFloorIds, mappedFloorIds],
+  );
+
   for (const [index, floor] of allFloors.entries()) {
     await conn.query(
-      `INSERT IGNORE INTO floors
-        (id,name,short_name,dept,width,height,font_size,sort_order,building_id,verification_status)
-       VALUES (?,?,?,?,?,?,?,?,?,?)`,
-      [floor.id, floor.name, floor.short, floor.dept, floor.w, floor.h, floor.fs, 5 + index, floor.buildingId, floor.verificationStatus],
+      `INSERT INTO floors
+        (id,name,short_name,dept,width,height,font_size,sort_order,building_id,verification_status,map_image)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?)
+       ON DUPLICATE KEY UPDATE name=VALUES(name), short_name=VALUES(short_name), dept=VALUES(dept),
+         width=VALUES(width), height=VALUES(height), font_size=VALUES(font_size), sort_order=VALUES(sort_order),
+         building_id=VALUES(building_id), verification_status=VALUES(verification_status), map_image=VALUES(map_image)`,
+      [floor.id, floor.name, floor.short, floor.dept, floor.w, floor.h, floor.fs, 5 + index,
+        floor.buildingId, floor.verificationStatus, floor.mapImage ?? null],
     );
 
+    if (floor.mapImage) await conn.query("DELETE FROM floor_shapes WHERE floor_id=?", [floor.id]);
+
+    const nodeKinds = new Map(floor.shapes
+      .filter((shape) => typeof shape[shape.length - 1] === "string")
+      .map((shape) => [shape[shape.length - 1], shape[0]]));
     for (const [key, value] of Object.entries(floor.nodes)) {
       const [x, y, name = null] = value;
       await conn.query(
-        `INSERT IGNORE INTO nodes
+        `INSERT INTO nodes
           (id,floor_id,building_id,x,y,name,kind,via,via_type)
-         VALUES (?,?,?,?,?,?,?,?,?)`,
-        [`${floor.id}_${key}`, floor.id, floor.buildingId, x, y, name, name ? "room" : null, null, null],
+         VALUES (?,?,?,?,?,?,?,?,?)
+         ON DUPLICATE KEY UPDATE floor_id=VALUES(floor_id), building_id=VALUES(building_id),
+           x=VALUES(x), y=VALUES(y), name=VALUES(name), kind=VALUES(kind), via=VALUES(via), via_type=VALUES(via_type)`,
+        [`${floor.id}_${key}`, floor.id, floor.buildingId, x, y, name, nodeKinds.get(key) || (name ? "room" : null), null, null],
       );
     }
 
@@ -89,9 +112,12 @@ try {
         const nodeId = `${floor.id}_${shape.door}`;
         const kind = ["room","washroom","stairs","lift","hall","corridor"].includes(type) ? type : "room";
         await conn.query(
-          `INSERT IGNORE INTO rooms
+          `INSERT INTO rooms
             (id,name,number,floor_id,node_id,kind,dept,alias,verification_status)
-           VALUES (?,?,?,?,?,?,?,?,?)`,
+           VALUES (?,?,?,?,?,?,?,?,?)
+           ON DUPLICATE KEY UPDATE name=VALUES(name), number=VALUES(number), floor_id=VALUES(floor_id),
+             node_id=VALUES(node_id), kind=VALUES(kind), dept=VALUES(dept), alias=VALUES(alias),
+             verification_status=VALUES(verification_status)`,
           [roomId, label, type === "room" && /^([ABC]|B)\d{3}$/i.test(label) ? label : "", floor.id, nodeId, kind, floor.dept, "", "provisional"],
         );
       }
@@ -141,8 +167,17 @@ try {
        VALUES (?,?,?,?,?, 'provisional',?,NULL)`,
       [facility.id, facility.kind, facility.name, facility.sx, facility.sy, facility.buildingId ?? "CAMPUS"],
     );
+    await conn.query(
+      "UPDATE outdoor_nodes SET name=?, schematic_x=?, schematic_y=?, building_id=? WHERE id=?",
+      [facility.name, facility.sx, facility.sy, facility.buildingId ?? "CAMPUS", facility.id],
+    );
   }
 
+  const outdoorNodeIds = OUTDOOR_FACILITIES.map((facility) => facility.id);
+  await conn.query(
+    "DELETE FROM outdoor_edges WHERE from_id IN (?) OR to_id IN (?)",
+    [outdoorNodeIds, outdoorNodeIds],
+  );
   for (const [from, to, distance, type, accessible] of OUTDOOR_EDGES) {
     const [existing] = await conn.query(
       "SELECT 1 FROM outdoor_edges WHERE from_id=? AND to_id=? AND edge_type=? LIMIT 1",

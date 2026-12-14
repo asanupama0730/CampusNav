@@ -550,6 +550,18 @@
       },
       {
         "type": "room",
+        "kind": "room",
+        "id": "ECE_EC1_EC1STF2",
+        "roomId": "ECE_EC1_EC1STF2",
+        "nodeId": "EC1_EC1STF2",
+        "floorId": "EC1",
+        "buildingId": "ECE",
+        "title": "Staff Room",
+        "alias": "",
+        "subtitle": "Electronics and Communication Department ? ECE First floor ? ECE"
+      },
+      {
+        "type": "room",
         "kind": "stairs",
         "id": "ECE_EC1_S1",
         "roomId": "ECE_EC1_S1",

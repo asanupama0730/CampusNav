@@ -62,7 +62,7 @@ export default function PlacePicker({ kind, value, onChange, places, current, on
           </>)}
           {groups.map((g) => (
             <div key={g.floorId} className="pp__group">
-              <h4><i>{g.floorId.replace("F", "")}</i>{g.floorName}</h4>
+              <h4><i>{g.floorId === "MAP" ? "Map" : g.floorId.replace("_", " ")}</i>{g.floorName}</h4>
               {g.items.map((i) => (
                 <button key={i.type + i.id} className="pp__row" onClick={() => choose(i)} role="option">
                   <span className={`pp__dot pp__dot--${i.kind}`}><Icon name={iconFor(i)} size={18} /></span>

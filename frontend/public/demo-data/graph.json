@@ -40,21 +40,24 @@
       "name": "ECE Ground floor",
       "short": "G",
       "buildingId": "ECE",
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "mapImage": "/maps/electronics-ground-floor.jpeg"
     },
     {
       "id": "EC1",
       "name": "ECE First floor",
       "short": "1",
       "buildingId": "ECE",
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "mapImage": "/maps/electronics-first-floor.jpeg"
     },
     {
       "id": "EC2",
       "name": "ECE Second floor",
       "short": "2",
       "buildingId": "ECE",
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "mapImage": "/maps/electronics-second-floor.jpeg"
     },
     {
       "id": "MCG",
@@ -68,14 +71,16 @@
       "name": "Civil and Mechanical First floor",
       "short": "1",
       "buildingId": "MECH",
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "mapImage": "/maps/civil-mechanical-first-floor.jpeg"
     },
     {
       "id": "MC2",
       "name": "Civil and Mechanical Second floor",
       "short": "2",
       "buildingId": "MECH",
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "mapImage": "/maps/civil-mechanical-second-floor.jpeg"
     }
   ],
   "nodes": [
@@ -336,375 +341,6 @@
       "kind": null,
       "via": "AIML Department",
       "viaType": "hall"
-    },
-    {
-      "id": "EC1_ANLAB",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 175,
-      "y": 345,
-      "kind": null
-    },
-    {
-      "id": "EC1_C3A",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 350,
-      "y": 235,
-      "kind": null
-    },
-    {
-      "id": "EC1_C3B",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 500,
-      "y": 235,
-      "kind": null
-    },
-    {
-      "id": "EC1_C3C",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 650,
-      "y": 235,
-      "kind": null
-    },
-    {
-      "id": "EC1_C4A",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 215,
-      "y": 320,
-      "kind": null
-    },
-    {
-      "id": "EC1_C4B",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 215,
-      "y": 420,
-      "kind": null
-    },
-    {
-      "id": "EC1_CNLAB",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 800,
-      "y": 345,
-      "kind": null
-    },
-    {
-      "id": "EC1_DELAB",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 175,
-      "y": 210,
-      "kind": null
-    },
-    {
-      "id": "EC1_DSPMP",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 800,
-      "y": 210,
-      "kind": null
-    },
-    {
-      "id": "EC1_EC1BW",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 325,
-      "y": 557,
-      "kind": null
-    },
-    {
-      "id": "EC1_EC1GW",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 195,
-      "y": 557,
-      "kind": null
-    },
-    {
-      "id": "EC1_EC1STF",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 440,
-      "y": 490,
-      "kind": null
-    },
-    {
-      "id": "EC1_S1",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 300,
-      "y": 465,
-      "kind": null
-    },
-    {
-      "id": "EC1_S2",
-      "floorId": "EC1",
-      "buildingId": "ECE",
-      "x": 740,
-      "y": 475,
-      "kind": null
-    },
-    {
-      "id": "EC2_B201",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 150,
-      "y": 200,
-      "kind": null
-    },
-    {
-      "id": "EC2_B202",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 150,
-      "y": 300,
-      "kind": null
-    },
-    {
-      "id": "EC2_B203",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 150,
-      "y": 400,
-      "kind": null
-    },
-    {
-      "id": "EC2_B204",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 755,
-      "y": 200,
-      "kind": null
-    },
-    {
-      "id": "EC2_B205",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 755,
-      "y": 300,
-      "kind": null
-    },
-    {
-      "id": "EC2_C5A",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 215,
-      "y": 295,
-      "kind": null
-    },
-    {
-      "id": "EC2_C5B",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 350,
-      "y": 295,
-      "kind": null
-    },
-    {
-      "id": "EC2_C5C",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 500,
-      "y": 295,
-      "kind": null
-    },
-    {
-      "id": "EC2_C5D",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 640,
-      "y": 295,
-      "kind": null
-    },
-    {
-      "id": "EC2_C6A",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 700,
-      "y": 295,
-      "kind": null
-    },
-    {
-      "id": "EC2_EC2BW",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 300,
-      "y": 495,
-      "kind": null
-    },
-    {
-      "id": "EC2_EC2GW",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 200,
-      "y": 495,
-      "kind": null
-    },
-    {
-      "id": "EC2_EC2STF",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 755,
-      "y": 400,
-      "kind": null
-    },
-    {
-      "id": "EC2_PROJECT",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 460,
-      "y": 405,
-      "kind": null
-    },
-    {
-      "id": "EC2_S1",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 300,
-      "y": 525,
-      "kind": null
-    },
-    {
-      "id": "EC2_S2",
-      "floorId": "EC2",
-      "buildingId": "ECE",
-      "x": 300,
-      "y": 165,
-      "kind": null
-    },
-    {
-      "id": "ECG_B001",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 150,
-      "y": 200,
-      "kind": null
-    },
-    {
-      "id": "ECG_B002",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 150,
-      "y": 300,
-      "kind": null
-    },
-    {
-      "id": "ECG_B003",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 745,
-      "y": 200,
-      "kind": null
-    },
-    {
-      "id": "ECG_C1A",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 350,
-      "y": 245,
-      "kind": null
-    },
-    {
-      "id": "ECG_C1B",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 470,
-      "y": 245,
-      "kind": null
-    },
-    {
-      "id": "ECG_C1C",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 610,
-      "y": 245,
-      "kind": null
-    },
-    {
-      "id": "ECG_C2A",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 215,
-      "y": 300,
-      "kind": null
-    },
-    {
-      "id": "ECG_C2B",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 215,
-      "y": 400,
-      "kind": null
-    },
-    {
-      "id": "ECG_EBW",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 195,
-      "y": 480,
-      "kind": null
-    },
-    {
-      "id": "ECG_ECHOD",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 745,
-      "y": 300,
-      "kind": null
-    },
-    {
-      "id": "ECG_ECSTF",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 745,
-      "y": 400,
-      "kind": null
-    },
-    {
-      "id": "ECG_ECTUT",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 745,
-      "y": 500,
-      "kind": null
-    },
-    {
-      "id": "ECG_EGW",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 95,
-      "y": 480,
-      "kind": null
-    },
-    {
-      "id": "ECG_EMBLAB",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 460,
-      "y": 355,
-      "kind": null
-    },
-    {
-      "id": "ECG_ENT",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 280,
-      "y": 320,
-      "name": "ECE Block Entrance",
-      "kind": "room"
-    },
-    {
-      "id": "ECG_S1",
-      "floorId": "ECG",
-      "buildingId": "ECE",
-      "x": 300,
-      "y": 525,
-      "kind": null
     },
     {
       "id": "F1_A101",
@@ -1958,222 +1594,6 @@
       "kind": "room"
     },
     {
-      "id": "MC1_C103",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 150,
-      "y": 200,
-      "kind": null
-    },
-    {
-      "id": "MC1_C104",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 150,
-      "y": 300,
-      "kind": null
-    },
-    {
-      "id": "MC1_C106",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 150,
-      "y": 400,
-      "kind": null
-    },
-    {
-      "id": "MC1_C107",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 745,
-      "y": 200,
-      "kind": null
-    },
-    {
-      "id": "MC1_C3A",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 350,
-      "y": 245,
-      "kind": null
-    },
-    {
-      "id": "MC1_C3B",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 470,
-      "y": 245,
-      "kind": null
-    },
-    {
-      "id": "MC1_C3C",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 610,
-      "y": 245,
-      "kind": null
-    },
-    {
-      "id": "MC1_C4A",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 215,
-      "y": 300,
-      "kind": null
-    },
-    {
-      "id": "MC1_C4B",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 215,
-      "y": 400,
-      "kind": null
-    },
-    {
-      "id": "MC1_CIVHOD",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 745,
-      "y": 300,
-      "kind": null
-    },
-    {
-      "id": "MC1_MC1GW",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 215,
-      "y": 525,
-      "kind": null
-    },
-    {
-      "id": "MC1_MC1STF1",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 745,
-      "y": 400,
-      "kind": null
-    },
-    {
-      "id": "MC1_MC1STF2",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 460,
-      "y": 480,
-      "kind": null
-    },
-    {
-      "id": "MC1_S1",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 300,
-      "y": 525,
-      "kind": null
-    },
-    {
-      "id": "MC1_S2",
-      "floorId": "MC1",
-      "buildingId": "MECH",
-      "x": 750,
-      "y": 475,
-      "kind": null
-    },
-    {
-      "id": "MC2_C204",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 745,
-      "y": 200,
-      "kind": null
-    },
-    {
-      "id": "MC2_C5A",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 350,
-      "y": 245,
-      "kind": null
-    },
-    {
-      "id": "MC2_C5B",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 470,
-      "y": 245,
-      "kind": null
-    },
-    {
-      "id": "MC2_C5C",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 610,
-      "y": 245,
-      "kind": null
-    },
-    {
-      "id": "MC2_C6A",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 215,
-      "y": 300,
-      "kind": null
-    },
-    {
-      "id": "MC2_C6B",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 215,
-      "y": 400,
-      "kind": null
-    },
-    {
-      "id": "MC2_CHEMLAB",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 180,
-      "y": 210,
-      "kind": null
-    },
-    {
-      "id": "MC2_DESLAB",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 180,
-      "y": 330,
-      "kind": null
-    },
-    {
-      "id": "MC2_MC2BW",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 215,
-      "y": 525,
-      "kind": null
-    },
-    {
-      "id": "MC2_MC2STF",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 745,
-      "y": 300,
-      "kind": null
-    },
-    {
-      "id": "MC2_S1",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 300,
-      "y": 525,
-      "kind": null
-    },
-    {
-      "id": "MC2_S2",
-      "floorId": "MC2",
-      "buildingId": "MECH",
-      "x": 750,
-      "y": 475,
-      "kind": null
-    },
-    {
       "id": "MCG_C004",
       "floorId": "MCG",
       "buildingId": "MECH",
@@ -2287,180 +1707,898 @@
       "kind": null
     },
     {
-      "id": "O_ADMIN",
-      "kind": "building",
-      "name": "Admin Block",
-      "x": 500,
-      "y": 450,
-      "buildingId": "ADMIN",
-      "verificationStatus": "provisional",
-      "floorId": null,
-      "via": "Admin Block"
-    },
-    {
-      "id": "O_CANTEEN",
-      "kind": "facility",
-      "name": "Canteen",
-      "x": 790,
-      "y": 620,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
-      "floorId": null,
-      "via": "Canteen"
-    },
-    {
-      "id": "O_ECE",
-      "kind": "building",
-      "name": "ECE and Communication Department",
-      "x": 410,
-      "y": 650,
+      "id": "ECG_S1",
+      "floorId": "ECG",
       "buildingId": "ECE",
-      "verificationStatus": "provisional",
-      "floorId": null,
-      "via": "ECE and Communication Department"
+      "x": 420,
+      "y": 162,
+      "name": "Staircase 1",
+      "kind": "stairs"
+    },
+    {
+      "id": "ECG_HALL_N",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 520,
+      "y": 206
+    },
+    {
+      "id": "ECG_HALL_C",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 600,
+      "y": 260
+    },
+    {
+      "id": "ECG_HALL_E",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 720,
+      "y": 250
+    },
+    {
+      "id": "ECG_LEFT_TOP",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 340,
+      "y": 290
+    },
+    {
+      "id": "ECG_LEFT_MID",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 300,
+      "y": 435
+    },
+    {
+      "id": "ECG_LEFT_LOW",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 352,
+      "y": 530
+    },
+    {
+      "id": "ECG_RIGHT_TOP",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 804,
+      "y": 300
+    },
+    {
+      "id": "ECG_RIGHT_MID",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 808,
+      "y": 430
+    },
+    {
+      "id": "ECG_RIGHT_LOW",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 805,
+      "y": 530
+    },
+    {
+      "id": "ECG_ENT",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 590,
+      "y": 318,
+      "name": "E&C entrance",
+      "kind": "room"
+    },
+    {
+      "id": "ECG_B001",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 120,
+      "y": 580,
+      "name": "B001",
+      "kind": "room"
+    },
+    {
+      "id": "ECG_B002",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 240,
+      "y": 315,
+      "name": "B002",
+      "kind": "room"
+    },
+    {
+      "id": "ECG_EMBLAB",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 300,
+      "y": 500,
+      "name": "Embedded System Lab",
+      "kind": "room"
+    },
+    {
+      "id": "ECG_EBW",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 255,
+      "y": 637,
+      "name": "Boys Washroom",
+      "kind": "washroom"
+    },
+    {
+      "id": "ECG_ECHOD",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 820,
+      "y": 492,
+      "name": "EC HOD Cabin",
+      "kind": "room"
+    },
+    {
+      "id": "ECG_ECTUT",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 920,
+      "y": 630,
+      "name": "Tutorial Room",
+      "kind": "room"
+    },
+    {
+      "id": "ECG_B003",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 915,
+      "y": 280,
+      "name": "B003",
+      "kind": "room"
+    },
+    {
+      "id": "ECG_ECSTF",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 1050,
+      "y": 390,
+      "name": "Staff Room",
+      "kind": "room"
+    },
+    {
+      "id": "ECG_EGW",
+      "floorId": "ECG",
+      "buildingId": "ECE",
+      "x": 700,
+      "y": 100,
+      "name": "Girls Washroom",
+      "kind": "washroom"
+    },
+    {
+      "id": "EC1_S2",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 485,
+      "y": 175,
+      "name": "Staircase 2",
+      "kind": "stairs"
+    },
+    {
+      "id": "EC1_S1",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 735,
+      "y": 145,
+      "name": "Staircase 1",
+      "kind": "stairs"
+    },
+    {
+      "id": "EC1_TOP_L",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 430,
+      "y": 230
+    },
+    {
+      "id": "EC1_CENTER",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 600,
+      "y": 280
+    },
+    {
+      "id": "EC1_TOP_R",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 800,
+      "y": 225
+    },
+    {
+      "id": "EC1_LEFT",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 315,
+      "y": 382
+    },
+    {
+      "id": "EC1_LEFT_LOW",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 350,
+      "y": 520
+    },
+    {
+      "id": "EC1_RIGHT",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 855,
+      "y": 365
+    },
+    {
+      "id": "EC1_RIGHT_LOW",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 850,
+      "y": 500
+    },
+    {
+      "id": "EC1_ANLAB",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 183,
+      "y": 500,
+      "name": "Communication / Analog Electronics Lab",
+      "kind": "room"
+    },
+    {
+      "id": "EC1_DELAB",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 330,
+      "y": 312,
+      "name": "Digital Electronics Lab",
+      "kind": "room"
+    },
+    {
+      "id": "EC1_EC1STF",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 398,
+      "y": 560,
+      "name": "Staff Room",
+      "kind": "room"
+    },
+    {
+      "id": "EC1_EC1GW",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 327,
+      "y": 674,
+      "name": "Girls Washroom",
+      "kind": "washroom"
+    },
+    {
+      "id": "EC1_EC1BW",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 245,
+      "y": 740,
+      "name": "Boys Washroom",
+      "kind": "washroom"
+    },
+    {
+      "id": "EC1_DSPMP",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 950,
+      "y": 270,
+      "name": "Digital Signal Processing / Microprocessor Lab",
+      "kind": "room"
+    },
+    {
+      "id": "EC1_CNLAB",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 1030,
+      "y": 420,
+      "name": "CN Lab",
+      "kind": "room"
+    },
+    {
+      "id": "EC1_EC1STF2",
+      "floorId": "EC1",
+      "buildingId": "ECE",
+      "x": 878,
+      "y": 550,
+      "name": "Staff Room",
+      "kind": "room"
+    },
+    {
+      "id": "EC2_S2",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 425,
+      "y": 165,
+      "name": "Staircase 2",
+      "kind": "stairs"
+    },
+    {
+      "id": "EC2_S1",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 696,
+      "y": 157,
+      "name": "Staircase 1",
+      "kind": "stairs"
+    },
+    {
+      "id": "EC2_LEFT_TOP",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 346,
+      "y": 220
+    },
+    {
+      "id": "EC2_CENTER",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 510,
+      "y": 265
+    },
+    {
+      "id": "EC2_RIGHT_TOP",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 680,
+      "y": 220
+    },
+    {
+      "id": "EC2_LEFT_MID",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 272,
+      "y": 390
+    },
+    {
+      "id": "EC2_LEFT_LOW",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 230,
+      "y": 565
+    },
+    {
+      "id": "EC2_RIGHT_MID",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 755,
+      "y": 390
+    },
+    {
+      "id": "EC2_RIGHT_LOW",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 800,
+      "y": 570
+    },
+    {
+      "id": "EC2_B201",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 160,
+      "y": 310,
+      "name": "B201",
+      "kind": "room"
+    },
+    {
+      "id": "EC2_B202",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 100,
+      "y": 480,
+      "name": "B202",
+      "kind": "room"
+    },
+    {
+      "id": "EC2_EC2STF",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 340,
+      "y": 480,
+      "name": "Staff Room",
+      "kind": "room"
+    },
+    {
+      "id": "EC2_EC2GW",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 245,
+      "y": 585,
+      "name": "Girls Washroom",
+      "kind": "washroom"
+    },
+    {
+      "id": "EC2_EC2BW",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 218,
+      "y": 648,
+      "name": "Boys Washroom",
+      "kind": "washroom"
+    },
+    {
+      "id": "EC2_B203",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 880,
+      "y": 270,
+      "name": "B203",
+      "kind": "room"
+    },
+    {
+      "id": "EC2_PROJECT",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 920,
+      "y": 425,
+      "name": "Project Lab",
+      "kind": "room"
+    },
+    {
+      "id": "EC2_B204",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 965,
+      "y": 565,
+      "name": "B204",
+      "kind": "room"
+    },
+    {
+      "id": "EC2_B205",
+      "floorId": "EC2",
+      "buildingId": "ECE",
+      "x": 780,
+      "y": 515,
+      "name": "B205",
+      "kind": "room"
+    },
+    {
+      "id": "MC1_S2",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 724,
+      "y": 215,
+      "name": "Staircase 2",
+      "kind": "stairs"
+    },
+    {
+      "id": "MC1_TOP_R",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 675,
+      "y": 233
+    },
+    {
+      "id": "MC1_ENT",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 690,
+      "y": 233,
+      "name": "Civil & Mechanical entrance (first floor plan)",
+      "kind": "room"
+    },
+    {
+      "id": "MC1_CENTER",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 512,
+      "y": 242
+    },
+    {
+      "id": "MC1_TOP_L",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 365,
+      "y": 236
+    },
+    {
+      "id": "MC1_MID",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 480,
+      "y": 410
+    },
+    {
+      "id": "MC1_SOUTH",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 555,
+      "y": 546
+    },
+    {
+      "id": "MC1_S1",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 737,
+      "y": 475,
+      "name": "Staircase 1",
+      "kind": "stairs"
+    },
+    {
+      "id": "MC1_C107",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 265,
+      "y": 50,
+      "name": "C107",
+      "kind": "room"
+    },
+    {
+      "id": "MC1_C106",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 265,
+      "y": 110,
+      "name": "C106",
+      "kind": "room"
+    },
+    {
+      "id": "MC1_MC1STF2",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 330,
+      "y": 240,
+      "name": "Staff Room 2",
+      "kind": "room"
+    },
+    {
+      "id": "MC1_CIVHOD",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 450,
+      "y": 55,
+      "name": "Civil HOD Cabin",
+      "kind": "room"
+    },
+    {
+      "id": "MC1_MC1STF1",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 478,
+      "y": 140,
+      "name": "Staff Room 1",
+      "kind": "room"
+    },
+    {
+      "id": "MC1_C104",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 280,
+      "y": 610,
+      "name": "C104",
+      "kind": "room"
+    },
+    {
+      "id": "MC1_C103",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 410,
+      "y": 700,
+      "name": "C103",
+      "kind": "room"
+    },
+    {
+      "id": "MC1_MC1GW",
+      "floorId": "MC1",
+      "buildingId": "MECH",
+      "x": 580,
+      "y": 640,
+      "name": "Girls Washroom",
+      "kind": "washroom"
+    },
+    {
+      "id": "MC2_S2",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 620,
+      "y": 505,
+      "name": "Staircase 2",
+      "kind": "stairs"
+    },
+    {
+      "id": "MC2_UPPER",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 520,
+      "y": 400
+    },
+    {
+      "id": "MC2_TOP",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 390,
+      "y": 340
+    },
+    {
+      "id": "MC2_CENTER",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 450,
+      "y": 590
+    },
+    {
+      "id": "MC2_LOWER",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 350,
+      "y": 800
+    },
+    {
+      "id": "MC2_S1",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 650,
+      "y": 750,
+      "name": "Staircase 1",
+      "kind": "stairs"
+    },
+    {
+      "id": "MC2_CHEMLAB",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 270,
+      "y": 150,
+      "name": "Chemistry Lab",
+      "kind": "room"
+    },
+    {
+      "id": "MC2_DESLAB",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 165,
+      "y": 320,
+      "name": "Design Lab",
+      "kind": "room"
+    },
+    {
+      "id": "MC2_C204",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 120,
+      "y": 920,
+      "name": "C204",
+      "kind": "room"
+    },
+    {
+      "id": "MC2_MC2STF",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 245,
+      "y": 1060,
+      "name": "Staff Room",
+      "kind": "room"
+    },
+    {
+      "id": "MC2_MC2BW",
+      "floorId": "MC2",
+      "buildingId": "MECH",
+      "x": 440,
+      "y": 925,
+      "name": "Boys Washroom",
+      "kind": "washroom"
     },
     {
       "id": "O_GATE1",
-      "kind": "gate",
-      "name": "Gate 1",
-      "x": 500,
-      "y": 950,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
       "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 325,
+      "y": 710,
+      "name": "Gate 1",
+      "kind": "gate",
       "via": "Gate 1"
     },
     {
       "id": "O_GATE2",
-      "kind": "gate",
-      "name": "Gate 2",
-      "x": 710,
-      "y": 950,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
       "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 691,
+      "y": 710,
+      "name": "Gate 2",
+      "kind": "gate",
       "via": "Gate 2"
     },
     {
-      "id": "O_HOSTEL",
-      "kind": "facility",
-      "name": "Hostel",
-      "x": 850,
-      "y": 120,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
+      "id": "O_G1R",
       "floorId": null,
-      "via": "Hostel"
+      "buildingId": "CAMPUS",
+      "x": 348,
+      "y": 625,
+      "name": "Gate 1 junction",
+      "kind": "junction",
+      "via": "Gate 1 junction"
     },
     {
       "id": "O_J1",
-      "kind": "junction",
-      "name": "Main Circular Junction",
-      "x": 500,
-      "y": 550,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
       "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 500,
+      "y": 520,
+      "name": "Main Circular Junction",
+      "kind": "junction",
       "via": "Main Circular Junction"
     },
     {
-      "id": "O_J2",
-      "kind": "junction",
-      "name": "West Pedestrian Junction",
-      "x": 300,
-      "y": 700,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
-      "floorId": null,
-      "via": "West Pedestrian Junction"
-    },
-    {
       "id": "O_J3",
-      "kind": "junction",
-      "name": "East Pedestrian Junction",
-      "x": 730,
-      "y": 750,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
       "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 650,
+      "y": 540,
+      "name": "East Pedestrian Junction",
+      "kind": "junction",
       "via": "East Pedestrian Junction"
     },
     {
-      "id": "O_LIBRARY",
-      "kind": "facility",
-      "name": "Library and MDAA",
-      "x": 650,
-      "y": 220,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
+      "id": "O_G2R",
       "floorId": null,
-      "via": "Library and MDAA"
+      "buildingId": "CAMPUS",
+      "x": 670,
+      "y": 625,
+      "name": "Gate 2 junction",
+      "kind": "junction",
+      "via": "Gate 2 junction"
+    },
+    {
+      "id": "O_J2",
+      "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 312,
+      "y": 330,
+      "name": "West Pedestrian Junction",
+      "kind": "junction",
+      "via": "West Pedestrian Junction"
+    },
+    {
+      "id": "O_NORTH",
+      "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 500,
+      "y": 125,
+      "name": "North Junction",
+      "kind": "junction",
+      "via": "North Junction"
+    },
+    {
+      "id": "O_EAST",
+      "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 690,
+      "y": 330,
+      "name": "East Junction",
+      "kind": "junction",
+      "via": "East Junction"
+    },
+    {
+      "id": "O_NW",
+      "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 365,
+      "y": 190,
+      "name": "Northwest Junction",
+      "kind": "junction",
+      "via": "Northwest Junction"
+    },
+    {
+      "id": "O_NE",
+      "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 680,
+      "y": 190,
+      "name": "Northeast Junction",
+      "kind": "junction",
+      "via": "Northeast Junction"
+    },
+    {
+      "id": "O_ADMIN",
+      "floorId": null,
+      "buildingId": "ADMIN",
+      "x": 500,
+      "y": 550,
+      "name": "Admin Block",
+      "kind": "building",
+      "via": "Admin Block"
+    },
+    {
+      "id": "O_ECE",
+      "floorId": null,
+      "buildingId": "ECE",
+      "x": 300,
+      "y": 440,
+      "name": "ECE and Communication Department",
+      "kind": "building",
+      "via": "ECE and Communication Department"
     },
     {
       "id": "O_MECH",
-      "kind": "building",
-      "name": "Civil and Mechanical Department",
-      "x": 290,
-      "y": 530,
-      "buildingId": "MECH",
-      "verificationStatus": "provisional",
       "floorId": null,
+      "buildingId": "MECH",
+      "x": 245,
+      "y": 304,
+      "name": "Civil and Mechanical Department",
+      "kind": "building",
       "via": "Civil and Mechanical Department"
     },
     {
-      "id": "O_NIRAMAYA",
-      "kind": "facility",
-      "name": "Niramaya",
-      "x": 330,
-      "y": 180,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
+      "id": "O_LIBRARY",
       "floorId": null,
-      "via": "Niramaya"
+      "buildingId": "CAMPUS",
+      "x": 738,
+      "y": 150,
+      "name": "Library and MDAA",
+      "kind": "facility",
+      "via": "Library and MDAA"
     },
     {
-      "id": "O_PARKING",
-      "kind": "facility",
-      "name": "Two Wheeler Parking",
-      "x": 100,
-      "y": 850,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
+      "id": "O_CANTEEN",
       "floorId": null,
-      "via": "Two Wheeler Parking"
-    },
-    {
-      "id": "O_POWER",
-      "kind": "facility",
-      "name": "Power House",
-      "x": 340,
-      "y": 60,
       "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
-      "floorId": null,
-      "via": "Power House"
+      "x": 730,
+      "y": 485,
+      "name": "Canteen",
+      "kind": "facility",
+      "via": "Canteen"
     },
     {
       "id": "O_TEMPLE",
-      "kind": "facility",
-      "name": "Temple",
-      "x": 500,
-      "y": 760,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
       "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 400,
+      "y": 557,
+      "name": "Temple",
+      "kind": "facility",
       "via": "Temple"
     },
     {
-      "id": "O_WORKSHOP",
-      "kind": "facility",
-      "name": "Workshop",
-      "x": 470,
-      "y": 50,
-      "buildingId": "CAMPUS",
-      "verificationStatus": "provisional",
+      "id": "O_HOSTEL",
       "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 952,
+      "y": 72,
+      "name": "Hostel",
+      "kind": "facility",
+      "via": "Hostel"
+    },
+    {
+      "id": "O_NIRAMAYA",
+      "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 210,
+      "y": 142,
+      "name": "Niramaya",
+      "kind": "facility",
+      "via": "Niramaya"
+    },
+    {
+      "id": "O_WORKSHOP",
+      "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 493,
+      "y": 34,
+      "name": "Workshop",
+      "kind": "facility",
       "via": "Workshop"
+    },
+    {
+      "id": "O_POWER",
+      "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 332,
+      "y": 50,
+      "name": "Power House",
+      "kind": "facility",
+      "via": "Power House"
+    },
+    {
+      "id": "O_PARKING",
+      "floorId": null,
+      "buildingId": "CAMPUS",
+      "x": 163,
+      "y": 660,
+      "name": "Two Wheeler Parking",
+      "kind": "facility",
+      "via": "Two Wheeler Parking"
     }
   ],
   "edges": [
@@ -3648,314 +3786,6 @@
       "accessible": true
     },
     {
-      "from": "ECG_ENT",
-      "to": "ECG_C2A",
-      "type": "walk",
-      "distance": 6.1,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C2A",
-      "to": "ECG_C1A",
-      "type": "walk",
-      "distance": 13.1,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C1A",
-      "to": "ECG_C1B",
-      "type": "walk",
-      "distance": 10.8,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C1B",
-      "to": "ECG_C1C",
-      "type": "walk",
-      "distance": 12.6,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C1C",
-      "to": "ECG_B003",
-      "type": "walk",
-      "distance": 12.8,
-      "accessible": true
-    },
-    {
-      "from": "ECG_ENT",
-      "to": "ECG_C2B",
-      "type": "walk",
-      "distance": 9.3,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C2B",
-      "to": "ECG_C2A",
-      "type": "walk",
-      "distance": 9,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C2A",
-      "to": "ECG_B001",
-      "type": "walk",
-      "distance": 10.7,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C2B",
-      "to": "ECG_B002",
-      "type": "walk",
-      "distance": 10.7,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C1A",
-      "to": "ECG_EMBLAB",
-      "type": "walk",
-      "distance": 14,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C1C",
-      "to": "ECG_ECHOD",
-      "type": "walk",
-      "distance": 13.1,
-      "accessible": true
-    },
-    {
-      "from": "ECG_ECHOD",
-      "to": "ECG_ECSTF",
-      "type": "walk",
-      "distance": 9,
-      "accessible": true
-    },
-    {
-      "from": "ECG_ECSTF",
-      "to": "ECG_ECTUT",
-      "type": "walk",
-      "distance": 9,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C2B",
-      "to": "ECG_EGW",
-      "type": "walk",
-      "distance": 13,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C2B",
-      "to": "ECG_EBW",
-      "type": "walk",
-      "distance": 7.4,
-      "accessible": true
-    },
-    {
-      "from": "ECG_C2B",
-      "to": "ECG_S1",
-      "type": "walk",
-      "distance": 13.6,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C3A",
-      "to": "EC1_C3B",
-      "type": "walk",
-      "distance": 13.5,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C3B",
-      "to": "EC1_C3C",
-      "type": "walk",
-      "distance": 13.5,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C3C",
-      "to": "EC1_DSPMP",
-      "type": "walk",
-      "distance": 13.7,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C4A",
-      "to": "EC1_C4B",
-      "type": "walk",
-      "distance": 9,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C4B",
-      "to": "EC1_C3A",
-      "type": "walk",
-      "distance": 20.6,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C4A",
-      "to": "EC1_DELAB",
-      "type": "walk",
-      "distance": 10.5,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C4B",
-      "to": "EC1_ANLAB",
-      "type": "walk",
-      "distance": 7.7,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C3C",
-      "to": "EC1_CNLAB",
-      "type": "walk",
-      "distance": 16.7,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C3B",
-      "to": "EC1_EC1STF",
-      "type": "walk",
-      "distance": 23.6,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C4B",
-      "to": "EC1_EC1GW",
-      "type": "walk",
-      "distance": 12.5,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C4B",
-      "to": "EC1_EC1BW",
-      "type": "walk",
-      "distance": 15.8,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C3A",
-      "to": "EC1_S1",
-      "type": "walk",
-      "distance": 21.2,
-      "accessible": true
-    },
-    {
-      "from": "EC1_C3C",
-      "to": "EC1_S2",
-      "type": "walk",
-      "distance": 23.1,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5A",
-      "to": "EC2_C5B",
-      "type": "walk",
-      "distance": 12.2,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5B",
-      "to": "EC2_C5C",
-      "type": "walk",
-      "distance": 13.5,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5C",
-      "to": "EC2_C5D",
-      "type": "walk",
-      "distance": 12.6,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5D",
-      "to": "EC2_C6A",
-      "type": "walk",
-      "distance": 5.4,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C6A",
-      "to": "EC2_B205",
-      "type": "walk",
-      "distance": 5,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5A",
-      "to": "EC2_B201",
-      "type": "walk",
-      "distance": 10.4,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5A",
-      "to": "EC2_B202",
-      "type": "walk",
-      "distance": 5.9,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5A",
-      "to": "EC2_B203",
-      "type": "walk",
-      "distance": 11.1,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5D",
-      "to": "EC2_B204",
-      "type": "walk",
-      "distance": 13.4,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5C",
-      "to": "EC2_PROJECT",
-      "type": "walk",
-      "distance": 10.5,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C6A",
-      "to": "EC2_EC2STF",
-      "type": "walk",
-      "distance": 10.7,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5A",
-      "to": "EC2_EC2GW",
-      "type": "walk",
-      "distance": 18.1,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5A",
-      "to": "EC2_EC2BW",
-      "type": "walk",
-      "distance": 19.6,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5B",
-      "to": "EC2_S1",
-      "type": "walk",
-      "distance": 21.2,
-      "accessible": true
-    },
-    {
-      "from": "EC2_C5B",
-      "to": "EC2_S2",
-      "type": "walk",
-      "distance": 12.5,
-      "accessible": true
-    },
-    {
       "from": "MCG_ENT",
       "to": "MCG_C2A",
       "type": "walk",
@@ -4040,164 +3870,591 @@
       "accessible": true
     },
     {
-      "from": "MC1_C4A",
-      "to": "MC1_C3A",
+      "from": "MCG_C2B",
+      "to": "MCG_C2A",
       "type": "walk",
-      "distance": 13.1,
+      "distance": 9,
       "accessible": true
     },
     {
-      "from": "MC1_C3A",
-      "to": "MC1_C3B",
-      "type": "walk",
-      "distance": 10.8,
+      "from": "G_ENT",
+      "to": "O_ADMIN",
+      "type": "building_exit",
+      "distance": 12,
       "accessible": true
     },
     {
-      "from": "MC1_C3B",
-      "to": "MC1_C3C",
-      "type": "walk",
-      "distance": 12.6,
+      "from": "O_ADMIN",
+      "to": "G_ENT",
+      "type": "building_exit",
+      "distance": 12,
       "accessible": true
     },
     {
-      "from": "MC1_C3C",
-      "to": "MC1_C107",
-      "type": "walk",
-      "distance": 12.8,
+      "from": "ECG_ENT",
+      "to": "O_ECE",
+      "type": "building_exit",
+      "distance": 12,
       "accessible": true
     },
     {
-      "from": "MC1_C4A",
-      "to": "MC1_C103",
-      "type": "walk",
-      "distance": 10.7,
+      "from": "O_ECE",
+      "to": "ECG_ENT",
+      "type": "building_exit",
+      "distance": 12,
       "accessible": true
     },
     {
-      "from": "MC1_C4B",
-      "to": "MC1_C104",
-      "type": "walk",
-      "distance": 10.7,
+      "from": "MCG_ENT",
+      "to": "O_MECH",
+      "type": "building_exit",
+      "distance": 12,
       "accessible": true
     },
     {
-      "from": "MC1_C4B",
-      "to": "MC1_C106",
-      "type": "walk",
-      "distance": 5.9,
+      "from": "O_MECH",
+      "to": "MCG_ENT",
+      "type": "building_exit",
+      "distance": 12,
       "accessible": true
     },
     {
-      "from": "MC1_C3C",
-      "to": "MC1_CIVHOD",
-      "type": "walk",
-      "distance": 13.1,
-      "accessible": true
-    },
-    {
-      "from": "MC1_C3C",
-      "to": "MC1_MC1STF1",
-      "type": "walk",
-      "distance": 18.5,
-      "accessible": true
-    },
-    {
-      "from": "MC1_C3B",
-      "to": "MC1_MC1STF2",
-      "type": "walk",
-      "distance": 21.2,
-      "accessible": true
-    },
-    {
-      "from": "MC1_C4B",
-      "to": "MC1_MC1GW",
-      "type": "walk",
-      "distance": 11.3,
-      "accessible": true
-    },
-    {
-      "from": "MC1_C4B",
-      "to": "MC1_S1",
-      "type": "walk",
-      "distance": 13.6,
-      "accessible": true
-    },
-    {
-      "from": "MC1_C3C",
-      "to": "MC1_S2",
-      "type": "walk",
-      "distance": 24.2,
-      "accessible": true
-    },
-    {
-      "from": "MC2_C6A",
-      "to": "MC2_C5A",
-      "type": "walk",
-      "distance": 13.1,
-      "accessible": true
-    },
-    {
-      "from": "MC2_C5A",
-      "to": "MC2_C5B",
-      "type": "walk",
-      "distance": 10.8,
-      "accessible": true
-    },
-    {
-      "from": "MC2_C5B",
-      "to": "MC2_C5C",
-      "type": "walk",
-      "distance": 12.6,
-      "accessible": true
-    },
-    {
-      "from": "MC2_C5C",
-      "to": "MC2_C204",
-      "type": "walk",
-      "distance": 12.8,
-      "accessible": true
-    },
-    {
-      "from": "MC2_C6A",
-      "to": "MC2_CHEMLAB",
+      "from": "ECG_S1",
+      "to": "ECG_HALL_N",
       "type": "walk",
       "distance": 8.7,
       "accessible": true
     },
     {
-      "from": "MC2_C6B",
-      "to": "MC2_DESLAB",
+      "from": "ECG_HALL_N",
+      "to": "ECG_HALL_C",
       "type": "walk",
-      "distance": 7,
+      "distance": 7.7,
       "accessible": true
     },
     {
-      "from": "MC2_C5C",
-      "to": "MC2_MC2STF",
+      "from": "ECG_HALL_C",
+      "to": "ECG_HALL_E",
       "type": "walk",
-      "distance": 13.1,
+      "distance": 9.6,
       "accessible": true
     },
     {
-      "from": "MC2_C6B",
-      "to": "MC2_MC2BW",
+      "from": "ECG_HALL_C",
+      "to": "ECG_ENT",
       "type": "walk",
-      "distance": 11.3,
+      "distance": 4.7,
       "accessible": true
     },
     {
-      "from": "MC2_C6B",
-      "to": "MC2_S1",
+      "from": "ECG_HALL_N",
+      "to": "ECG_EGW",
+      "type": "walk",
+      "distance": 16.7,
+      "accessible": true
+    },
+    {
+      "from": "ECG_HALL_C",
+      "to": "ECG_LEFT_TOP",
+      "type": "walk",
+      "distance": 20.9,
+      "accessible": true
+    },
+    {
+      "from": "ECG_LEFT_TOP",
+      "to": "ECG_LEFT_MID",
+      "type": "walk",
+      "distance": 12,
+      "accessible": true
+    },
+    {
+      "from": "ECG_LEFT_MID",
+      "to": "ECG_LEFT_LOW",
+      "type": "walk",
+      "distance": 8.7,
+      "accessible": true
+    },
+    {
+      "from": "ECG_LEFT_TOP",
+      "to": "ECG_B002",
+      "type": "walk",
+      "distance": 8.2,
+      "accessible": true
+    },
+    {
+      "from": "ECG_LEFT_MID",
+      "to": "ECG_B001",
+      "type": "walk",
+      "distance": 18.5,
+      "accessible": true
+    },
+    {
+      "from": "ECG_LEFT_LOW",
+      "to": "ECG_EMBLAB",
+      "type": "walk",
+      "distance": 4.8,
+      "accessible": true
+    },
+    {
+      "from": "ECG_LEFT_LOW",
+      "to": "ECG_EBW",
+      "type": "walk",
+      "distance": 11.6,
+      "accessible": true
+    },
+    {
+      "from": "ECG_HALL_E",
+      "to": "ECG_RIGHT_TOP",
+      "type": "walk",
+      "distance": 7.8,
+      "accessible": true
+    },
+    {
+      "from": "ECG_RIGHT_TOP",
+      "to": "ECG_RIGHT_MID",
+      "type": "walk",
+      "distance": 10.4,
+      "accessible": true
+    },
+    {
+      "from": "ECG_RIGHT_MID",
+      "to": "ECG_RIGHT_LOW",
+      "type": "walk",
+      "distance": 8,
+      "accessible": true
+    },
+    {
+      "from": "ECG_RIGHT_TOP",
+      "to": "ECG_B003",
+      "type": "walk",
+      "distance": 9,
+      "accessible": true
+    },
+    {
+      "from": "ECG_RIGHT_MID",
+      "to": "ECG_ECSTF",
+      "type": "walk",
+      "distance": 19.6,
+      "accessible": true
+    },
+    {
+      "from": "ECG_RIGHT_LOW",
+      "to": "ECG_ECHOD",
+      "type": "walk",
+      "distance": 3.3,
+      "accessible": true
+    },
+    {
+      "from": "ECG_RIGHT_LOW",
+      "to": "ECG_ECTUT",
+      "type": "walk",
+      "distance": 12.2,
+      "accessible": true
+    },
+    {
+      "from": "EC1_S2",
+      "to": "EC1_TOP_L",
+      "type": "walk",
+      "distance": 6.2,
+      "accessible": true
+    },
+    {
+      "from": "EC1_TOP_L",
+      "to": "EC1_CENTER",
+      "type": "walk",
+      "distance": 14.2,
+      "accessible": true
+    },
+    {
+      "from": "EC1_CENTER",
+      "to": "EC1_TOP_R",
+      "type": "walk",
+      "distance": 16.6,
+      "accessible": true
+    },
+    {
+      "from": "EC1_TOP_R",
+      "to": "EC1_S1",
+      "type": "walk",
+      "distance": 8.2,
+      "accessible": true
+    },
+    {
+      "from": "EC1_TOP_L",
+      "to": "EC1_LEFT",
+      "type": "walk",
+      "distance": 15.2,
+      "accessible": true
+    },
+    {
+      "from": "EC1_LEFT",
+      "to": "EC1_LEFT_LOW",
+      "type": "walk",
+      "distance": 11.4,
+      "accessible": true
+    },
+    {
+      "from": "EC1_LEFT",
+      "to": "EC1_ANLAB",
+      "type": "walk",
+      "distance": 14.2,
+      "accessible": true
+    },
+    {
+      "from": "EC1_LEFT",
+      "to": "EC1_DELAB",
+      "type": "walk",
+      "distance": 5.7,
+      "accessible": true
+    },
+    {
+      "from": "EC1_LEFT_LOW",
+      "to": "EC1_EC1STF",
+      "type": "walk",
+      "distance": 5,
+      "accessible": true
+    },
+    {
+      "from": "EC1_LEFT_LOW",
+      "to": "EC1_EC1GW",
+      "type": "walk",
+      "distance": 12.5,
+      "accessible": true
+    },
+    {
+      "from": "EC1_LEFT_LOW",
+      "to": "EC1_EC1BW",
+      "type": "walk",
+      "distance": 19.5,
+      "accessible": true
+    },
+    {
+      "from": "EC1_TOP_R",
+      "to": "EC1_RIGHT",
+      "type": "walk",
+      "distance": 12,
+      "accessible": true
+    },
+    {
+      "from": "EC1_RIGHT",
+      "to": "EC1_RIGHT_LOW",
+      "type": "walk",
+      "distance": 10.8,
+      "accessible": true
+    },
+    {
+      "from": "EC1_RIGHT",
+      "to": "EC1_DSPMP",
+      "type": "walk",
+      "distance": 10.7,
+      "accessible": true
+    },
+    {
+      "from": "EC1_RIGHT",
+      "to": "EC1_CNLAB",
+      "type": "walk",
+      "distance": 14.7,
+      "accessible": true
+    },
+    {
+      "from": "EC1_RIGHT_LOW",
+      "to": "EC1_EC1STF2",
+      "type": "walk",
+      "distance": 4.6,
+      "accessible": true
+    },
+    {
+      "from": "EC2_S2",
+      "to": "EC2_LEFT_TOP",
+      "type": "walk",
+      "distance": 7.7,
+      "accessible": true
+    },
+    {
+      "from": "EC2_LEFT_TOP",
+      "to": "EC2_CENTER",
       "type": "walk",
       "distance": 13.6,
       "accessible": true
     },
     {
-      "from": "MC2_C5C",
-      "to": "MC2_S2",
+      "from": "EC2_CENTER",
+      "to": "EC2_RIGHT_TOP",
       "type": "walk",
-      "distance": 24.2,
+      "distance": 14.1,
+      "accessible": true
+    },
+    {
+      "from": "EC2_RIGHT_TOP",
+      "to": "EC2_S1",
+      "type": "walk",
+      "distance": 5.2,
+      "accessible": true
+    },
+    {
+      "from": "EC2_LEFT_TOP",
+      "to": "EC2_LEFT_MID",
+      "type": "walk",
+      "distance": 14.8,
+      "accessible": true
+    },
+    {
+      "from": "EC2_LEFT_MID",
+      "to": "EC2_LEFT_LOW",
+      "type": "walk",
+      "distance": 14.4,
+      "accessible": true
+    },
+    {
+      "from": "EC2_LEFT_MID",
+      "to": "EC2_B201",
+      "type": "walk",
+      "distance": 11,
+      "accessible": true
+    },
+    {
+      "from": "EC2_LEFT_LOW",
+      "to": "EC2_B202",
+      "type": "walk",
+      "distance": 12.4,
+      "accessible": true
+    },
+    {
+      "from": "EC2_LEFT_LOW",
+      "to": "EC2_EC2STF",
+      "type": "walk",
+      "distance": 11.1,
+      "accessible": true
+    },
+    {
+      "from": "EC2_EC2STF",
+      "to": "EC2_EC2GW",
+      "type": "walk",
+      "distance": 11.3,
+      "accessible": true
+    },
+    {
+      "from": "EC2_EC2GW",
+      "to": "EC2_EC2BW",
+      "type": "walk",
+      "distance": 5.5,
+      "accessible": true
+    },
+    {
+      "from": "EC2_RIGHT_TOP",
+      "to": "EC2_RIGHT_MID",
+      "type": "walk",
+      "distance": 14.9,
+      "accessible": true
+    },
+    {
+      "from": "EC2_RIGHT_MID",
+      "to": "EC2_RIGHT_LOW",
+      "type": "walk",
+      "distance": 14.8,
+      "accessible": true
+    },
+    {
+      "from": "EC2_RIGHT_MID",
+      "to": "EC2_B203",
+      "type": "walk",
+      "distance": 13.9,
+      "accessible": true
+    },
+    {
+      "from": "EC2_RIGHT_MID",
+      "to": "EC2_PROJECT",
+      "type": "walk",
+      "distance": 13.5,
+      "accessible": true
+    },
+    {
+      "from": "EC2_RIGHT_LOW",
+      "to": "EC2_B204",
+      "type": "walk",
+      "distance": 13.2,
+      "accessible": true
+    },
+    {
+      "from": "EC2_RIGHT_LOW",
+      "to": "EC2_B205",
+      "type": "walk",
+      "distance": 4.7,
+      "accessible": true
+    },
+    {
+      "from": "MC1_S2",
+      "to": "MC1_TOP_R",
+      "type": "walk",
+      "distance": 4.2,
+      "accessible": true
+    },
+    {
+      "from": "MC1_TOP_R",
+      "to": "MC1_ENT",
+      "type": "walk",
+      "distance": 1.2,
+      "accessible": true
+    },
+    {
+      "from": "MC1_ENT",
+      "to": "MC1_CENTER",
+      "type": "walk",
+      "distance": 14.3,
+      "accessible": true
+    },
+    {
+      "from": "MC1_CENTER",
+      "to": "MC1_TOP_L",
+      "type": "walk",
+      "distance": 11.8,
+      "accessible": true
+    },
+    {
+      "from": "MC1_TOP_L",
+      "to": "MC1_C107",
+      "type": "walk",
+      "distance": 16.9,
+      "accessible": true
+    },
+    {
+      "from": "MC1_TOP_L",
+      "to": "MC1_C106",
+      "type": "walk",
+      "distance": 12.9,
+      "accessible": true
+    },
+    {
+      "from": "MC1_TOP_L",
+      "to": "MC1_MC1STF2",
+      "type": "walk",
+      "distance": 2.8,
+      "accessible": true
+    },
+    {
+      "from": "MC1_CENTER",
+      "to": "MC1_CIVHOD",
+      "type": "walk",
+      "distance": 15.8,
+      "accessible": true
+    },
+    {
+      "from": "MC1_CENTER",
+      "to": "MC1_MC1STF1",
+      "type": "walk",
+      "distance": 8.6,
+      "accessible": true
+    },
+    {
+      "from": "MC1_CENTER",
+      "to": "MC1_MID",
+      "type": "walk",
+      "distance": 13.7,
+      "accessible": true
+    },
+    {
+      "from": "MC1_MID",
+      "to": "MC1_SOUTH",
+      "type": "walk",
+      "distance": 12.4,
+      "accessible": true
+    },
+    {
+      "from": "MC1_SOUTH",
+      "to": "MC1_S1",
+      "type": "walk",
+      "distance": 15.6,
+      "accessible": true
+    },
+    {
+      "from": "MC1_SOUTH",
+      "to": "MC1_C104",
+      "type": "walk",
+      "distance": 22.6,
+      "accessible": true
+    },
+    {
+      "from": "MC1_SOUTH",
+      "to": "MC1_C103",
+      "type": "walk",
+      "distance": 16.9,
+      "accessible": true
+    },
+    {
+      "from": "MC1_SOUTH",
+      "to": "MC1_MC1GW",
+      "type": "walk",
+      "distance": 7.8,
+      "accessible": true
+    },
+    {
+      "from": "MC2_S2",
+      "to": "MC2_UPPER",
+      "type": "walk",
+      "distance": 11.6,
+      "accessible": true
+    },
+    {
+      "from": "MC2_UPPER",
+      "to": "MC2_TOP",
+      "type": "walk",
+      "distance": 11.5,
+      "accessible": true
+    },
+    {
+      "from": "MC2_TOP",
+      "to": "MC2_CENTER",
+      "type": "walk",
+      "distance": 20.6,
+      "accessible": true
+    },
+    {
+      "from": "MC2_CENTER",
+      "to": "MC2_LOWER",
+      "type": "walk",
+      "distance": 18.6,
+      "accessible": true
+    },
+    {
+      "from": "MC2_LOWER",
+      "to": "MC2_S1",
+      "type": "walk",
+      "distance": 24.3,
+      "accessible": true
+    },
+    {
+      "from": "MC2_TOP",
+      "to": "MC2_CHEMLAB",
+      "type": "walk",
+      "distance": 18,
+      "accessible": true
+    },
+    {
+      "from": "MC2_TOP",
+      "to": "MC2_DESLAB",
+      "type": "walk",
+      "distance": 18.1,
+      "accessible": true
+    },
+    {
+      "from": "MC2_LOWER",
+      "to": "MC2_C204",
+      "type": "walk",
+      "distance": 20.8,
+      "accessible": true
+    },
+    {
+      "from": "MC2_LOWER",
+      "to": "MC2_MC2STF",
+      "type": "walk",
+      "distance": 22.4,
+      "accessible": true
+    },
+    {
+      "from": "MC2_LOWER",
+      "to": "MC2_MC2BW",
+      "type": "walk",
+      "distance": 12.3,
       "accessible": true
     },
     {
@@ -4243,178 +4500,157 @@
       "accessible": false
     },
     {
-      "from": "MCG_C2B",
-      "to": "MCG_C2A",
-      "type": "walk",
-      "distance": 9,
-      "accessible": true
-    },
-    {
-      "from": "MC1_C4B",
-      "to": "MC1_C4A",
-      "type": "walk",
-      "distance": 9,
-      "accessible": true
-    },
-    {
-      "from": "MC2_C6B",
-      "to": "MC2_C6A",
-      "type": "walk",
-      "distance": 9,
-      "accessible": true
-    },
-    {
       "from": "O_GATE1",
-      "to": "O_J2",
+      "to": "O_G1R",
       "type": "pedestrian",
-      "distance": 120,
+      "distance": 10.6,
       "accessible": true
     },
     {
-      "from": "O_GATE2",
-      "to": "O_J3",
-      "type": "pedestrian",
-      "distance": 130,
-      "accessible": true
-    },
-    {
-      "from": "O_J2",
-      "to": "O_ADMIN",
-      "type": "pedestrian",
-      "distance": 180,
-      "accessible": true
-    },
-    {
-      "from": "O_ADMIN",
+      "from": "O_G1R",
       "to": "O_J1",
       "type": "pedestrian",
-      "distance": 100,
+      "distance": 22.2,
       "accessible": true
     },
     {
       "from": "O_J1",
-      "to": "O_ECE",
+      "to": "O_J3",
       "type": "pedestrian",
-      "distance": 150,
-      "accessible": true
-    },
-    {
-      "from": "O_J2",
-      "to": "O_MECH",
-      "type": "pedestrian",
-      "distance": 170,
-      "accessible": true
-    },
-    {
-      "from": "O_J1",
-      "to": "O_LIBRARY",
-      "type": "pedestrian",
-      "distance": 220,
+      "distance": 18.2,
       "accessible": true
     },
     {
       "from": "O_J3",
-      "to": "O_CANTEEN",
+      "to": "O_G2R",
       "type": "pedestrian",
-      "distance": 160,
+      "distance": 10.5,
       "accessible": true
     },
     {
-      "from": "O_J2",
-      "to": "O_PARKING",
+      "from": "O_G2R",
+      "to": "O_GATE2",
       "type": "pedestrian",
-      "distance": 170,
-      "accessible": true
-    },
-    {
-      "from": "O_J2",
-      "to": "O_TEMPLE",
-      "type": "pedestrian",
-      "distance": 180,
-      "accessible": true
-    },
-    {
-      "from": "O_ADMIN",
-      "to": "O_TEMPLE",
-      "type": "pedestrian",
-      "distance": 200,
+      "distance": 10.5,
       "accessible": true
     },
     {
       "from": "O_J1",
-      "to": "O_J3",
-      "type": "pedestrian",
-      "distance": 170,
-      "accessible": true
-    },
-    {
-      "from": "O_NIRAMAYA",
-      "to": "O_J1",
-      "type": "pedestrian",
-      "distance": 260,
-      "accessible": true
-    },
-    {
-      "from": "O_POWER",
-      "to": "O_NIRAMAYA",
-      "type": "pedestrian",
-      "distance": 100,
-      "accessible": true
-    },
-    {
-      "from": "O_WORKSHOP",
-      "to": "O_NIRAMAYA",
-      "type": "pedestrian",
-      "distance": 150,
-      "accessible": true
-    },
-    {
-      "from": "O_LIBRARY",
-      "to": "O_HOSTEL",
-      "type": "pedestrian",
-      "distance": 180,
-      "accessible": true
-    },
-    {
-      "from": "G_ENT",
       "to": "O_ADMIN",
-      "type": "building_exit",
-      "distance": 12,
+      "type": "pedestrian",
+      "distance": 3.6,
       "accessible": true
     },
     {
       "from": "O_ADMIN",
-      "to": "G_ENT",
-      "type": "building_exit",
-      "distance": 12,
+      "to": "O_J2",
+      "type": "pedestrian",
+      "distance": 34.7,
       "accessible": true
     },
     {
-      "from": "ECG_ENT",
-      "to": "O_ECE",
-      "type": "building_exit",
-      "distance": 12,
+      "from": "O_J2",
+      "to": "O_NW",
+      "type": "pedestrian",
+      "distance": 18,
       "accessible": true
     },
     {
-      "from": "O_ECE",
-      "to": "ECG_ENT",
-      "type": "building_exit",
-      "distance": 12,
+      "from": "O_NW",
+      "to": "O_NORTH",
+      "type": "pedestrian",
+      "distance": 18,
       "accessible": true
     },
     {
-      "from": "MCG_ENT",
+      "from": "O_NORTH",
+      "to": "O_NE",
+      "type": "pedestrian",
+      "distance": 23,
+      "accessible": true
+    },
+    {
+      "from": "O_NE",
+      "to": "O_EAST",
+      "type": "pedestrian",
+      "distance": 16.8,
+      "accessible": true
+    },
+    {
+      "from": "O_EAST",
+      "to": "O_J1",
+      "type": "pedestrian",
+      "distance": 32.2,
+      "accessible": true
+    },
+    {
+      "from": "O_J2",
       "to": "O_MECH",
-      "type": "building_exit",
-      "distance": 12,
+      "type": "pedestrian",
+      "distance": 8.6,
       "accessible": true
     },
     {
-      "from": "O_MECH",
-      "to": "MCG_ENT",
-      "type": "building_exit",
-      "distance": 12,
+      "from": "O_J2",
+      "to": "O_ECE",
+      "type": "pedestrian",
+      "distance": 13.3,
+      "accessible": true
+    },
+    {
+      "from": "O_NORTH",
+      "to": "O_WORKSHOP",
+      "type": "pedestrian",
+      "distance": 11,
+      "accessible": true
+    },
+    {
+      "from": "O_NW",
+      "to": "O_NIRAMAYA",
+      "type": "pedestrian",
+      "distance": 19.5,
+      "accessible": true
+    },
+    {
+      "from": "O_NW",
+      "to": "O_POWER",
+      "type": "pedestrian",
+      "distance": 17.3,
+      "accessible": true
+    },
+    {
+      "from": "O_NE",
+      "to": "O_LIBRARY",
+      "type": "pedestrian",
+      "distance": 8.5,
+      "accessible": true
+    },
+    {
+      "from": "O_EAST",
+      "to": "O_CANTEEN",
+      "type": "pedestrian",
+      "distance": 19.2,
+      "accessible": true
+    },
+    {
+      "from": "O_J1",
+      "to": "O_TEMPLE",
+      "type": "pedestrian",
+      "distance": 12.8,
+      "accessible": true
+    },
+    {
+      "from": "O_G2R",
+      "to": "O_HOSTEL",
+      "type": "pedestrian",
+      "distance": 74.5,
+      "accessible": true
+    },
+    {
+      "from": "O_G1R",
+      "to": "O_PARKING",
+      "type": "pedestrian",
+      "distance": 22.6,
       "accessible": true
     }
   ]

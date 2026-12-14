@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import Home from "./pages/Home";
 import Faculty from "./pages/Faculty";
 import Navigate from "./pages/Navigate";
+import CampusMaps from "./pages/CampusMaps";
 import QrScanner from "./components/QrScanner";
 import { DEMO_MODE, getFloors, getOutdoorMap, listPlaces, search } from "./services/api";
 import { useCurrentLocation } from "./hooks/useCurrentLocation";
 import DemoBanner from "./components/DemoBanner";
 
 /**
- * home | faculty | navigate.  "From" follows the detected location (QR, beacon, GPS)
+ * home | faculty | navigate | maps. "From" follows the detected location (QR, beacon, GPS)
  * until the user picks a start point by hand.  QR codes encode  https://<site>/?start=NODE_ID
  */
 export default function App() {
@@ -54,15 +55,17 @@ export default function App() {
     <div className="fullstate"><h1>Map data didn’t load</h1><p>{DEMO_MODE ? "The static demonstration data could not be loaded. Try again." : "Check your connection (or that the backend is running) and try again."}</p>
       <button className="btn" onClick={load}>Reload maps</button></div>
   );
-  if (!floors) return <div className="fullstate"><span className="spinner" /><p>Loading floor maps…</p></div>;
+  if (!floors && view !== "maps") return <div className="fullstate"><span className="spinner" /><p>Loading floor maps…</p></div>;
 
   return (
     <>
+      {view === "maps" && <CampusMaps floors={floors ?? []} outdoor={outdoor} onBack={() => setView("home")} />}
       {view === "home" && (
         <Home demoMode={DEMO_MODE} places={places} outdoor={outdoor} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
           current={{ text: loc.status === "found" ? `${loc.loc.title} · ${loc.loc.subtitle}` : loc.status === "locating" ? "Detecting…" : loc.message || "Tap to detect", onUse: useCurrent }}
           accessible={accessible} setAccessible={setAccessible} onScan={() => setScan(true)}
-          onQuick={quick} onPickPerson={go} onDirections={() => go()} onSwap={swap} onFaculty={() => setView("faculty")} />
+          onQuick={quick} onPickPerson={go} onDirections={() => go()} onSwap={swap} onFaculty={() => setView("faculty")}
+          onMaps={() => setView("maps")} />
       )}
       {view === "faculty" && <Faculty demoMode={DEMO_MODE} onBack={() => setView("home")} onPick={(p) => { setView("home"); go(p); }} />}
       {view === "navigate" && from && to && (

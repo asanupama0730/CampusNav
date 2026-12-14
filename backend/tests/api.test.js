@@ -4,7 +4,7 @@ import { app } from "../src/app.js";
 import { pool } from "../src/config/db.js";
 import { loadGraph } from "../src/services/graph.js";
 
-// Needs MySQL with the data loaded (npm run db:init).
+// Needs MySQL with data loaded (npm run db:init followed by npm run db:migrate).
 let server, base;
 test.before(async () => { await loadGraph(); server = app.listen(0); base = `http://localhost:${server.address().port}`; });
 test.after(async () => { server.close(); await pool.end(); });
@@ -21,6 +21,9 @@ test("floors: 11 floors with drawn shapes and nodes", async () => {
   assert.ok(f.some((x) => x.buildingId === "ECE"));
   assert.ok(f.some((x) => x.buildingId === "MECH"));
   assert.ok(f.every((x) => x.shapes.length >= 5 && x.nodes.length >= 5));
+  for (const id of ["ECG", "EC1", "EC2", "MC1", "MC2"]) {
+    assert.ok(f.find((x) => x.id === id)?.mapImage?.startsWith("/maps/"), `${id} photo plan`);
+  }
   assert.ok(f.flatMap((x) => x.shapes).some((s) => Array.isArray(s.pts)), "polygons come back as arrays");
 });
 
@@ -82,6 +85,8 @@ test("ECE and Mechanical cross-building routing and outdoor map", async () => {
   const outdoor = await get("/api/outdoor");
   assert.equal(outdoor.mode, "SCHEMATIC");
   assert.equal(outdoor.geographicAlignment, "pending-survey");
+  assert.equal(outdoor.mapImage, "/maps/campus-overview.jpeg");
+  assert.deepEqual([outdoor.width, outdoor.height], [1026, 768]);
   assert.ok(outdoor.nodes.some((n) => n.id === "O_GATE1"));
   assert.ok(outdoor.entrances.length >= 3);
   const routes = [

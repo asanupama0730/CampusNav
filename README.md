@@ -1,6 +1,6 @@
 # CampusNav
 
-CampusNav is a React/Vite website with an Express API and MySQL map data for SMVITM. It preserves the existing Admin Block map and adds provisional ECE, Civil/Mechanical, and campus-outdoor map data.
+CampusNav is a React/Vite website with an Express API and MySQL map data for SMVITM. It preserves the existing Admin Block map and adds the supplied campus, ECE, and Civil/Mechanical photo plans to the existing searchable routing experience.
 
 ## Status and limitations
 
@@ -46,7 +46,7 @@ npm run db:init
 npm run db:migrate
 ```
 
-Do not initialize, reset, or migrate the existing development database without reviewing the migration and confirming the target. `db:migrate` is additive; it is not a substitute for backing up data.
+For an existing database, do not run `db:init`. Review `backend/scripts/migrate-db.js` and back up the database before running `npm run db:migrate`. The migration preserves Admin Block records and refreshes the provisional campus paths and mapped ECE/Civil/Mechanical floor geometry. Afterward, refresh the read-only website snapshot with `npm --prefix backend run demo:export`.
 
 Run tests and a production frontend build:
 

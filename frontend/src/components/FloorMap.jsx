@@ -102,12 +102,15 @@ export default function FloorMap({ floor, segment, startNode, youNode, destNode,
   };
 
   const poly = pts.map((p) => `${p.x},${p.y}`).join(" ");
+  const buildingName = floor.buildingName || floor.dept || floor.buildingId;
+  const subtitle = floor.dept && floor.dept !== buildingName ? `${buildingName} · ${floor.dept}` : buildingName;
   return (
-    <div className="map">
-      <div className="map__chip"><b>{floor.name}</b><span>{floor.dept}</span></div>
+    <div className={`map${floor.mapImage ? " map--raster" : ""}`}>
+      <div className="map__chip"><b>{floor.name}</b><span>{subtitle}</span></div>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="map__svg" role="img" aria-label={`${floor.name} map`}
         onPointerDown={down} onPointerUp={up} onPointerCancel={up} onPointerMove={move} onWheel={(e) => zoom(e.deltaY < 0 ? 1.12 : 0.89)}>
         <g transform={`translate(${v.x} ${v.y}) scale(${v.k})`}>
+          {floor.mapImage && <image href={floor.mapImage} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />}
           {floor.shapes.map((s, i) => {
             const cls = `shape shape--${s.type}${s.roomId && s.roomId === destRoomId ? " is-dest" : ""}`;
             const geo = s.pts ? <polygon className={cls} points={s.pts.map((p) => p.join(",")).join(" ")} />
