@@ -1,0 +1,75 @@
+import { useEffect, useState } from "react";
+import Home from "./pages/Home";
+import Faculty from "./pages/Faculty";
+import Navigate from "./pages/Navigate";
+import QrScanner from "./components/QrScanner";
+import { DEMO_MODE, getFloors, getOutdoorMap, listPlaces, search } from "./services/api";
+import { useCurrentLocation } from "./hooks/useCurrentLocation";
+import DemoBanner from "./components/DemoBanner";
+
+/**
+ * home | faculty | navigate.  "From" follows the detected location (QR, beacon, GPS)
+ * until the user picks a start point by hand.  QR codes encode  https://<site>/?start=NODE_ID
+ */
+export default function App() {
+  const qrStart = new URLSearchParams(window.location.search).get("start");
+  const loc = useCurrentLocation(qrStart);
+  const [view, setView] = useState("home");
+  const [floors, setFloors] = useState(null);
+  const [places, setPlaces] = useState([]);
+  const [outdoor, setOutdoor] = useState(null);
+  const [loadError, setLoadError] = useState(false);
+  const [from, setFromRaw] = useState(null);
+  const [manual, setManual] = useState(false);
+  const [to, setTo] = useState(null);
+  const [accessible, setAccessible] = useState(false);
+  const [scan, setScan] = useState(false);
+  const [toast, setToast] = useState("");
+
+  const say = (m) => { setToast(m); setTimeout(() => setToast(""), 3200); };
+  const load = () => { setLoadError(false); Promise.all([getFloors(), listPlaces(), getOutdoorMap()]).then(([f, p, o]) => { setFloors(f); setPlaces(p); setOutdoor(o); }).catch(() => setLoadError(true)); };
+  useEffect(load, []);
+
+  const current = loc.loc?.nodeId && {
+    type: "current", current: ["gps", "wifi"].includes(loc.loc.source), roomId: null, nodeId: loc.loc.nodeId, floorId: loc.loc.floorId,
+    buildingId: loc.loc.buildingId, title: "Your location", subtitle: `${loc.loc.title} · ${loc.loc.subtitle}`, source: loc.loc.source,
+  };
+  useEffect(() => { if (current && !manual) setFromRaw(current); }, [loc.loc, manual]); // eslint-disable-line
+
+  const setFrom = (p, byHand) => { setFromRaw(p); if (byHand) setManual(true); };
+  const useCurrent = () => { setManual(false); if (current) setFromRaw(current); else loc.detect(); };
+  const swap = () => { if (!from || !to) return; setFromRaw(to); setManual(true); setTo(from); };
+
+  const go = (dest = to) => {
+    if (!from) return say("Choose where you are first (or scan a QR code).");
+    if (!from.nodeId) return say("Your location is not aligned to a surveyed campus path yet. Choose a starting point or scan a QR checkpoint.");
+    if (!dest) return say("Choose a destination.");
+    if (from.nodeId === dest.nodeId) return say("You’re already there. Choose a different destination.");
+    setTo(dest); setView("navigate");
+  };
+  const quick = async (q) => { const [hit] = await search(q); hit ? go(hit) : say("Room not found."); };
+  const onScanned = async (text) => { setScan(false); setManual(false); await loc.fromQr(text); };
+
+  if (loadError) return (
+    <div className="fullstate"><h1>Map data didn’t load</h1><p>{DEMO_MODE ? "The static demonstration data could not be loaded. Try again." : "Check your connection (or that the backend is running) and try again."}</p>
+      <button className="btn" onClick={load}>Reload maps</button></div>
+  );
+  if (!floors) return <div className="fullstate"><span className="spinner" /><p>Loading floor maps…</p></div>;
+
+  return (
+    <>
+      {view === "home" && (
+        <Home demoMode={DEMO_MODE} places={places} outdoor={outdoor} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
+          current={{ text: loc.status === "found" ? `${loc.loc.title} · ${loc.loc.subtitle}` : loc.status === "locating" ? "Detecting…" : loc.message || "Tap to detect", onUse: useCurrent }}
+          accessible={accessible} setAccessible={setAccessible} onScan={() => setScan(true)}
+          onQuick={quick} onPickPerson={go} onDirections={() => go()} onSwap={swap} onFaculty={() => setView("faculty")} />
+      )}
+      {view === "faculty" && <Faculty demoMode={DEMO_MODE} onBack={() => setView("home")} onPick={(p) => { setView("home"); go(p); }} />}
+      {view === "navigate" && from && to && (
+        <Navigate demoMode={DEMO_MODE} floors={floors} outdoor={outdoor} from={from} to={to} accessible={accessible} onAccessible={setAccessible} onBack={() => setView("home")} />
+      )}
+      {scan && <QrScanner onResult={onScanned} onClose={() => setScan(false)} />}
+      {toast && <div className="toast" role="status">{toast}</div>}
+    </>
+  );
+}

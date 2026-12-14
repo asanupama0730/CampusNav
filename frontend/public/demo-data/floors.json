@@ -1,0 +1,3985 @@
+[
+  {
+    "id": "B",
+    "name": "Basement",
+    "short": "B",
+    "dept": "AI & ML",
+    "w": 990,
+    "h": 1075,
+    "fs": 24,
+    "buildingId": "ADMIN",
+    "verificationStatus": "verified",
+    "shapes": [
+      {
+        "type": "balcony",
+        "label": "Open Air Auditorium",
+        "lx": 730,
+        "ly": 735,
+        "d": "M568,545 L880,545 A312,327 0 0 1 568,872 Z",
+        "roomId": "ADMIN_B_OAA"
+      },
+      {
+        "type": "hall",
+        "label": "AIML Department",
+        "lx": 440,
+        "ly": 440,
+        "pts": [
+          [
+            310,
+            298
+          ],
+          [
+            715,
+            298
+          ],
+          [
+            715,
+            545
+          ],
+          [
+            568,
+            545
+          ],
+          [
+            568,
+            630
+          ],
+          [
+            310,
+            630
+          ]
+        ]
+      },
+      {
+        "type": "room",
+        "label": "General Computer Center",
+        "lx": 351.5,
+        "ly": 115,
+        "x": 223,
+        "y": 22,
+        "w": 257,
+        "h": 186,
+        "roomId": "ADMIN_B_GCC"
+      },
+      {
+        "type": "room",
+        "label": "A-B03",
+        "lx": 598.5,
+        "ly": 115,
+        "x": 482,
+        "y": 22,
+        "w": 233,
+        "h": 186,
+        "roomId": "ADMIN_B_AB03"
+      },
+      {
+        "type": "room",
+        "label": "A-B02",
+        "lx": 831,
+        "ly": 115,
+        "x": 717,
+        "y": 22,
+        "w": 228,
+        "h": 186,
+        "roomId": "ADMIN_B_AB02"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 17",
+        "lx": 529,
+        "ly": 254,
+        "x": 225,
+        "y": 210,
+        "w": 608,
+        "h": 88
+      },
+      {
+        "type": "room",
+        "label": "Chemistry Research Center",
+        "lx": 901.5,
+        "ly": 254,
+        "x": 833,
+        "y": 210,
+        "w": 137,
+        "h": 88,
+        "roomId": "ADMIN_B_CHEM"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 16",
+        "lx": 266.5,
+        "ly": 620,
+        "x": 225,
+        "y": 298,
+        "w": 83,
+        "h": 644
+      },
+      {
+        "type": "room",
+        "label": "ML and DS Staffroom",
+        "lx": 143.5,
+        "ly": 364,
+        "x": 65,
+        "y": 208,
+        "w": 157,
+        "h": 312,
+        "roomId": "ADMIN_B_MLDS"
+      },
+      {
+        "type": "room",
+        "label": "Physics and Chemistry Staffroom",
+        "lx": 143.5,
+        "ly": 660,
+        "x": 65,
+        "y": 522,
+        "w": 157,
+        "h": 276,
+        "roomId": "ADMIN_B_PCS"
+      },
+      {
+        "type": "room",
+        "label": "Maintenance Room",
+        "lx": 122,
+        "ly": 871,
+        "x": 22,
+        "y": 800,
+        "w": 200,
+        "h": 142,
+        "roomId": "ADMIN_B_MAINT"
+      },
+      {
+        "type": "washroom",
+        "label": "Girls & Boys Washroom",
+        "lx": 165,
+        "ly": 1002.5,
+        "x": 22,
+        "y": 945,
+        "w": 286,
+        "h": 115,
+        "roomId": "ADMIN_B_WSH"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 2",
+        "lx": 842.5,
+        "ly": 421.5,
+        "x": 715,
+        "y": 298,
+        "w": 255,
+        "h": 247,
+        "roomId": "ADMIN_B_S2"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 439.5,
+        "ly": 751,
+        "x": 311,
+        "y": 630,
+        "w": 257,
+        "h": 242,
+        "roomId": "ADMIN_B_S1"
+      },
+      {
+        "type": "lift",
+        "label": "Lift",
+        "lx": 613,
+        "ly": 586.5,
+        "x": 568,
+        "y": 545,
+        "w": 90,
+        "h": 83,
+        "roomId": "ADMIN_B_LIFT"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "B_AB02",
+        "floorId": "B",
+        "x": 780,
+        "y": 208,
+        "name": "A-B02",
+        "kind": "room"
+      },
+      {
+        "id": "B_AB03",
+        "floorId": "B",
+        "x": 600,
+        "y": 208,
+        "name": "A-B03",
+        "kind": "room"
+      },
+      {
+        "id": "B_CHEM",
+        "floorId": "B",
+        "x": 833,
+        "y": 254,
+        "name": "Chemistry Research Center",
+        "kind": "room"
+      },
+      {
+        "id": "B_GCC",
+        "floorId": "B",
+        "x": 350,
+        "y": 208,
+        "name": "General Computer Center",
+        "kind": "room"
+      },
+      {
+        "id": "B_LIFT",
+        "floorId": "B",
+        "x": 613,
+        "y": 590,
+        "name": "Lift",
+        "kind": "lift"
+      },
+      {
+        "id": "B_MAINT",
+        "floorId": "B",
+        "x": 222,
+        "y": 870,
+        "name": "Maintenance Room",
+        "kind": "room"
+      },
+      {
+        "id": "B_MLDS",
+        "floorId": "B",
+        "x": 222,
+        "y": 365,
+        "name": "ML and DS Staffroom",
+        "kind": "room"
+      },
+      {
+        "id": "B_OAA",
+        "floorId": "B",
+        "x": 640,
+        "y": 740,
+        "name": "Open Air Auditorium",
+        "kind": "balcony"
+      },
+      {
+        "id": "B_PCS",
+        "floorId": "B",
+        "x": 222,
+        "y": 660,
+        "name": "Physics and Chemistry Staffroom",
+        "kind": "room"
+      },
+      {
+        "id": "B_S1",
+        "floorId": "B",
+        "x": 440,
+        "y": 700,
+        "name": "Staircase 1",
+        "kind": "stairs"
+      },
+      {
+        "id": "B_S2",
+        "floorId": "B",
+        "x": 780,
+        "y": 420,
+        "name": "Staircase 2",
+        "kind": "stairs"
+      },
+      {
+        "id": "B_U0",
+        "floorId": "B",
+        "x": 325,
+        "y": 254,
+        "via": "Corridor 17",
+        "viaType": "corridor"
+      },
+      {
+        "id": "B_U1",
+        "floorId": "B",
+        "x": 350,
+        "y": 254,
+        "via": "Corridor 17",
+        "viaType": "corridor"
+      },
+      {
+        "id": "B_U2",
+        "floorId": "B",
+        "x": 600,
+        "y": 254,
+        "via": "Corridor 17",
+        "viaType": "corridor"
+      },
+      {
+        "id": "B_U3",
+        "floorId": "B",
+        "x": 780,
+        "y": 254,
+        "via": "Corridor 17",
+        "viaType": "corridor"
+      },
+      {
+        "id": "B_U4",
+        "floorId": "B",
+        "x": 820,
+        "y": 254,
+        "via": "Corridor 17",
+        "viaType": "corridor"
+      },
+      {
+        "id": "B_V1",
+        "floorId": "B",
+        "x": 266,
+        "y": 254,
+        "via": "Corridor 17",
+        "viaType": "corridor"
+      },
+      {
+        "id": "B_V1b",
+        "floorId": "B",
+        "x": 266,
+        "y": 324,
+        "via": "Corridor 16",
+        "viaType": "corridor"
+      },
+      {
+        "id": "B_V2",
+        "floorId": "B",
+        "x": 266,
+        "y": 365,
+        "via": "Corridor 16",
+        "viaType": "corridor"
+      },
+      {
+        "id": "B_V3",
+        "floorId": "B",
+        "x": 266,
+        "y": 660,
+        "via": "Corridor 16",
+        "viaType": "corridor"
+      },
+      {
+        "id": "B_V4",
+        "floorId": "B",
+        "x": 266,
+        "y": 870,
+        "via": "Corridor 16",
+        "viaType": "corridor"
+      },
+      {
+        "id": "B_WSH",
+        "floorId": "B",
+        "x": 266,
+        "y": 945,
+        "name": "Girls & Boys Washroom",
+        "kind": "washroom"
+      },
+      {
+        "id": "B_X0",
+        "floorId": "B",
+        "x": 600,
+        "y": 330,
+        "via": "AIML Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "B_X1",
+        "floorId": "B",
+        "x": 325,
+        "y": 324,
+        "via": "AIML Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "B_XL",
+        "floorId": "B",
+        "x": 530,
+        "y": 590,
+        "via": "AIML Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "B_XS1",
+        "floorId": "B",
+        "x": 440,
+        "y": 590,
+        "via": "AIML Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "B_XS2",
+        "floorId": "B",
+        "x": 680,
+        "y": 420,
+        "via": "AIML Department",
+        "viaType": "hall"
+      }
+    ]
+  },
+  {
+    "id": "G",
+    "name": "Ground floor",
+    "short": "G",
+    "dept": "Administration",
+    "w": 710,
+    "h": 590,
+    "fs": 12,
+    "buildingId": "ADMIN",
+    "verificationStatus": "verified",
+    "shapes": [
+      {
+        "type": "hall",
+        "label": "Entry Hall",
+        "lx": 270,
+        "ly": 275,
+        "pts": [
+          [
+            195,
+            152
+          ],
+          [
+            480,
+            152
+          ],
+          [
+            480,
+            240
+          ],
+          [
+            432,
+            240
+          ],
+          [
+            430,
+            350
+          ],
+          [
+            66,
+            350
+          ],
+          [
+            66,
+            228
+          ],
+          [
+            150,
+            227
+          ]
+        ]
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 3",
+        "lx": 334,
+        "ly": 84.5,
+        "x": 317,
+        "y": 17,
+        "w": 34,
+        "h": 135
+      },
+      {
+        "type": "room",
+        "label": "Office",
+        "lx": 415.5,
+        "ly": 84.5,
+        "x": 351,
+        "y": 17,
+        "w": 129,
+        "h": 135,
+        "roomId": "ADMIN_G_OFF"
+      },
+      {
+        "type": "room",
+        "label": "Placement Room",
+        "lx": 383.5,
+        "ly": 36,
+        "x": 352,
+        "y": 17,
+        "w": 63,
+        "h": 38,
+        "roomId": "ADMIN_G_PLC"
+      },
+      {
+        "type": "room",
+        "label": "Seminar Hall",
+        "lx": 567.5,
+        "ly": 84.5,
+        "x": 481,
+        "y": 17,
+        "w": 173,
+        "h": 135,
+        "roomId": "ADMIN_G_SEM"
+      },
+      {
+        "type": "washroom",
+        "label": "Girls Washroom 1",
+        "lx": 669.5,
+        "ly": 98.5,
+        "x": 655,
+        "y": 17,
+        "w": 29,
+        "h": 163,
+        "roomId": "ADMIN_G_GW1"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 2",
+        "lx": 569.5,
+        "ly": 166,
+        "x": 485,
+        "y": 152,
+        "w": 169,
+        "h": 28
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 2",
+        "lx": 537.5,
+        "ly": 209.5,
+        "x": 482,
+        "y": 181,
+        "w": 111,
+        "h": 57,
+        "roomId": "ADMIN_G_S2"
+      },
+      {
+        "type": "lift",
+        "label": "Lift",
+        "lx": 448,
+        "ly": 258.5,
+        "x": 432,
+        "y": 240,
+        "w": 32,
+        "h": 37,
+        "roomId": "ADMIN_G_LIFT"
+      },
+      {
+        "type": "room",
+        "label": "Transport Room",
+        "lx": 35.5,
+        "ly": 259,
+        "x": 5,
+        "y": 228,
+        "w": 61,
+        "h": 62,
+        "roomId": "ADMIN_G_TRANS"
+      },
+      {
+        "type": "room",
+        "label": "CEO Office",
+        "lx": 35.5,
+        "ly": 321,
+        "x": 5,
+        "y": 290,
+        "w": 61,
+        "h": 62,
+        "roomId": "ADMIN_G_CEO"
+      },
+      {
+        "type": "room",
+        "label": "Medical Room",
+        "lx": 55,
+        "ly": 383,
+        "x": 5,
+        "y": 352,
+        "w": 100,
+        "h": 62,
+        "roomId": "ADMIN_G_MED"
+      },
+      {
+        "type": "room",
+        "label": "Dean Room",
+        "lx": 149,
+        "ly": 383,
+        "x": 108,
+        "y": 352,
+        "w": 82,
+        "h": 62,
+        "roomId": "ADMIN_G_DEAN"
+      },
+      {
+        "type": "room",
+        "label": "Principal Room",
+        "lx": 231,
+        "ly": 383,
+        "x": 192,
+        "y": 352,
+        "w": 78,
+        "h": 62,
+        "roomId": "ADMIN_G_PRIN"
+      },
+      {
+        "type": "room",
+        "label": "Board Room",
+        "lx": 302.5,
+        "ly": 412.5,
+        "x": 272,
+        "y": 352,
+        "w": 61,
+        "h": 121,
+        "roomId": "ADMIN_G_BRD"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 1",
+        "lx": 351,
+        "ly": 444,
+        "x": 335,
+        "y": 350,
+        "w": 32,
+        "h": 188
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 400,
+        "ly": 407,
+        "x": 369,
+        "y": 352,
+        "w": 62,
+        "h": 110,
+        "roomId": "ADMIN_G_S1"
+      },
+      {
+        "type": "room",
+        "label": "Incubation Room",
+        "lx": 302.5,
+        "ly": 506.5,
+        "x": 272,
+        "y": 475,
+        "w": 61,
+        "h": 63,
+        "roomId": "ADMIN_G_INC"
+      },
+      {
+        "type": "washroom",
+        "label": "Boys Washroom 1",
+        "lx": 320,
+        "ly": 558,
+        "x": 272,
+        "y": 540,
+        "w": 96,
+        "h": 36,
+        "roomId": "ADMIN_G_BW1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "G_BRD",
+        "floorId": "G",
+        "x": 333,
+        "y": 410,
+        "name": "Board Room",
+        "kind": "room"
+      },
+      {
+        "id": "G_BW1",
+        "floorId": "G",
+        "x": 351,
+        "y": 545,
+        "name": "Boys Washroom 1",
+        "kind": "washroom"
+      },
+      {
+        "id": "G_C1a",
+        "floorId": "G",
+        "x": 351,
+        "y": 356,
+        "via": "Corridor 1",
+        "viaType": "corridor"
+      },
+      {
+        "id": "G_C1b",
+        "floorId": "G",
+        "x": 351,
+        "y": 410,
+        "via": "Corridor 1",
+        "viaType": "corridor"
+      },
+      {
+        "id": "G_C1c",
+        "floorId": "G",
+        "x": 351,
+        "y": 505,
+        "via": "Corridor 1",
+        "viaType": "corridor"
+      },
+      {
+        "id": "G_C1d",
+        "floorId": "G",
+        "x": 351,
+        "y": 538
+      },
+      {
+        "id": "G_C2a",
+        "floorId": "G",
+        "x": 500,
+        "y": 166,
+        "via": "Corridor 2",
+        "viaType": "corridor"
+      },
+      {
+        "id": "G_C2e",
+        "floorId": "G",
+        "x": 645,
+        "y": 166,
+        "via": "Corridor 2",
+        "viaType": "corridor"
+      },
+      {
+        "id": "G_C2m",
+        "floorId": "G",
+        "x": 570,
+        "y": 166,
+        "via": "Corridor 2",
+        "viaType": "corridor"
+      },
+      {
+        "id": "G_C2s",
+        "floorId": "G",
+        "x": 540,
+        "y": 166,
+        "via": "Corridor 2",
+        "viaType": "corridor"
+      },
+      {
+        "id": "G_C3a",
+        "floorId": "G",
+        "x": 334,
+        "y": 36,
+        "via": "Corridor 3",
+        "viaType": "corridor"
+      },
+      {
+        "id": "G_C3b",
+        "floorId": "G",
+        "x": 334,
+        "y": 100,
+        "via": "Corridor 3",
+        "viaType": "corridor"
+      },
+      {
+        "id": "G_C3c",
+        "floorId": "G",
+        "x": 334,
+        "y": 166,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_CEO",
+        "floorId": "G",
+        "x": 66,
+        "y": 321,
+        "name": "CEO Office",
+        "kind": "room"
+      },
+      {
+        "id": "G_DEAN",
+        "floorId": "G",
+        "x": 148,
+        "y": 352,
+        "name": "Dean Room",
+        "kind": "room"
+      },
+      {
+        "id": "G_EN2",
+        "floorId": "G",
+        "x": 170,
+        "y": 240,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_ENT",
+        "floorId": "G",
+        "x": 180,
+        "y": 195,
+        "name": "Main Entrance"
+      },
+      {
+        "id": "G_GW1",
+        "floorId": "G",
+        "x": 655,
+        "y": 166,
+        "name": "Girls Washroom 1",
+        "kind": "washroom"
+      },
+      {
+        "id": "G_HA",
+        "floorId": "G",
+        "x": 250,
+        "y": 200,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_HB",
+        "floorId": "G",
+        "x": 334,
+        "y": 200,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_HC",
+        "floorId": "G",
+        "x": 334,
+        "y": 318,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_HD",
+        "floorId": "G",
+        "x": 470,
+        "y": 166,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_HL",
+        "floorId": "G",
+        "x": 400,
+        "y": 258,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_HM",
+        "floorId": "G",
+        "x": 334,
+        "y": 258,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_INC",
+        "floorId": "G",
+        "x": 333,
+        "y": 505,
+        "name": "Incubation Room",
+        "kind": "room"
+      },
+      {
+        "id": "G_LIFT",
+        "floorId": "G",
+        "x": 448,
+        "y": 258,
+        "name": "Lift",
+        "kind": "lift"
+      },
+      {
+        "id": "G_MED",
+        "floorId": "G",
+        "x": 85,
+        "y": 352,
+        "name": "Medical Room",
+        "kind": "room"
+      },
+      {
+        "id": "G_OFF",
+        "floorId": "G",
+        "x": 351,
+        "y": 100,
+        "name": "Office",
+        "kind": "room"
+      },
+      {
+        "id": "G_P1",
+        "floorId": "G",
+        "x": 85,
+        "y": 318,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_P2",
+        "floorId": "G",
+        "x": 148,
+        "y": 318,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_P3",
+        "floorId": "G",
+        "x": 231,
+        "y": 318,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_PLC",
+        "floorId": "G",
+        "x": 352,
+        "y": 36,
+        "name": "Placement Room",
+        "kind": "room"
+      },
+      {
+        "id": "G_PRIN",
+        "floorId": "G",
+        "x": 231,
+        "y": 352,
+        "name": "Principal Room",
+        "kind": "room"
+      },
+      {
+        "id": "G_S1",
+        "floorId": "G",
+        "x": 400,
+        "y": 410,
+        "name": "Staircase 1",
+        "kind": "stairs"
+      },
+      {
+        "id": "G_S2",
+        "floorId": "G",
+        "x": 540,
+        "y": 200,
+        "name": "Staircase 2",
+        "kind": "stairs"
+      },
+      {
+        "id": "G_SEM",
+        "floorId": "G",
+        "x": 570,
+        "y": 152,
+        "name": "Seminar Hall",
+        "kind": "room"
+      },
+      {
+        "id": "G_T1",
+        "floorId": "G",
+        "x": 110,
+        "y": 262,
+        "via": "Entry Hall",
+        "viaType": "hall"
+      },
+      {
+        "id": "G_TRANS",
+        "floorId": "G",
+        "x": 66,
+        "y": 259,
+        "name": "Transport Room",
+        "kind": "room"
+      }
+    ]
+  },
+  {
+    "id": "F1",
+    "name": "First floor",
+    "short": "1",
+    "dept": "Basic Science & Labs",
+    "w": 1000,
+    "h": 620,
+    "fs": 17,
+    "buildingId": "ADMIN",
+    "verificationStatus": "verified",
+    "shapes": [
+      {
+        "type": "hall",
+        "label": "",
+        "lx": 640,
+        "ly": 340,
+        "pts": [
+          [
+            511,
+            278
+          ],
+          [
+            766,
+            278
+          ],
+          [
+            766,
+            384
+          ],
+          [
+            658,
+            386
+          ],
+          [
+            658,
+            466
+          ],
+          [
+            556,
+            466
+          ],
+          [
+            556,
+            418
+          ],
+          [
+            511,
+            418
+          ]
+        ]
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 6",
+        "lx": 613,
+        "ly": 175,
+        "x": 593,
+        "y": 72,
+        "w": 40,
+        "h": 206
+      },
+      {
+        "type": "room",
+        "label": "A101",
+        "lx": 699,
+        "ly": 104,
+        "x": 634,
+        "y": 72,
+        "w": 130,
+        "h": 64,
+        "roomId": "ADMIN_F1_A101"
+      },
+      {
+        "type": "room",
+        "label": "A102",
+        "lx": 699,
+        "ly": 168,
+        "x": 634,
+        "y": 136,
+        "w": 130,
+        "h": 64,
+        "roomId": "ADMIN_F1_A102"
+      },
+      {
+        "type": "room",
+        "label": "Server Room",
+        "lx": 699,
+        "ly": 239,
+        "x": 634,
+        "y": 200,
+        "w": 130,
+        "h": 78,
+        "roomId": "ADMIN_F1_SRV"
+      },
+      {
+        "type": "room",
+        "label": "CAED Lab",
+        "lx": 859.5,
+        "ly": 239,
+        "x": 766,
+        "y": 200,
+        "w": 187,
+        "h": 78,
+        "roomId": "ADMIN_F1_CAED"
+      },
+      {
+        "type": "washroom",
+        "label": "Girls Washroom 2",
+        "lx": 969,
+        "ly": 256,
+        "x": 953,
+        "y": 200,
+        "w": 32,
+        "h": 112,
+        "roomId": "ADMIN_F1_GW2"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 5",
+        "lx": 859.5,
+        "ly": 295,
+        "x": 766,
+        "y": 278,
+        "w": 187,
+        "h": 34
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 2",
+        "lx": 875.5,
+        "ly": 349,
+        "x": 766,
+        "y": 314,
+        "w": 219,
+        "h": 70,
+        "roomId": "ADMIN_F1_S2"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 4",
+        "lx": 401,
+        "ly": 296.5,
+        "x": 247,
+        "y": 278,
+        "w": 308,
+        "h": 37
+      },
+      {
+        "type": "room",
+        "label": "A104",
+        "lx": 287.5,
+        "ly": 364.5,
+        "x": 247,
+        "y": 315,
+        "w": 81,
+        "h": 99,
+        "roomId": "ADMIN_F1_A104"
+      },
+      {
+        "type": "room",
+        "label": "A103",
+        "lx": 369,
+        "ly": 364.5,
+        "x": 328,
+        "y": 315,
+        "w": 82,
+        "h": 99,
+        "roomId": "ADMIN_F1_A103"
+      },
+      {
+        "type": "room",
+        "label": "Basic Science Staffroom",
+        "lx": 460.5,
+        "ly": 364.5,
+        "x": 410,
+        "y": 315,
+        "w": 101,
+        "h": 99,
+        "roomId": "ADMIN_F1_BSS"
+      },
+      {
+        "type": "room",
+        "label": "A105",
+        "lx": 460.5,
+        "ly": 440.5,
+        "x": 410,
+        "y": 416,
+        "w": 101,
+        "h": 49,
+        "roomId": "ADMIN_F1_A105"
+      },
+      {
+        "type": "room",
+        "label": "A106",
+        "lx": 460.5,
+        "ly": 490.5,
+        "x": 410,
+        "y": 466,
+        "w": 101,
+        "h": 49,
+        "roomId": "ADMIN_F1_A106"
+      },
+      {
+        "type": "room",
+        "label": "TR Room",
+        "lx": 460.5,
+        "ly": 537,
+        "x": 410,
+        "y": 517,
+        "w": 101,
+        "h": 40,
+        "roomId": "ADMIN_F1_TR"
+      },
+      {
+        "type": "washroom",
+        "label": "Boys Washroom 2",
+        "lx": 482.5,
+        "ly": 576.5,
+        "x": 410,
+        "y": 559,
+        "w": 145,
+        "h": 35,
+        "roomId": "ADMIN_F1_BW2"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 606.5,
+        "ly": 530,
+        "x": 556,
+        "y": 466,
+        "w": 101,
+        "h": 128,
+        "roomId": "ADMIN_F1_S1"
+      },
+      {
+        "type": "balcony",
+        "label": "Balcony",
+        "lx": 722,
+        "ly": 448,
+        "d": "M658,386 L768,386 A110,110 0 0 1 658,496 Z"
+      },
+      {
+        "type": "lift",
+        "label": "Lift",
+        "lx": 689,
+        "ly": 408,
+        "x": 658,
+        "y": 386,
+        "w": 62,
+        "h": 44,
+        "roomId": "ADMIN_F1_LIFT"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "F1_A101",
+        "floorId": "F1",
+        "x": 634,
+        "y": 104,
+        "name": "A101",
+        "kind": "room"
+      },
+      {
+        "id": "F1_A102",
+        "floorId": "F1",
+        "x": 634,
+        "y": 168,
+        "name": "A102",
+        "kind": "room"
+      },
+      {
+        "id": "F1_A103",
+        "floorId": "F1",
+        "x": 369,
+        "y": 315,
+        "name": "A103",
+        "kind": "room"
+      },
+      {
+        "id": "F1_A104",
+        "floorId": "F1",
+        "x": 288,
+        "y": 315,
+        "name": "A104",
+        "kind": "room"
+      },
+      {
+        "id": "F1_A105",
+        "floorId": "F1",
+        "x": 511,
+        "y": 440,
+        "name": "A105",
+        "kind": "room"
+      },
+      {
+        "id": "F1_A106",
+        "floorId": "F1",
+        "x": 511,
+        "y": 490,
+        "name": "A106",
+        "kind": "room"
+      },
+      {
+        "id": "F1_BSS",
+        "floorId": "F1",
+        "x": 511,
+        "y": 365,
+        "name": "Basic Science Staffroom",
+        "kind": "room"
+      },
+      {
+        "id": "F1_BW2",
+        "floorId": "F1",
+        "x": 533,
+        "y": 559,
+        "name": "Boys Washroom 2",
+        "kind": "washroom"
+      },
+      {
+        "id": "F1_C5a",
+        "floorId": "F1",
+        "x": 800,
+        "y": 296,
+        "via": "Corridor 5",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F1_C5b",
+        "floorId": "F1",
+        "x": 860,
+        "y": 296,
+        "via": "Corridor 5",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F1_C5c",
+        "floorId": "F1",
+        "x": 940,
+        "y": 296,
+        "via": "Corridor 5",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F1_C6a",
+        "floorId": "F1",
+        "x": 613,
+        "y": 104,
+        "via": "Corridor 6",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F1_C6b",
+        "floorId": "F1",
+        "x": 613,
+        "y": 168,
+        "via": "Corridor 6",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F1_C6c",
+        "floorId": "F1",
+        "x": 613,
+        "y": 240,
+        "via": "Corridor 6",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F1_CAED",
+        "floorId": "F1",
+        "x": 860,
+        "y": 278,
+        "name": "CAED Lab",
+        "kind": "room"
+      },
+      {
+        "id": "F1_GW2",
+        "floorId": "F1",
+        "x": 953,
+        "y": 296,
+        "name": "Girls Washroom 2",
+        "kind": "washroom"
+      },
+      {
+        "id": "F1_JA",
+        "floorId": "F1",
+        "x": 613,
+        "y": 296
+      },
+      {
+        "id": "F1_JB",
+        "floorId": "F1",
+        "x": 690,
+        "y": 296
+      },
+      {
+        "id": "F1_JL",
+        "floorId": "F1",
+        "x": 690,
+        "y": 350
+      },
+      {
+        "id": "F1_JS",
+        "floorId": "F1",
+        "x": 606,
+        "y": 430
+      },
+      {
+        "id": "F1_K1",
+        "floorId": "F1",
+        "x": 288,
+        "y": 296,
+        "via": "Corridor 4",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F1_K2",
+        "floorId": "F1",
+        "x": 369,
+        "y": 296,
+        "via": "Corridor 4",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F1_K4",
+        "floorId": "F1",
+        "x": 530,
+        "y": 296,
+        "via": "Corridor 4",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F1_LIFT",
+        "floorId": "F1",
+        "x": 690,
+        "y": 408,
+        "name": "Lift",
+        "kind": "lift"
+      },
+      {
+        "id": "F1_S1",
+        "floorId": "F1",
+        "x": 606,
+        "y": 510,
+        "name": "Staircase 1",
+        "kind": "stairs"
+      },
+      {
+        "id": "F1_S2",
+        "floorId": "F1",
+        "x": 800,
+        "y": 335,
+        "name": "Staircase 2",
+        "kind": "stairs"
+      },
+      {
+        "id": "F1_SRV",
+        "floorId": "F1",
+        "x": 634,
+        "y": 240,
+        "name": "Server Room",
+        "kind": "room"
+      },
+      {
+        "id": "F1_TR",
+        "floorId": "F1",
+        "x": 511,
+        "y": 537,
+        "name": "TR Room",
+        "kind": "room"
+      },
+      {
+        "id": "F1_V0",
+        "floorId": "F1",
+        "x": 533,
+        "y": 380
+      },
+      {
+        "id": "F1_V1",
+        "floorId": "F1",
+        "x": 533,
+        "y": 440
+      },
+      {
+        "id": "F1_V2",
+        "floorId": "F1",
+        "x": 533,
+        "y": 490
+      },
+      {
+        "id": "F1_V3",
+        "floorId": "F1",
+        "x": 533,
+        "y": 537
+      }
+    ]
+  },
+  {
+    "id": "F2",
+    "name": "Second floor",
+    "short": "2",
+    "dept": "CSE",
+    "w": 706,
+    "h": 500,
+    "fs": 12,
+    "buildingId": "ADMIN",
+    "verificationStatus": "verified",
+    "shapes": [
+      {
+        "type": "hall",
+        "label": "CSE Department",
+        "lx": 430,
+        "ly": 252,
+        "pts": [
+          [
+            253,
+            238
+          ],
+          [
+            333,
+            238
+          ],
+          [
+            333,
+            203
+          ],
+          [
+            494,
+            203
+          ],
+          [
+            494,
+            300
+          ],
+          [
+            391,
+            303
+          ],
+          [
+            391,
+            380
+          ],
+          [
+            295,
+            380
+          ],
+          [
+            295,
+            333
+          ],
+          [
+            253,
+            333
+          ]
+        ]
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 10",
+        "lx": 350.5,
+        "ly": 105.5,
+        "x": 333,
+        "y": 8,
+        "w": 35,
+        "h": 195
+      },
+      {
+        "type": "room",
+        "label": "A201",
+        "lx": 430,
+        "ly": 39,
+        "x": 370,
+        "y": 10,
+        "w": 120,
+        "h": 58,
+        "roomId": "ADMIN_F2_A201"
+      },
+      {
+        "type": "room",
+        "label": "A202",
+        "lx": 430,
+        "ly": 99,
+        "x": 370,
+        "y": 70,
+        "w": 120,
+        "h": 58,
+        "roomId": "ADMIN_F2_A202"
+      },
+      {
+        "type": "room",
+        "label": "HOD Cabin",
+        "lx": 430,
+        "ly": 165,
+        "x": 370,
+        "y": 130,
+        "w": 120,
+        "h": 70,
+        "roomId": "ADMIN_F2_HOD"
+      },
+      {
+        "type": "room",
+        "label": "CSE Staffroom 2",
+        "lx": 581,
+        "ly": 166.5,
+        "x": 494,
+        "y": 130,
+        "w": 174,
+        "h": 73,
+        "roomId": "ADMIN_F2_STF2"
+      },
+      {
+        "type": "washroom",
+        "label": "Girls Washroom 3",
+        "lx": 683,
+        "ly": 182,
+        "x": 669,
+        "y": 132,
+        "w": 28,
+        "h": 100,
+        "roomId": "ADMIN_F2_GW3"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 11",
+        "lx": 581.5,
+        "ly": 218.5,
+        "x": 494,
+        "y": 205,
+        "w": 175,
+        "h": 27
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 2",
+        "lx": 595.5,
+        "ly": 268,
+        "x": 494,
+        "y": 236,
+        "w": 203,
+        "h": 64,
+        "roomId": "ADMIN_F2_S2"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 9",
+        "lx": 169,
+        "ly": 220.5,
+        "x": 5,
+        "y": 203,
+        "w": 328,
+        "h": 35
+      },
+      {
+        "type": "room",
+        "label": "A204",
+        "lx": 43.5,
+        "ly": 286.5,
+        "x": 5,
+        "y": 240,
+        "w": 77,
+        "h": 93,
+        "roomId": "ADMIN_F2_A204"
+      },
+      {
+        "type": "room",
+        "label": "A203",
+        "lx": 121,
+        "ly": 286.5,
+        "x": 82,
+        "y": 240,
+        "w": 78,
+        "h": 93,
+        "roomId": "ADMIN_F2_A203"
+      },
+      {
+        "type": "room",
+        "label": "CSE Staffroom 1",
+        "lx": 206.5,
+        "ly": 286.5,
+        "x": 160,
+        "y": 240,
+        "w": 93,
+        "h": 93,
+        "roomId": "ADMIN_F2_STF1"
+      },
+      {
+        "type": "room",
+        "label": "A206",
+        "lx": 206.5,
+        "ly": 370,
+        "x": 160,
+        "y": 333,
+        "w": 93,
+        "h": 74,
+        "roomId": "ADMIN_F2_A206"
+      },
+      {
+        "type": "room",
+        "label": "A207",
+        "lx": 206.5,
+        "ly": 436.5,
+        "x": 160,
+        "y": 408,
+        "w": 93,
+        "h": 57,
+        "roomId": "ADMIN_F2_A207"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 8",
+        "lx": 275,
+        "ly": 399,
+        "x": 255,
+        "y": 333,
+        "w": 40,
+        "h": 132
+      },
+      {
+        "type": "washroom",
+        "label": "Boys Washroom 3",
+        "lx": 226.5,
+        "ly": 481.5,
+        "x": 160,
+        "y": 466,
+        "w": 133,
+        "h": 31,
+        "roomId": "ADMIN_F2_BW3"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 342.5,
+        "ly": 438.5,
+        "x": 297,
+        "y": 380,
+        "w": 91,
+        "h": 117,
+        "roomId": "ADMIN_F2_S1"
+      },
+      {
+        "type": "balcony",
+        "label": "Balcony 2",
+        "lx": 455,
+        "ly": 375,
+        "d": "M390,300 L494,300 A104,108 0 0 1 390,408 Z"
+      },
+      {
+        "type": "lift",
+        "label": "Lift",
+        "lx": 415.5,
+        "ly": 322.5,
+        "x": 391,
+        "y": 303,
+        "w": 49,
+        "h": 39,
+        "roomId": "ADMIN_F2_LIFT"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "F2_A201",
+        "floorId": "F2",
+        "x": 370,
+        "y": 40,
+        "name": "A201",
+        "kind": "room"
+      },
+      {
+        "id": "F2_A202",
+        "floorId": "F2",
+        "x": 370,
+        "y": 100,
+        "name": "A202",
+        "kind": "room"
+      },
+      {
+        "id": "F2_A203",
+        "floorId": "F2",
+        "x": 121,
+        "y": 240,
+        "name": "A203",
+        "kind": "room"
+      },
+      {
+        "id": "F2_A204",
+        "floorId": "F2",
+        "x": 44,
+        "y": 240,
+        "name": "A204",
+        "kind": "room"
+      },
+      {
+        "id": "F2_A206",
+        "floorId": "F2",
+        "x": 253,
+        "y": 370,
+        "name": "A206",
+        "kind": "room"
+      },
+      {
+        "id": "F2_A207",
+        "floorId": "F2",
+        "x": 253,
+        "y": 437,
+        "name": "A207",
+        "kind": "room"
+      },
+      {
+        "id": "F2_BW3",
+        "floorId": "F2",
+        "x": 275,
+        "y": 470,
+        "name": "Boys Washroom 3",
+        "kind": "washroom"
+      },
+      {
+        "id": "F2_C8a",
+        "floorId": "F2",
+        "x": 275,
+        "y": 370,
+        "via": "Corridor 8",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F2_C8b",
+        "floorId": "F2",
+        "x": 275,
+        "y": 437,
+        "via": "Corridor 8",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F2_C8c",
+        "floorId": "F2",
+        "x": 275,
+        "y": 466
+      },
+      {
+        "id": "F2_C8t",
+        "floorId": "F2",
+        "x": 275,
+        "y": 350,
+        "via": "Corridor 8",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F2_GW3",
+        "floorId": "F2",
+        "x": 669,
+        "y": 218,
+        "name": "Girls Washroom 3",
+        "kind": "washroom"
+      },
+      {
+        "id": "F2_HOD",
+        "floorId": "F2",
+        "x": 370,
+        "y": 165,
+        "name": "HOD Cabin",
+        "kind": "room"
+      },
+      {
+        "id": "F2_LIFT",
+        "floorId": "F2",
+        "x": 415,
+        "y": 322,
+        "name": "Lift",
+        "kind": "lift"
+      },
+      {
+        "id": "F2_M1",
+        "floorId": "F2",
+        "x": 44,
+        "y": 220,
+        "via": "Corridor 9",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F2_M2",
+        "floorId": "F2",
+        "x": 121,
+        "y": 220,
+        "via": "Corridor 9",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F2_M3",
+        "floorId": "F2",
+        "x": 206,
+        "y": 220,
+        "via": "Corridor 9",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F2_O1",
+        "floorId": "F2",
+        "x": 350,
+        "y": 215,
+        "via": "CSE Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F2_O2",
+        "floorId": "F2",
+        "x": 430,
+        "y": 218,
+        "via": "CSE Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F2_OL",
+        "floorId": "F2",
+        "x": 415,
+        "y": 260,
+        "via": "CSE Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F2_OM",
+        "floorId": "F2",
+        "x": 350,
+        "y": 260,
+        "via": "CSE Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F2_OS",
+        "floorId": "F2",
+        "x": 340,
+        "y": 350,
+        "via": "CSE Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F2_R1",
+        "floorId": "F2",
+        "x": 560,
+        "y": 218,
+        "via": "Corridor 11",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F2_R2",
+        "floorId": "F2",
+        "x": 640,
+        "y": 218,
+        "via": "Corridor 11",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F2_S1",
+        "floorId": "F2",
+        "x": 342,
+        "y": 430,
+        "name": "Staircase 1",
+        "kind": "stairs"
+      },
+      {
+        "id": "F2_S2",
+        "floorId": "F2",
+        "x": 560,
+        "y": 265,
+        "name": "Staircase 2",
+        "kind": "stairs"
+      },
+      {
+        "id": "F2_STF1",
+        "floorId": "F2",
+        "x": 206,
+        "y": 240,
+        "name": "CSE Staffroom 1",
+        "kind": "room"
+      },
+      {
+        "id": "F2_STF2",
+        "floorId": "F2",
+        "x": 560,
+        "y": 203,
+        "name": "CSE Staffroom 2",
+        "kind": "room"
+      },
+      {
+        "id": "F2_T1",
+        "floorId": "F2",
+        "x": 350,
+        "y": 40,
+        "via": "Corridor 10",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F2_T2",
+        "floorId": "F2",
+        "x": 350,
+        "y": 100,
+        "via": "Corridor 10",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F2_T3",
+        "floorId": "F2",
+        "x": 350,
+        "y": 165,
+        "via": "Corridor 10",
+        "viaType": "corridor"
+      }
+    ]
+  },
+  {
+    "id": "F3",
+    "name": "Third floor",
+    "short": "3",
+    "dept": "DS (AI & DS)",
+    "w": 1263,
+    "h": 841,
+    "fs": 22,
+    "buildingId": "ADMIN",
+    "verificationStatus": "verified",
+    "shapes": [
+      {
+        "type": "balcony",
+        "label": "Balcony 3",
+        "lx": 385,
+        "ly": 470,
+        "d": "M315,375 A183,163 0 0 0 498,538 L498,375 Z"
+      },
+      {
+        "type": "hall",
+        "label": "DS Department",
+        "lx": 430,
+        "ly": 318,
+        "pts": [
+          [
+            320,
+            275
+          ],
+          [
+            715,
+            275
+          ],
+          [
+            715,
+            282
+          ],
+          [
+            758,
+            315
+          ],
+          [
+            758,
+            364
+          ],
+          [
+            715,
+            364
+          ],
+          [
+            715,
+            375
+          ],
+          [
+            630,
+            375
+          ],
+          [
+            630,
+            492
+          ],
+          [
+            498,
+            492
+          ],
+          [
+            498,
+            375
+          ],
+          [
+            320,
+            375
+          ]
+        ]
+      },
+      {
+        "type": "room",
+        "label": "A303",
+        "lx": 515.5,
+        "ly": 44.5,
+        "x": 402,
+        "y": 10,
+        "w": 227,
+        "h": 69,
+        "roomId": "ADMIN_F3_A303"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 13",
+        "lx": 672.5,
+        "ly": 142.5,
+        "x": 630,
+        "y": 10,
+        "w": 85,
+        "h": 265
+      },
+      {
+        "type": "washroom",
+        "label": "Boys Washroom 4",
+        "lx": 82.5,
+        "ly": 176.5,
+        "x": 37,
+        "y": 80,
+        "w": 91,
+        "h": 193,
+        "roomId": "ADMIN_F3_BW4"
+      },
+      {
+        "type": "room",
+        "label": "A306",
+        "lx": 213,
+        "ly": 151,
+        "x": 130,
+        "y": 80,
+        "w": 166,
+        "h": 142,
+        "roomId": "ADMIN_F3_A306"
+      },
+      {
+        "type": "room",
+        "label": "HOD Cabin",
+        "lx": 349,
+        "ly": 151,
+        "x": 297,
+        "y": 80,
+        "w": 104,
+        "h": 142,
+        "roomId": "ADMIN_F3_HOD"
+      },
+      {
+        "type": "room",
+        "label": "A304",
+        "lx": 515.5,
+        "ly": 151,
+        "x": 402,
+        "y": 80,
+        "w": 227,
+        "h": 142,
+        "roomId": "ADMIN_F3_A304"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 12",
+        "lx": 379.5,
+        "ly": 248.5,
+        "x": 130,
+        "y": 224,
+        "w": 499,
+        "h": 49
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 178.5,
+        "ly": 324.5,
+        "x": 37,
+        "y": 275,
+        "w": 283,
+        "h": 99,
+        "roomId": "ADMIN_F3_S1"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 14",
+        "lx": 994,
+        "ly": 339.5,
+        "x": 758,
+        "y": 315,
+        "w": 472,
+        "h": 49
+      },
+      {
+        "type": "room",
+        "label": "Computer Center 3",
+        "lx": 807.5,
+        "ly": 420.5,
+        "x": 710,
+        "y": 364,
+        "w": 195,
+        "h": 113,
+        "roomId": "ADMIN_F3_CC3"
+      },
+      {
+        "type": "room",
+        "label": "A302",
+        "lx": 1008.5,
+        "ly": 420.5,
+        "x": 907,
+        "y": 364,
+        "w": 203,
+        "h": 113,
+        "roomId": "ADMIN_F3_A302"
+      },
+      {
+        "type": "room",
+        "label": "Physics Research Center",
+        "lx": 1171,
+        "ly": 420.5,
+        "x": 1112,
+        "y": 364,
+        "w": 118,
+        "h": 113,
+        "roomId": "ADMIN_F3_PRC"
+      },
+      {
+        "type": "room",
+        "label": "VTU Research Center, Dept of CSE",
+        "lx": 870,
+        "ly": 523.5,
+        "x": 710,
+        "y": 480,
+        "w": 320,
+        "h": 87,
+        "roomId": "ADMIN_F3_VTU"
+      },
+      {
+        "type": "room",
+        "label": "Computer Center 2",
+        "lx": 825,
+        "ly": 667.5,
+        "x": 710,
+        "y": 570,
+        "w": 230,
+        "h": 195,
+        "roomId": "ADMIN_F3_CC2"
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 15",
+        "lx": 670,
+        "ly": 539,
+        "x": 630,
+        "y": 375,
+        "w": 80,
+        "h": 328
+      },
+      {
+        "type": "washroom",
+        "label": "Girls Washroom",
+        "lx": 670,
+        "ly": 734,
+        "x": 630,
+        "y": 703,
+        "w": 80,
+        "h": 62,
+        "roomId": "ADMIN_F3_GW"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 2",
+        "lx": 563,
+        "ly": 628.5,
+        "x": 498,
+        "y": 492,
+        "w": 130,
+        "h": 273,
+        "roomId": "ADMIN_F3_S2"
+      },
+      {
+        "type": "lift",
+        "label": "Lift",
+        "lx": 462.5,
+        "ly": 416.5,
+        "x": 427,
+        "y": 375,
+        "w": 71,
+        "h": 83,
+        "roomId": "ADMIN_F3_LIFT"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "F3_A302",
+        "floorId": "F3",
+        "x": 1008,
+        "y": 364,
+        "name": "A302",
+        "kind": "room"
+      },
+      {
+        "id": "F3_A303",
+        "floorId": "F3",
+        "x": 629,
+        "y": 45,
+        "name": "A303",
+        "kind": "room"
+      },
+      {
+        "id": "F3_A304",
+        "floorId": "F3",
+        "x": 515,
+        "y": 222,
+        "name": "A304",
+        "kind": "room"
+      },
+      {
+        "id": "F3_A306",
+        "floorId": "F3",
+        "x": 213,
+        "y": 222,
+        "name": "A306",
+        "kind": "room"
+      },
+      {
+        "id": "F3_BW4",
+        "floorId": "F3",
+        "x": 128,
+        "y": 248,
+        "name": "Boys Washroom 4",
+        "kind": "washroom"
+      },
+      {
+        "id": "F3_CC2",
+        "floorId": "F3",
+        "x": 710,
+        "y": 640,
+        "name": "Computer Center 2",
+        "kind": "room"
+      },
+      {
+        "id": "F3_CC3",
+        "floorId": "F3",
+        "x": 808,
+        "y": 364,
+        "name": "Computer Center 3",
+        "kind": "room"
+      },
+      {
+        "id": "F3_D_a",
+        "floorId": "F3",
+        "x": 672,
+        "y": 45,
+        "via": "Corridor 13",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_D_b",
+        "floorId": "F3",
+        "x": 672,
+        "y": 248,
+        "via": "Corridor 13",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_D_c",
+        "floorId": "F3",
+        "x": 672,
+        "y": 300,
+        "via": "DS Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F3_E1",
+        "floorId": "F3",
+        "x": 213,
+        "y": 248,
+        "via": "Corridor 12",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_E2",
+        "floorId": "F3",
+        "x": 349,
+        "y": 248,
+        "via": "Corridor 12",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_E3",
+        "floorId": "F3",
+        "x": 515,
+        "y": 248,
+        "via": "Corridor 12",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_GW",
+        "floorId": "F3",
+        "x": 670,
+        "y": 705,
+        "name": "Girls Washroom",
+        "kind": "washroom"
+      },
+      {
+        "id": "F3_HOD",
+        "floorId": "F3",
+        "x": 349,
+        "y": 222,
+        "name": "HOD Cabin",
+        "kind": "room"
+      },
+      {
+        "id": "F3_LIFT",
+        "floorId": "F3",
+        "x": 462,
+        "y": 420,
+        "name": "Lift",
+        "kind": "lift"
+      },
+      {
+        "id": "F3_LW",
+        "floorId": "F3",
+        "x": 462,
+        "y": 330,
+        "via": "DS Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F3_N1",
+        "floorId": "F3",
+        "x": 740,
+        "y": 340,
+        "via": "DS Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F3_N3",
+        "floorId": "F3",
+        "x": 808,
+        "y": 340,
+        "via": "Corridor 14",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_N4",
+        "floorId": "F3",
+        "x": 1008,
+        "y": 340,
+        "via": "Corridor 14",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_N5",
+        "floorId": "F3",
+        "x": 1170,
+        "y": 340,
+        "via": "Corridor 14",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_PRC",
+        "floorId": "F3",
+        "x": 1170,
+        "y": 364,
+        "name": "Physics Research Center",
+        "kind": "room"
+      },
+      {
+        "id": "F3_Q1",
+        "floorId": "F3",
+        "x": 670,
+        "y": 420,
+        "via": "Corridor 15",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_Q2",
+        "floorId": "F3",
+        "x": 670,
+        "y": 523,
+        "via": "Corridor 15",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_Q3",
+        "floorId": "F3",
+        "x": 670,
+        "y": 640,
+        "via": "Corridor 15",
+        "viaType": "corridor"
+      },
+      {
+        "id": "F3_S1",
+        "floorId": "F3",
+        "x": 250,
+        "y": 325,
+        "name": "Staircase 1",
+        "kind": "stairs"
+      },
+      {
+        "id": "F3_S2",
+        "floorId": "F3",
+        "x": 563,
+        "y": 560,
+        "name": "Staircase 2",
+        "kind": "stairs"
+      },
+      {
+        "id": "F3_VTU",
+        "floorId": "F3",
+        "x": 710,
+        "y": 523,
+        "name": "VTU Research Center, Dept of CSE",
+        "kind": "room"
+      },
+      {
+        "id": "F3_W0",
+        "floorId": "F3",
+        "x": 560,
+        "y": 330,
+        "via": "DS Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F3_W1",
+        "floorId": "F3",
+        "x": 700,
+        "y": 330,
+        "via": "DS Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F3_WS",
+        "floorId": "F3",
+        "x": 350,
+        "y": 325,
+        "via": "DS Department",
+        "viaType": "hall"
+      },
+      {
+        "id": "F3_WT",
+        "floorId": "F3",
+        "x": 563,
+        "y": 440,
+        "via": "DS Department",
+        "viaType": "hall"
+      }
+    ]
+  },
+  {
+    "id": "ECG",
+    "name": "ECE Ground floor",
+    "short": "G",
+    "dept": "ECE",
+    "w": 920,
+    "h": 620,
+    "fs": 16,
+    "buildingId": "ECE",
+    "verificationStatus": "provisional",
+    "shapes": [
+      {
+        "type": "hall",
+        "label": "ECE Entrance Hall",
+        "lx": 460,
+        "ly": 320,
+        "pts": [
+          [
+            280,
+            210
+          ],
+          [
+            640,
+            210
+          ],
+          [
+            640,
+            430
+          ],
+          [
+            280,
+            430
+          ]
+        ]
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 1",
+        "lx": 460,
+        "ly": 245,
+        "x": 280,
+        "y": 210,
+        "w": 360,
+        "h": 70
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 2",
+        "lx": 215,
+        "ly": 375,
+        "x": 150,
+        "y": 260,
+        "w": 130,
+        "h": 230
+      },
+      {
+        "type": "room",
+        "label": "B001",
+        "lx": 150,
+        "ly": 200,
+        "x": 50,
+        "y": 150,
+        "w": 200,
+        "h": 100,
+        "roomId": "ECE_ECG_B001"
+      },
+      {
+        "type": "room",
+        "label": "B002",
+        "lx": 150,
+        "ly": 300,
+        "x": 50,
+        "y": 250,
+        "w": 200,
+        "h": 100,
+        "roomId": "ECE_ECG_B002"
+      },
+      {
+        "type": "room",
+        "label": "B003",
+        "lx": 745,
+        "ly": 200,
+        "x": 640,
+        "y": 150,
+        "w": 210,
+        "h": 100,
+        "roomId": "ECE_ECG_B003"
+      },
+      {
+        "type": "room",
+        "label": "Embedded System Lab",
+        "lx": 460,
+        "ly": 355,
+        "x": 350,
+        "y": 280,
+        "w": 220,
+        "h": 150,
+        "roomId": "ECE_ECG_EMBLAB"
+      },
+      {
+        "type": "room",
+        "label": "EC HOD Cabin",
+        "lx": 745,
+        "ly": 300,
+        "x": 640,
+        "y": 250,
+        "w": 210,
+        "h": 100,
+        "roomId": "ECE_ECG_ECHOD"
+      },
+      {
+        "type": "room",
+        "label": "Staff Room",
+        "lx": 745,
+        "ly": 400,
+        "x": 640,
+        "y": 350,
+        "w": 210,
+        "h": 100,
+        "roomId": "ECE_ECG_ECSTF"
+      },
+      {
+        "type": "room",
+        "label": "Tutorial Room",
+        "lx": 745,
+        "ly": 500,
+        "x": 640,
+        "y": 450,
+        "w": 210,
+        "h": 100,
+        "roomId": "ECE_ECG_ECTUT"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 300,
+        "ly": 525,
+        "x": 250,
+        "y": 480,
+        "w": 100,
+        "h": 90,
+        "roomId": "ECE_ECG_S1"
+      },
+      {
+        "type": "washroom",
+        "label": "Girls Washroom",
+        "lx": 95,
+        "ly": 480,
+        "x": 50,
+        "y": 430,
+        "w": 90,
+        "h": 100,
+        "roomId": "ECE_ECG_EGW"
+      },
+      {
+        "type": "washroom",
+        "label": "Boys Washroom",
+        "lx": 195,
+        "ly": 480,
+        "x": 150,
+        "y": 430,
+        "w": 90,
+        "h": 100,
+        "roomId": "ECE_ECG_EBW"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "ECG_B001",
+        "floorId": "ECG",
+        "x": 150,
+        "y": 200
+      },
+      {
+        "id": "ECG_B002",
+        "floorId": "ECG",
+        "x": 150,
+        "y": 300
+      },
+      {
+        "id": "ECG_B003",
+        "floorId": "ECG",
+        "x": 745,
+        "y": 200
+      },
+      {
+        "id": "ECG_C1A",
+        "floorId": "ECG",
+        "x": 350,
+        "y": 245
+      },
+      {
+        "id": "ECG_C1B",
+        "floorId": "ECG",
+        "x": 470,
+        "y": 245
+      },
+      {
+        "id": "ECG_C1C",
+        "floorId": "ECG",
+        "x": 610,
+        "y": 245
+      },
+      {
+        "id": "ECG_C2A",
+        "floorId": "ECG",
+        "x": 215,
+        "y": 300
+      },
+      {
+        "id": "ECG_C2B",
+        "floorId": "ECG",
+        "x": 215,
+        "y": 400
+      },
+      {
+        "id": "ECG_EBW",
+        "floorId": "ECG",
+        "x": 195,
+        "y": 480
+      },
+      {
+        "id": "ECG_ECHOD",
+        "floorId": "ECG",
+        "x": 745,
+        "y": 300
+      },
+      {
+        "id": "ECG_ECSTF",
+        "floorId": "ECG",
+        "x": 745,
+        "y": 400
+      },
+      {
+        "id": "ECG_ECTUT",
+        "floorId": "ECG",
+        "x": 745,
+        "y": 500
+      },
+      {
+        "id": "ECG_EGW",
+        "floorId": "ECG",
+        "x": 95,
+        "y": 480
+      },
+      {
+        "id": "ECG_EMBLAB",
+        "floorId": "ECG",
+        "x": 460,
+        "y": 355
+      },
+      {
+        "id": "ECG_ENT",
+        "floorId": "ECG",
+        "x": 280,
+        "y": 320,
+        "name": "ECE Block Entrance",
+        "kind": "room"
+      },
+      {
+        "id": "ECG_S1",
+        "floorId": "ECG",
+        "x": 300,
+        "y": 525
+      }
+    ]
+  },
+  {
+    "id": "EC1",
+    "name": "ECE First floor",
+    "short": "1",
+    "dept": "ECE",
+    "w": 1000,
+    "h": 620,
+    "fs": 16,
+    "buildingId": "ECE",
+    "verificationStatus": "provisional",
+    "shapes": [
+      {
+        "type": "hall",
+        "label": "ECE First Floor",
+        "lx": 500,
+        "ly": 315,
+        "pts": [
+          [
+            300,
+            200
+          ],
+          [
+            700,
+            200
+          ],
+          [
+            700,
+            430
+          ],
+          [
+            300,
+            430
+          ]
+        ]
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 3",
+        "lx": 500,
+        "ly": 235,
+        "x": 300,
+        "y": 200,
+        "w": 400,
+        "h": 70
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 4",
+        "lx": 215,
+        "ly": 395,
+        "x": 130,
+        "y": 270,
+        "w": 170,
+        "h": 250
+      },
+      {
+        "type": "room",
+        "label": "Digital Electronics Lab",
+        "lx": 175,
+        "ly": 210,
+        "x": 50,
+        "y": 150,
+        "w": 250,
+        "h": 120,
+        "roomId": "ECE_EC1_DELAB"
+      },
+      {
+        "type": "room",
+        "label": "Communication / Analog Electronics Lab",
+        "lx": 175,
+        "ly": 345,
+        "x": 50,
+        "y": 270,
+        "w": 250,
+        "h": 150,
+        "roomId": "ECE_EC1_ANLAB"
+      },
+      {
+        "type": "room",
+        "label": "Digital Signal Processing / Microprocessor Lab",
+        "lx": 800,
+        "ly": 210,
+        "x": 650,
+        "y": 150,
+        "w": 300,
+        "h": 120,
+        "roomId": "ECE_EC1_DSPMP"
+      },
+      {
+        "type": "room",
+        "label": "CN Lab / Computer Network Lab",
+        "lx": 800,
+        "ly": 345,
+        "x": 650,
+        "y": 270,
+        "w": 300,
+        "h": 150,
+        "roomId": "ECE_EC1_CNLAB"
+      },
+      {
+        "type": "room",
+        "label": "Staff Room",
+        "lx": 440,
+        "ly": 490,
+        "x": 350,
+        "y": 430,
+        "w": 180,
+        "h": 120,
+        "roomId": "ECE_EC1_EC1STF"
+      },
+      {
+        "type": "washroom",
+        "label": "Girls Washroom",
+        "lx": 195,
+        "ly": 557.5,
+        "x": 130,
+        "y": 520,
+        "w": 130,
+        "h": 75,
+        "roomId": "ECE_EC1_EC1GW"
+      },
+      {
+        "type": "washroom",
+        "label": "Boys Washroom",
+        "lx": 325,
+        "ly": 557.5,
+        "x": 260,
+        "y": 520,
+        "w": 130,
+        "h": 75,
+        "roomId": "ECE_EC1_EC1BW"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 300,
+        "ly": 465,
+        "x": 260,
+        "y": 420,
+        "w": 80,
+        "h": 90,
+        "roomId": "ECE_EC1_S1"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 2",
+        "lx": 740,
+        "ly": 475,
+        "x": 700,
+        "y": 430,
+        "w": 80,
+        "h": 90,
+        "roomId": "ECE_EC1_S2"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "EC1_ANLAB",
+        "floorId": "EC1",
+        "x": 175,
+        "y": 345
+      },
+      {
+        "id": "EC1_C3A",
+        "floorId": "EC1",
+        "x": 350,
+        "y": 235
+      },
+      {
+        "id": "EC1_C3B",
+        "floorId": "EC1",
+        "x": 500,
+        "y": 235
+      },
+      {
+        "id": "EC1_C3C",
+        "floorId": "EC1",
+        "x": 650,
+        "y": 235
+      },
+      {
+        "id": "EC1_C4A",
+        "floorId": "EC1",
+        "x": 215,
+        "y": 320
+      },
+      {
+        "id": "EC1_C4B",
+        "floorId": "EC1",
+        "x": 215,
+        "y": 420
+      },
+      {
+        "id": "EC1_CNLAB",
+        "floorId": "EC1",
+        "x": 800,
+        "y": 345
+      },
+      {
+        "id": "EC1_DELAB",
+        "floorId": "EC1",
+        "x": 175,
+        "y": 210
+      },
+      {
+        "id": "EC1_DSPMP",
+        "floorId": "EC1",
+        "x": 800,
+        "y": 210
+      },
+      {
+        "id": "EC1_EC1BW",
+        "floorId": "EC1",
+        "x": 325,
+        "y": 557
+      },
+      {
+        "id": "EC1_EC1GW",
+        "floorId": "EC1",
+        "x": 195,
+        "y": 557
+      },
+      {
+        "id": "EC1_EC1STF",
+        "floorId": "EC1",
+        "x": 440,
+        "y": 490
+      },
+      {
+        "id": "EC1_S1",
+        "floorId": "EC1",
+        "x": 300,
+        "y": 465
+      },
+      {
+        "id": "EC1_S2",
+        "floorId": "EC1",
+        "x": 740,
+        "y": 475
+      }
+    ]
+  },
+  {
+    "id": "EC2",
+    "name": "ECE Second floor",
+    "short": "2",
+    "dept": "ECE",
+    "w": 920,
+    "h": 620,
+    "fs": 16,
+    "buildingId": "ECE",
+    "verificationStatus": "provisional",
+    "shapes": [
+      {
+        "type": "hall",
+        "label": "ECE Second Floor",
+        "lx": 460,
+        "ly": 320,
+        "pts": [
+          [
+            280,
+            210
+          ],
+          [
+            640,
+            210
+          ],
+          [
+            640,
+            430
+          ],
+          [
+            280,
+            430
+          ]
+        ]
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 5",
+        "lx": 395,
+        "ly": 295,
+        "x": 150,
+        "y": 260,
+        "w": 490,
+        "h": 70
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 6",
+        "lx": 730,
+        "ly": 295,
+        "x": 640,
+        "y": 260,
+        "w": 180,
+        "h": 70
+      },
+      {
+        "type": "room",
+        "label": "B201",
+        "lx": 150,
+        "ly": 200,
+        "x": 50,
+        "y": 150,
+        "w": 200,
+        "h": 100,
+        "roomId": "ECE_EC2_B201"
+      },
+      {
+        "type": "room",
+        "label": "B202",
+        "lx": 150,
+        "ly": 300,
+        "x": 50,
+        "y": 250,
+        "w": 200,
+        "h": 100,
+        "roomId": "ECE_EC2_B202"
+      },
+      {
+        "type": "room",
+        "label": "B203",
+        "lx": 150,
+        "ly": 400,
+        "x": 50,
+        "y": 350,
+        "w": 200,
+        "h": 100,
+        "roomId": "ECE_EC2_B203"
+      },
+      {
+        "type": "room",
+        "label": "B204",
+        "lx": 755,
+        "ly": 200,
+        "x": 640,
+        "y": 150,
+        "w": 230,
+        "h": 100,
+        "roomId": "ECE_EC2_B204"
+      },
+      {
+        "type": "room",
+        "label": "B205",
+        "lx": 755,
+        "ly": 300,
+        "x": 640,
+        "y": 250,
+        "w": 230,
+        "h": 100,
+        "roomId": "ECE_EC2_B205"
+      },
+      {
+        "type": "room",
+        "label": "Project Lab",
+        "lx": 460,
+        "ly": 405,
+        "x": 350,
+        "y": 330,
+        "w": 220,
+        "h": 150,
+        "roomId": "ECE_EC2_PROJECT"
+      },
+      {
+        "type": "room",
+        "label": "Staff Room",
+        "lx": 755,
+        "ly": 400,
+        "x": 640,
+        "y": 350,
+        "w": 230,
+        "h": 100,
+        "roomId": "ECE_EC2_EC2STF"
+      },
+      {
+        "type": "washroom",
+        "label": "Girls Washroom",
+        "lx": 200,
+        "ly": 495,
+        "x": 150,
+        "y": 450,
+        "w": 100,
+        "h": 90,
+        "roomId": "ECE_EC2_EC2GW"
+      },
+      {
+        "type": "washroom",
+        "label": "Boys Washroom",
+        "lx": 300,
+        "ly": 495,
+        "x": 250,
+        "y": 450,
+        "w": 100,
+        "h": 90,
+        "roomId": "ECE_EC2_EC2BW"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 300,
+        "ly": 525,
+        "x": 250,
+        "y": 480,
+        "w": 100,
+        "h": 90,
+        "roomId": "ECE_EC2_S1"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 2",
+        "lx": 300,
+        "ly": 165,
+        "x": 250,
+        "y": 120,
+        "w": 100,
+        "h": 90,
+        "roomId": "ECE_EC2_S2"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "EC2_B201",
+        "floorId": "EC2",
+        "x": 150,
+        "y": 200
+      },
+      {
+        "id": "EC2_B202",
+        "floorId": "EC2",
+        "x": 150,
+        "y": 300
+      },
+      {
+        "id": "EC2_B203",
+        "floorId": "EC2",
+        "x": 150,
+        "y": 400
+      },
+      {
+        "id": "EC2_B204",
+        "floorId": "EC2",
+        "x": 755,
+        "y": 200
+      },
+      {
+        "id": "EC2_B205",
+        "floorId": "EC2",
+        "x": 755,
+        "y": 300
+      },
+      {
+        "id": "EC2_C5A",
+        "floorId": "EC2",
+        "x": 215,
+        "y": 295
+      },
+      {
+        "id": "EC2_C5B",
+        "floorId": "EC2",
+        "x": 350,
+        "y": 295
+      },
+      {
+        "id": "EC2_C5C",
+        "floorId": "EC2",
+        "x": 500,
+        "y": 295
+      },
+      {
+        "id": "EC2_C5D",
+        "floorId": "EC2",
+        "x": 640,
+        "y": 295
+      },
+      {
+        "id": "EC2_C6A",
+        "floorId": "EC2",
+        "x": 700,
+        "y": 295
+      },
+      {
+        "id": "EC2_EC2BW",
+        "floorId": "EC2",
+        "x": 300,
+        "y": 495
+      },
+      {
+        "id": "EC2_EC2GW",
+        "floorId": "EC2",
+        "x": 200,
+        "y": 495
+      },
+      {
+        "id": "EC2_EC2STF",
+        "floorId": "EC2",
+        "x": 755,
+        "y": 400
+      },
+      {
+        "id": "EC2_PROJECT",
+        "floorId": "EC2",
+        "x": 460,
+        "y": 405
+      },
+      {
+        "id": "EC2_S1",
+        "floorId": "EC2",
+        "x": 300,
+        "y": 525
+      },
+      {
+        "id": "EC2_S2",
+        "floorId": "EC2",
+        "x": 300,
+        "y": 165
+      }
+    ]
+  },
+  {
+    "id": "MCG",
+    "name": "Civil and Mechanical Ground floor",
+    "short": "G",
+    "dept": "Civil and Mechanical",
+    "w": 920,
+    "h": 620,
+    "fs": 16,
+    "buildingId": "MECH",
+    "verificationStatus": "provisional",
+    "shapes": [
+      {
+        "type": "hall",
+        "label": "Civil and Mechanical Entrance Hall",
+        "lx": 460,
+        "ly": 320,
+        "pts": [
+          [
+            280,
+            210
+          ],
+          [
+            640,
+            210
+          ],
+          [
+            640,
+            430
+          ],
+          [
+            280,
+            430
+          ]
+        ]
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 1",
+        "lx": 460,
+        "ly": 245,
+        "x": 280,
+        "y": 210,
+        "w": 360,
+        "h": 70
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 2",
+        "lx": 215,
+        "ly": 375,
+        "x": 150,
+        "y": 260,
+        "w": 130,
+        "h": 230
+      },
+      {
+        "type": "room",
+        "label": "Concrete and Highway Material Lab",
+        "lx": 180,
+        "ly": 180,
+        "x": 50,
+        "y": 120,
+        "w": 260,
+        "h": 120,
+        "roomId": "MECH_MCG_CONLAB"
+      },
+      {
+        "type": "room",
+        "label": "Geology Lab",
+        "lx": 180,
+        "ly": 300,
+        "x": 50,
+        "y": 240,
+        "w": 260,
+        "h": 120,
+        "roomId": "MECH_MCG_GEOLAB"
+      },
+      {
+        "type": "room",
+        "label": "Mechanical HOD Cabin",
+        "lx": 745,
+        "ly": 200,
+        "x": 640,
+        "y": 150,
+        "w": 210,
+        "h": 100,
+        "roomId": "MECH_MCG_MECHHOD"
+      },
+      {
+        "type": "room",
+        "label": "C004",
+        "lx": 745,
+        "ly": 300,
+        "x": 640,
+        "y": 250,
+        "w": 210,
+        "h": 100,
+        "roomId": "MECH_MCG_C004"
+      },
+      {
+        "type": "room",
+        "label": "Tutorial 1 / Creativity Center",
+        "lx": 745,
+        "ly": 400,
+        "x": 640,
+        "y": 350,
+        "w": 210,
+        "h": 100,
+        "roomId": "MECH_MCG_TUT1"
+      },
+      {
+        "type": "room",
+        "label": "Imaginary Gallery",
+        "lx": 460,
+        "ly": 480,
+        "x": 350,
+        "y": 430,
+        "w": 220,
+        "h": 100,
+        "roomId": "MECH_MCG_GALLERY"
+      },
+      {
+        "type": "washroom",
+        "label": "Boys Washroom",
+        "lx": 215,
+        "ly": 525,
+        "x": 150,
+        "y": 480,
+        "w": 130,
+        "h": 90,
+        "roomId": "MECH_MCG_MCGW"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 300,
+        "ly": 525,
+        "x": 250,
+        "y": 480,
+        "w": 100,
+        "h": 90,
+        "roomId": "MECH_MCG_S1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "MCG_C004",
+        "floorId": "MCG",
+        "x": 745,
+        "y": 300
+      },
+      {
+        "id": "MCG_C1A",
+        "floorId": "MCG",
+        "x": 350,
+        "y": 245
+      },
+      {
+        "id": "MCG_C1B",
+        "floorId": "MCG",
+        "x": 470,
+        "y": 245
+      },
+      {
+        "id": "MCG_C1C",
+        "floorId": "MCG",
+        "x": 610,
+        "y": 245
+      },
+      {
+        "id": "MCG_C2A",
+        "floorId": "MCG",
+        "x": 215,
+        "y": 300
+      },
+      {
+        "id": "MCG_C2B",
+        "floorId": "MCG",
+        "x": 215,
+        "y": 400
+      },
+      {
+        "id": "MCG_CONLAB",
+        "floorId": "MCG",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "id": "MCG_ENT",
+        "floorId": "MCG",
+        "x": 280,
+        "y": 320,
+        "name": "Civil and Mechanical Block Entrance",
+        "kind": "room"
+      },
+      {
+        "id": "MCG_GALLERY",
+        "floorId": "MCG",
+        "x": 460,
+        "y": 480
+      },
+      {
+        "id": "MCG_GEOLAB",
+        "floorId": "MCG",
+        "x": 180,
+        "y": 300
+      },
+      {
+        "id": "MCG_MCGW",
+        "floorId": "MCG",
+        "x": 215,
+        "y": 525
+      },
+      {
+        "id": "MCG_MECHHOD",
+        "floorId": "MCG",
+        "x": 745,
+        "y": 200
+      },
+      {
+        "id": "MCG_S1",
+        "floorId": "MCG",
+        "x": 300,
+        "y": 525
+      },
+      {
+        "id": "MCG_TUT1",
+        "floorId": "MCG",
+        "x": 745,
+        "y": 400
+      }
+    ]
+  },
+  {
+    "id": "MC1",
+    "name": "Civil and Mechanical First floor",
+    "short": "1",
+    "dept": "Civil",
+    "w": 920,
+    "h": 620,
+    "fs": 16,
+    "buildingId": "MECH",
+    "verificationStatus": "provisional",
+    "shapes": [
+      {
+        "type": "hall",
+        "label": "Civil and Mechanical First Floor",
+        "lx": 460,
+        "ly": 320,
+        "pts": [
+          [
+            280,
+            210
+          ],
+          [
+            640,
+            210
+          ],
+          [
+            640,
+            430
+          ],
+          [
+            280,
+            430
+          ]
+        ]
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 3",
+        "lx": 460,
+        "ly": 245,
+        "x": 280,
+        "y": 210,
+        "w": 360,
+        "h": 70
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 4",
+        "lx": 215,
+        "ly": 375,
+        "x": 150,
+        "y": 260,
+        "w": 130,
+        "h": 230
+      },
+      {
+        "type": "room",
+        "label": "C103",
+        "lx": 150,
+        "ly": 200,
+        "x": 50,
+        "y": 150,
+        "w": 200,
+        "h": 100,
+        "roomId": "MECH_MC1_C103"
+      },
+      {
+        "type": "room",
+        "label": "C104",
+        "lx": 150,
+        "ly": 300,
+        "x": 50,
+        "y": 250,
+        "w": 200,
+        "h": 100,
+        "roomId": "MECH_MC1_C104"
+      },
+      {
+        "type": "room",
+        "label": "C106",
+        "lx": 150,
+        "ly": 400,
+        "x": 50,
+        "y": 350,
+        "w": 200,
+        "h": 100,
+        "roomId": "MECH_MC1_C106"
+      },
+      {
+        "type": "room",
+        "label": "C107",
+        "lx": 745,
+        "ly": 200,
+        "x": 640,
+        "y": 150,
+        "w": 210,
+        "h": 100,
+        "roomId": "MECH_MC1_C107"
+      },
+      {
+        "type": "room",
+        "label": "Civil HOD Cabin",
+        "lx": 745,
+        "ly": 300,
+        "x": 640,
+        "y": 250,
+        "w": 210,
+        "h": 100,
+        "roomId": "MECH_MC1_CIVHOD"
+      },
+      {
+        "type": "room",
+        "label": "Staff Room 1",
+        "lx": 745,
+        "ly": 400,
+        "x": 640,
+        "y": 350,
+        "w": 210,
+        "h": 100,
+        "roomId": "MECH_MC1_MC1STF1"
+      },
+      {
+        "type": "room",
+        "label": "Staff Room 2",
+        "lx": 460,
+        "ly": 480,
+        "x": 350,
+        "y": 430,
+        "w": 220,
+        "h": 100,
+        "roomId": "MECH_MC1_MC1STF2"
+      },
+      {
+        "type": "washroom",
+        "label": "Girls Washroom",
+        "lx": 215,
+        "ly": 525,
+        "x": 150,
+        "y": 480,
+        "w": 130,
+        "h": 90,
+        "roomId": "MECH_MC1_MC1GW"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 300,
+        "ly": 525,
+        "x": 250,
+        "y": 480,
+        "w": 100,
+        "h": 90,
+        "roomId": "MECH_MC1_S1"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 2",
+        "lx": 750,
+        "ly": 475,
+        "x": 700,
+        "y": 430,
+        "w": 100,
+        "h": 90,
+        "roomId": "MECH_MC1_S2"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "MC1_C103",
+        "floorId": "MC1",
+        "x": 150,
+        "y": 200
+      },
+      {
+        "id": "MC1_C104",
+        "floorId": "MC1",
+        "x": 150,
+        "y": 300
+      },
+      {
+        "id": "MC1_C106",
+        "floorId": "MC1",
+        "x": 150,
+        "y": 400
+      },
+      {
+        "id": "MC1_C107",
+        "floorId": "MC1",
+        "x": 745,
+        "y": 200
+      },
+      {
+        "id": "MC1_C3A",
+        "floorId": "MC1",
+        "x": 350,
+        "y": 245
+      },
+      {
+        "id": "MC1_C3B",
+        "floorId": "MC1",
+        "x": 470,
+        "y": 245
+      },
+      {
+        "id": "MC1_C3C",
+        "floorId": "MC1",
+        "x": 610,
+        "y": 245
+      },
+      {
+        "id": "MC1_C4A",
+        "floorId": "MC1",
+        "x": 215,
+        "y": 300
+      },
+      {
+        "id": "MC1_C4B",
+        "floorId": "MC1",
+        "x": 215,
+        "y": 400
+      },
+      {
+        "id": "MC1_CIVHOD",
+        "floorId": "MC1",
+        "x": 745,
+        "y": 300
+      },
+      {
+        "id": "MC1_MC1GW",
+        "floorId": "MC1",
+        "x": 215,
+        "y": 525
+      },
+      {
+        "id": "MC1_MC1STF1",
+        "floorId": "MC1",
+        "x": 745,
+        "y": 400
+      },
+      {
+        "id": "MC1_MC1STF2",
+        "floorId": "MC1",
+        "x": 460,
+        "y": 480
+      },
+      {
+        "id": "MC1_S1",
+        "floorId": "MC1",
+        "x": 300,
+        "y": 525
+      },
+      {
+        "id": "MC1_S2",
+        "floorId": "MC1",
+        "x": 750,
+        "y": 475
+      }
+    ]
+  },
+  {
+    "id": "MC2",
+    "name": "Civil and Mechanical Second floor",
+    "short": "2",
+    "dept": "Civil and Mechanical",
+    "w": 920,
+    "h": 620,
+    "fs": 16,
+    "buildingId": "MECH",
+    "verificationStatus": "provisional",
+    "shapes": [
+      {
+        "type": "hall",
+        "label": "Civil and Mechanical Second Floor",
+        "lx": 460,
+        "ly": 320,
+        "pts": [
+          [
+            280,
+            210
+          ],
+          [
+            640,
+            210
+          ],
+          [
+            640,
+            430
+          ],
+          [
+            280,
+            430
+          ]
+        ]
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 5",
+        "lx": 460,
+        "ly": 245,
+        "x": 280,
+        "y": 210,
+        "w": 360,
+        "h": 70
+      },
+      {
+        "type": "corridor",
+        "label": "Corridor 6",
+        "lx": 215,
+        "ly": 375,
+        "x": 150,
+        "y": 260,
+        "w": 130,
+        "h": 230
+      },
+      {
+        "type": "room",
+        "label": "Chemistry Lab",
+        "lx": 180,
+        "ly": 210,
+        "x": 50,
+        "y": 150,
+        "w": 260,
+        "h": 120,
+        "roomId": "MECH_MC2_CHEMLAB"
+      },
+      {
+        "type": "room",
+        "label": "Design Lab",
+        "lx": 180,
+        "ly": 330,
+        "x": 50,
+        "y": 270,
+        "w": 260,
+        "h": 120,
+        "roomId": "MECH_MC2_DESLAB"
+      },
+      {
+        "type": "room",
+        "label": "C204",
+        "lx": 745,
+        "ly": 200,
+        "x": 640,
+        "y": 150,
+        "w": 210,
+        "h": 100,
+        "roomId": "MECH_MC2_C204"
+      },
+      {
+        "type": "room",
+        "label": "Staff Room",
+        "lx": 745,
+        "ly": 300,
+        "x": 640,
+        "y": 250,
+        "w": 210,
+        "h": 100,
+        "roomId": "MECH_MC2_MC2STF"
+      },
+      {
+        "type": "washroom",
+        "label": "Boys Washroom",
+        "lx": 215,
+        "ly": 525,
+        "x": 150,
+        "y": 480,
+        "w": 130,
+        "h": 90,
+        "roomId": "MECH_MC2_MC2BW"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 1",
+        "lx": 300,
+        "ly": 525,
+        "x": 250,
+        "y": 480,
+        "w": 100,
+        "h": 90,
+        "roomId": "MECH_MC2_S1"
+      },
+      {
+        "type": "stairs",
+        "label": "Staircase 2",
+        "lx": 750,
+        "ly": 475,
+        "x": 700,
+        "y": 430,
+        "w": 100,
+        "h": 90,
+        "roomId": "MECH_MC2_S2"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "MC2_C204",
+        "floorId": "MC2",
+        "x": 745,
+        "y": 200
+      },
+      {
+        "id": "MC2_C5A",
+        "floorId": "MC2",
+        "x": 350,
+        "y": 245
+      },
+      {
+        "id": "MC2_C5B",
+        "floorId": "MC2",
+        "x": 470,
+        "y": 245
+      },
+      {
+        "id": "MC2_C5C",
+        "floorId": "MC2",
+        "x": 610,
+        "y": 245
+      },
+      {
+        "id": "MC2_C6A",
+        "floorId": "MC2",
+        "x": 215,
+        "y": 300
+      },
+      {
+        "id": "MC2_C6B",
+        "floorId": "MC2",
+        "x": 215,
+        "y": 400
+      },
+      {
+        "id": "MC2_CHEMLAB",
+        "floorId": "MC2",
+        "x": 180,
+        "y": 210
+      },
+      {
+        "id": "MC2_DESLAB",
+        "floorId": "MC2",
+        "x": 180,
+        "y": 330
+      },
+      {
+        "id": "MC2_MC2BW",
+        "floorId": "MC2",
+        "x": 215,
+        "y": 525
+      },
+      {
+        "id": "MC2_MC2STF",
+        "floorId": "MC2",
+        "x": 745,
+        "y": 300
+      },
+      {
+        "id": "MC2_S1",
+        "floorId": "MC2",
+        "x": 300,
+        "y": 525
+      },
+      {
+        "id": "MC2_S2",
+        "floorId": "MC2",
+        "x": 750,
+        "y": 475
+      }
+    ]
+  }
+]

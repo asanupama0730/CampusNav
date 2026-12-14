@@ -1,0 +1,38 @@
+// FIRST FLOOR - digitised from the senior-prepared drawing (coordinates = drawing pixels).
+export default {
+  id: "F1", name: "First floor", short: "1", w: 1000, h: 620, fs: 17, mpu: 0.075, dept: "Basic Science & Labs",
+  shapes: [
+    ["hall", "", [[511,278],[766,278],[766,384],[658,386],[658,466],[556,466],[556,418],[511,418]], 640, 340],
+    ["corridor", "Corridor 6", 593, 72, 40, 206],
+    ["room", "A101", 634, 72, 130, 64, "A101"],
+    ["room", "A102", 634, 136, 130, 64, "A102"],
+    ["room", "Server Room", 634, 200, 130, 78, "SRV"],
+    ["room", "CAED Lab", 766, 200, 187, 78, "CAED"],
+    ["washroom", "Girls Washroom 2", 953, 200, 32, 112, "GW2"],
+    ["corridor", "Corridor 5", 766, 278, 187, 34],
+    ["stairs", "Staircase 2", 766, 314, 219, 70, "S2"],
+    ["corridor", "Corridor 4", 247, 278, 308, 37],
+    ["room", "A104", 247, 315, 81, 99, "A104"],
+    ["room", "A103", 328, 315, 82, 99, "A103"],
+    ["room", "Basic Science Staffroom", 410, 315, 101, 99, "BSS"],
+    ["room", "A105", 410, 416, 101, 49, "A105"],
+    ["room", "A106", 410, 466, 101, 49, "A106"],
+    ["room", "TR Room", 410, 517, 101, 40, "TR"],
+    ["washroom", "Boys Washroom 2", 410, 559, 145, 35, "BW2"],
+    ["stairs", "Staircase 1", 556, 466, 101, 128, "S1"],
+    ["balcony", "Balcony", "M658,386 L768,386 A110,110 0 0 1 658,496 Z", 722, 448],
+    ["lift", "Lift", 658, 386, 62, 44, "LIFT"],
+  ],
+  nodes: {
+    K1: [288,296], K2: [369,296], K4: [530,296], JA: [613,296], JB: [690,296],
+    C5a: [800,296], C5b: [860,296], C5c: [940,296], C6a: [613,104], C6b: [613,168], C6c: [613,240],
+    V0: [533,380], V1: [533,440], V2: [533,490], V3: [533,537], JL: [690,350], JS: [606,430],
+    A104: [288,315], A103: [369,315], BSS: [511,365], A105: [511,440], A106: [511,490], TR: [511,537], BW2: [533,559],
+    A101: [634,104], A102: [634,168], SRV: [634,240], CAED: [860,278], GW2: [953,296],
+    S2: [800,335], LIFT: [690,408], S1: [606,510],
+  },
+  paths: [
+    "K1-K2-K4-JA-JB-C5a-C5b-C5c-GW2", "K1-A104", "K2-A103", "JA-C6c-C6b-C6a", "C6c-SRV", "C6b-A102", "C6a-A101",
+    "C5b-CAED", "C5a-S2", "JB-JL-LIFT", "JA-JS-S1", "K4-V0-V1-V2-V3-BW2", "V0-BSS", "V1-A105", "V2-A106", "V3-TR",
+  ],
+};
