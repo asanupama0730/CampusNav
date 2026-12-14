@@ -5,55 +5,99 @@ const json = (v) => (typeof v === "string" ? JSON.parse(v) : v);   // MySQL retu
 
 const roomHit = (r) => ({
   type: "room", kind: r.kind, id: r.id, roomId: r.id, nodeId: r.node_id, floorId: r.floor_id,
+  buildingId: r.building_id,
   title: r.number || r.name, alias: r.alias || "",
   subtitle: `${r.number ? "Classroom · " : ""}${r.floor_name} · ${r.dept}`,
 });
 const personHit = (p) => ({
   type: "person", kind: "person", id: p.id, roomId: p.room_id, nodeId: p.node_id, floorId: p.floor_id, alias: "",
+  buildingId: p.building_id,
   title: p.name, subtitle: `${p.role} · ${p.room_name}`,
 });
 
-const ROOM_SQL = `SELECT r.id, r.name, r.number, r.floor_id, r.node_id, r.kind, r.dept, r.alias, f.name AS floor_name, f.sort_order
+const ROOM_SQL = `SELECT r.id, r.name, r.number, r.floor_id, r.node_id, r.kind, r.dept, r.alias, f.name AS floor_name, f.sort_order, f.building_id
                   FROM rooms r JOIN floors f ON f.id = r.floor_id`;
-const PEOPLE_SQL = `SELECT p.id, p.name, p.role, p.email, p.room_id, r.node_id, r.floor_id, r.name AS room_name, f.sort_order
+const PEOPLE_SQL = `SELECT p.id, p.name, p.role, p.email, p.room_id, r.node_id, r.floor_id, r.name AS room_name, f.sort_order, f.building_id
                     FROM people p JOIN rooms r ON r.id = p.room_id JOIN floors f ON f.id = r.floor_id`;
 
 /** Every place grouped by floor (top floor first): feeds the From / To drop-downs. */
 export async function getPlaces() {
-  const [[floors], [rooms], [people], [ent]] = await Promise.all([
-    pool.query("SELECT id, name FROM floors ORDER BY sort_order DESC"),
+  const [[floors], [rooms], [people], [ent], [outdoor]] = await Promise.all([
+    pool.query("SELECT id, name, building_id FROM floors ORDER BY sort_order DESC"),
     pool.query(`${ROOM_SQL} ORDER BY f.sort_order DESC, r.name`),
     pool.query(`${PEOPLE_SQL} ORDER BY p.name`),
-    pool.query("SELECT n.id, n.name, n.floor_id, f.name AS floor_name FROM nodes n JOIN floors f ON f.id = n.floor_id WHERE n.id = ?", [ENTRANCE_NODE]),
+    pool.query("SELECT n.id, n.name, n.floor_id, n.building_id, f.name AS floor_name FROM nodes n JOIN floors f ON f.id = n.floor_id WHERE n.id = ?", [ENTRANCE_NODE]),
+    pool.query("SELECT id, name, kind, building_id FROM outdoor_nodes ORDER BY name"),
   ]);
   const entrance = ent[0] && { type: "entrance", kind: "entrance", id: ent[0].id, roomId: null, nodeId: ent[0].id, floorId: ent[0].floor_id,
+    buildingId: ent[0].building_id,
     title: ent[0].name || "Main Entrance", subtitle: ent[0].floor_name, alias: "gate door entry" };
-  return floors.map((f) => ({
-    floorId: f.id, floorName: f.name,
+  const groups = floors.map((f) => ({
+    floorId: f.id, floorName: f.name, buildingId: f.building_id,
     items: [
       ...(entrance && entrance.floorId === f.id ? [entrance] : []),
       ...rooms.filter((r) => r.floor_id === f.id).map(roomHit),
       ...people.filter((p) => p.floor_id === f.id).map(personHit),
     ],
   }));
+  const campusItems = outdoor.map((n) => ({
+    type: "outdoor",
+    kind: n.kind,
+    id: n.id,
+    roomId: null,
+    nodeId: n.id,
+    floorId: null,
+    buildingId: n.building_id,
+    title: n.name,
+    subtitle: "Campus outdoor map",
+    alias: `${n.name} ${n.kind} campus`,
+  }));
+  groups.push({ floorId: "CAMPUS", floorName: "Campus", buildingId: "CAMPUS", items: campusItems });
+  return groups;
 }
 
 /** SQL search: every word must appear somewhere in the place's name, number, floor, department or aliases. */
 export async function searchPlaces(text) {
-  const tokens = String(text).toLowerCase().split(/\s+/).filter(Boolean).slice(0, 5).map((t) => `%${t.slice(0, 30).replace(/[\\%_]/g, "\\$&")}%`);
-  if (!tokens.length) return [];
-  const roomWhere = tokens.map(() => "LOWER(CONCAT_WS(' ', r.number, r.name, f.name, r.dept, r.alias)) LIKE ?").join(" AND ");
+  const rawTokens = String(text).toLowerCase().split(/\s+/).filter(Boolean).slice(0, 5);
+  const wantsClassrooms = rawTokens.some((t) => t === "classroom" || t === "classrooms");
+  const searchTokens = rawTokens.filter((t) => t !== "classroom" && t !== "classrooms");
+  const synonyms = { laboratory: "lab", laboratories: "lab" };
+  const tokens = searchTokens
+    .map((t) => `%${(synonyms[t] || t).slice(0, 30).replace(/[\\%_]/g, "\\$&")}%`);
+  if (!tokens.length && !wantsClassrooms) return [];
+  if (!tokens.length) {
+    const [rooms] = await pool.query(
+      `${ROOM_SQL} WHERE r.name REGEXP '^[A-Z][0-9]{3}$' OR r.number REGEXP '^[A-Z][0-9]{3}$' LIMIT 20`,
+    );
+    return rooms.map(roomHit).slice(0, 8);
+  }
+  const roomWhere = tokens.map(() => "LOWER(CONCAT_WS(' ', r.number, r.name, r.kind, f.name, r.dept, r.alias)) LIKE ?").join(" AND ");
+  const classroomWhere = wantsClassrooms ? " AND (r.name REGEXP '^[A-Z][0-9]{3}$' OR r.number REGEXP '^[A-Z][0-9]{3}$')" : "";
   const personWhere = tokens.map(() => "LOWER(CONCAT_WS(' ', p.name, p.role, r.name)) LIKE ?").join(" AND ");
-  const [[rooms], [people]] = await Promise.all([
-    pool.query(`${ROOM_SQL} WHERE ${roomWhere} LIMIT 20`, tokens),
+  const [[rooms], [people], [outdoor]] = await Promise.all([
+    pool.query(`${ROOM_SQL} WHERE ${roomWhere}${classroomWhere} LIMIT 20`, tokens),
     pool.query(`${PEOPLE_SQL} WHERE ${personWhere} LIMIT 20`, tokens),
+    pool.query(
+      `SELECT id, name, kind, building_id AS buildingId
+         FROM outdoor_nodes
+        WHERE ${tokens.map(() => "LOWER(CONCAT_WS(' ', name, kind, building_id)) LIKE ?").join(" AND ")}
+        LIMIT 20`,
+      tokens,
+    ),
   ]);
   const first = String(text).trim().toLowerCase().split(/\s+/)[0];
   const ranked = [
     ...rooms.map((r) => ({ hit: roomHit(r), rank: (r.number || r.name).toLowerCase().startsWith(first) ? 0 : 1 })),
     ...people.map((p) => ({ hit: personHit(p), rank: 0.5 })),
+    ...outdoor.map((n) => ({ hit: {
+      type: "outdoor", kind: n.kind, id: n.id, roomId: null, nodeId: n.id,
+      floorId: null, buildingId: n.buildingId, title: n.name,
+      subtitle: "Campus outdoor map", alias: `${n.name} ${n.kind} campus`,
+    }, rank: n.name.toLowerCase().startsWith(first) ? 0 : 0.75 })),
   ];
-  return ranked.sort((a, b) => a.rank - b.rank).map((x) => x.hit).slice(0, 8);
+  return ranked.sort((a, b) => a.rank - b.rank).map((x) => x.hit)
+    .filter((hit) => !wantsClassrooms || (hit.type === "room" && /^[A-Z]\d{3}$/.test(hit.title)))
+    .slice(0, 8);
 }
 
 export async function getFaculty() {
@@ -68,14 +112,19 @@ export async function getFaculty() {
 }
 
 /** Digital maps: floors with their drawn shapes and walkable nodes. */
-export async function getFloors() {
+export async function getFloors(buildingId) {
+  const floorQuery = buildingId
+    ? "SELECT id, name, short_name, dept, width, height, font_size, building_id, verification_status FROM floors WHERE building_id=? ORDER BY sort_order"
+    : "SELECT id, name, short_name, dept, width, height, font_size, building_id, verification_status FROM floors ORDER BY sort_order";
+  const floorArgs = buildingId ? [buildingId] : [];
   const [[floors], [shapes], [nodes]] = await Promise.all([
-    pool.query("SELECT id, name, short_name, dept, width, height, font_size FROM floors ORDER BY sort_order"),
+    pool.query(floorQuery, floorArgs),
     pool.query("SELECT floor_id, type, label, x, y, w, h, points, path_d, label_x, label_y, room_id FROM floor_shapes ORDER BY floor_id, seq"),
-    pool.query("SELECT id, floor_id, x, y, name, kind, via, via_type FROM nodes"),
+    pool.query("SELECT id, floor_id, building_id, x, y, name, kind, via, via_type FROM nodes"),
   ]);
   return floors.map((f) => ({
     id: f.id, name: f.name, short: f.short_name, dept: f.dept, w: f.width, h: f.height, fs: f.font_size,
+    buildingId: f.building_id, verificationStatus: f.verification_status,
     shapes: shapes.filter((s) => s.floor_id === f.id).map((s) => {
       const o = { type: s.type, label: s.label, lx: Number(s.label_x), ly: Number(s.label_y) };
       if (s.points) o.pts = json(s.points);
@@ -89,4 +138,61 @@ export async function getFloors() {
       ...(n.name && { name: n.name }), ...(n.kind && { kind: n.kind }), ...(n.via && { via: n.via, viaType: n.via_type }),
     })),
   }));
+}
+
+export async function getBuildings() {
+  const [rows] = await pool.query(
+    `SELECT b.id, b.name, b.short_name AS shortName, b.building_type AS buildingType,
+            b.verification_status AS verificationStatus,
+            COUNT(DISTINCT f.id) AS floorCount
+       FROM buildings b
+       LEFT JOIN floors f ON f.building_id = b.id
+      GROUP BY b.id, b.name, b.short_name, b.building_type, b.verification_status
+      ORDER BY b.id`,
+  );
+  return rows.map((b) => ({ ...b, floorCount: Number(b.floorCount) }));
+}
+
+export async function getBuildingFloors(buildingId) {
+  const [rows] = await pool.query(
+    `SELECT id, name, short_name AS shortName, dept, verification_status AS verificationStatus
+       FROM floors WHERE building_id=? ORDER BY sort_order`,
+    [buildingId],
+  );
+  return rows;
+}
+
+export async function getOutdoorMap() {
+  const [[nodes], [edges], [entrances]] = await Promise.all([
+    pool.query(
+      `SELECT id, kind, name, schematic_x AS x, schematic_y AS y,
+              latitude, longitude, verification_status AS verificationStatus,
+              building_id AS buildingId
+         FROM outdoor_nodes`,
+    ),
+    pool.query(
+      `SELECT from_id AS fromId, to_id AS toId, distance, edge_type AS type,
+              \`accessible\`, verification_status AS verificationStatus
+         FROM outdoor_edges`,
+    ),
+    pool.query(
+      `SELECT id, building_id AS buildingId, floor_id AS floorId,
+              indoor_node_id AS indoorNodeId, outdoor_node_id AS outdoorNodeId,
+              name, verification_status AS verificationStatus
+         FROM building_entrances`,
+    ),
+  ]);
+  return {
+    mode: "SCHEMATIC",
+    geographicAlignment: "pending-survey",
+    nodes: nodes.map((n) => ({
+      ...n,
+      x: n.x == null ? null : Number(n.x),
+      y: n.y == null ? null : Number(n.y),
+      latitude: n.latitude == null ? null : Number(n.latitude),
+      longitude: n.longitude == null ? null : Number(n.longitude),
+    })),
+    edges: edges.map((e) => ({ ...e, distance: Number(e.distance), accessible: !!e.accessible })),
+    entrances,
+  };
 }

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#761536">
+  <title>CampusNav Wi-Fi Calibration</title>
+  <style>
+    body{font:16px system-ui,sans-serif;max-width:900px;margin:0 auto;padding:20px;color:#211b1e;background:#f8eff1}
+    main{background:#fff;border:1px solid #e9d5da;border-radius:16px;padding:20px}
+    label{display:grid;gap:5px;margin:12px 0;font-weight:650}input,select{padding:10px;border:1px solid #cdbec3;border-radius:8px;font:inherit}
+    button{padding:11px 15px;border:0;border-radius:10px;background:#761536;color:white;font-weight:700;margin:4px;cursor:pointer}
+    button.secondary{background:#eee5e8;color:#211b1e}button:disabled{opacity:.55;cursor:not-allowed}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+    .section{border-top:1px solid #ddd;margin-top:24px;padding-top:16px}
+    .note{font-size:14px;color:#62545a}#status{padding:12px;background:#f8eff1;border-radius:8px;white-space:pre-wrap}
+    table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:left}
+    textarea{width:100%;min-height:75px;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+<main>
+  <h1>CampusNav Wi-Fi calibration</h1>
+  <p>Administrator tool for recording real Wi-Fi fingerprints at known ECE and Civil/Mechanical rooms, corridors and stair landings. Calibration does not create simulated readings.</p>
+  <label>Backend API URL (HTTPS outside localhost)<input id="api" placeholder="https://your-campusnav-api.example" autocomplete="url"></label>
+  <label>Admin API token<input id="adminToken" type="password" autocomplete="off"></label>
+  <button id="connect">Connect and load maps</button>
+  <p id="status" role="status">No administrator session. The token stays in this page's memory and is sent only in Authorization headers.</p>
+
+  <section class="section">
+    <h2>1. Create a known reference point</h2>
+    <div class="grid">
+      <label>Building<select id="building"><option value="">Select a building</option></select></label>
+      <label>Floor<select id="floor" disabled><option value="">Select a floor</option></select></label>
+      <label>Navigation node<select id="node" disabled><option value="">Select a node</option></select></label>
+      <label>Reference point name<input id="name" maxlength="100" placeholder="e.g. Ground floor corridor junction"></label>
+      <label>Indoor map X<input id="x" type="number" step="0.01" min="0"></label>
+      <label>Indoor map Y<input id="y" type="number" step="0.01" min="0"></label>
+    </div>
+    <button id="create" disabled>Create reference point</button>
+    <button id="pair" class="secondary" disabled>Create one-hour Android calibration session</button>
+    <label>Reference point ID<input id="referenceId" readonly></label>
+    <label>Temporary Android pairing token (shown once)<textarea id="pairingToken" readonly></textarea></label>
+    <p class="note">Enter the backend HTTPS URL, token and reference point ID into the Android companion. Leave the reference point ID blank for normal live-position tracking. Tokens expire; do not share them or include them in photos.</p>
+  </section>
+
+  <section class="section">
+    <h2>2. Review collected measurements</h2>
+    <button id="refresh" class="secondary" disabled>Refresh coverage</button>
+    <button id="exportJson" class="secondary" disabled>Export JSON</button>
+    <button id="exportCsv" class="secondary" disabled>Export CSV</button>
+    <label>Import reviewed CSV or JSON<input id="importFile" type="file" accept=".csv,.json,text/csv,application/json"></label>
+    <button id="import" disabled>Import measurements</button>
+    <div style="overflow-x:auto"><table><thead><tr><th>Building</th><th>Floor</th><th>Reference point</th><th>Navigation node</th><th>Measurements</th></tr></thead><tbody id="coverage"></tbody></table></div>
+  </section>
+  <section class="section">
+    <h2>Field procedure</h2>
+    <ol>
+      <li>Stand at the physical location represented by the selected floor and node; check the room/corridor location against the real plan.</li>
+      <li>Stay still while the Android foreground scanner collects scans for at least one minute.</li>
+      <li>Repeat scans at different times/occupancy. Never enter guessed BSSIDs, RSSI, coordinates or room positions.</li>
+      <li>Stop scanning before moving. Create a new reference point and one-hour token for every new location.</li>
+      <li>Export an encrypted/private copy of the real data; do not publish raw Wi-Fi identifiers.</li>
+    </ol>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  const apiField = $("#api");
+  if (location.hostname === "localhost" || location.hostname === "127.0.0.1") apiField.value = "http://localhost:5000";
+  let base = "";
+  let adminToken = "";
+  let floors = [];
+  let currentReferenceId = "";
+  const setStatus = (message) => { $("#status").textContent = message; };
+  const origin = () => {
+    const url = new URL(apiField.value.trim());
+    if (url.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(url.hostname)) {
+      throw new Error("The backend URL must use HTTPS outside localhost.");
+    }
+    return url.origin;
+  };
+  async function request(path, { method = "GET", body, auth = true } = {}) {
+    const response = await fetch(`${base}/api${path}`, {
+      method,
+      headers: {
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(auth ? { Authorization: `Bearer ${adminToken}` } : {}),
+      },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+    const result = response.headers.get("content-type")?.includes("application/json")
+      ? await response.json() : await response.text();
+    if (!response.ok) throw new Error(result.error || `Backend returned HTTP ${response.status}.`);
+    return result;
+  }
+  function enableControls(enabled) {
+    for (const id of ["create","refresh","exportJson","exportCsv","import"]) $(`#${id}`).disabled = !enabled;
+  }
+  async function loadCoverage() {
+    const rows = await request("/wifi/reference-points");
+    const body = $("#coverage");
+    body.replaceChildren();
+    for (const item of rows) {
+      const tr = document.createElement("tr");
+      for (const value of [item.buildingId, item.floorId, item.name, item.nodeId || "—", item.measurementCount]) {
+        const td = document.createElement("td");
+        td.textContent = String(value ?? "—");
+        tr.appendChild(td);
+      }
+      body.appendChild(tr);
+    }
+    setStatus(`${rows.length} reference points loaded. No measurement data is sent until the Android scanner is started.`);
+  }
+  $("#connect").onclick = async () => {
+    try {
+      base = origin();
+      adminToken = $("#adminToken").value.trim();
+      if (adminToken.length < 24) throw new Error("Enter the administrator token.");
+      const buildings = await request("/buildings", { auth: false });
+      $("#building").replaceChildren(new Option("Select a building", ""));
+      for (const building of buildings.filter((item) => ["ECE","MECH"].includes(item.id))) {
+        $("#building").add(new Option(building.name, building.id));
+      }
+      await loadCoverage();
+      enableControls(true);
+    } catch (error) {
+      adminToken = "";
+      enableControls(false);
+      setStatus(`Connection failed: ${error.message}`);
+    }
+  };
+  $("#building").onchange = async () => {
+    try {
+      const buildingId = $("#building").value;
+      floors = buildingId ? await request(`/floors?buildingId=${encodeURIComponent(buildingId)}`, { auth: false }) : [];
+      $("#floor").replaceChildren(new Option("Select a floor", ""));
+      for (const floor of floors) $("#floor").add(new Option(floor.name, floor.id));
+      $("#floor").disabled = !floors.length;
+      $("#node").replaceChildren(new Option("Select a node", ""));
+      $("#node").disabled = true;
+    } catch (error) { setStatus(`Could not load floors: ${error.message}`); }
+  };
+  $("#floor").onchange = () => {
+    const floor = floors.find((item) => item.id === $("#floor").value);
+    $("#node").replaceChildren(new Option("Select a node", ""));
+    for (const node of floor?.nodes || []) $("#node").add(new Option(`${node.name || node.id} (${node.id})`, node.id));
+    $("#node").disabled = !floor;
+  };
+  $("#node").onchange = () => {
+    const floor = floors.find((item) => item.id === $("#floor").value);
+    const node = floor?.nodes.find((item) => item.id === $("#node").value);
+    if (node) { $("#x").value = node.x; $("#y").value = node.y; }
+  };
+  $("#create").onclick = async () => {
+    try {
+      const payload = {
+        buildingId: $("#building").value,
+        floorId: $("#floor").value,
+        nodeId: $("#node").value,
+        name: $("#name").value.trim(),
+        indoorX: Number($("#x").value),
+        indoorY: Number($("#y").value),
+      };
+      const reference = await request("/wifi/reference-points", { method: "POST", body: payload });
+      currentReferenceId = reference.id;
+      $("#referenceId").value = reference.id;
+      $("#pair").disabled = false;
+      setStatus(`Reference point ${reference.id} created. Confirm the selected room/node physically before collecting scans.`);
+      await loadCoverage();
+    } catch (error) { setStatus(`Could not create reference point: ${error.message}`); }
+  };
+  $("#pair").onclick = async () => {
+    try {
+      const pair = await request("/wifi/calibration/pair", { method: "POST", body: { referencePointId: currentReferenceId } });
+      $("#pairingToken").value = pair.pairingToken;
+      setStatus(`One-hour calibration session created. Enter its token and reference ID in the Android companion. Expires in ${pair.expiresInSeconds} seconds.`);
+    } catch (error) { setStatus(`Could not create calibration session: ${error.message}`); }
+  };
+  $("#refresh").onclick = () => loadCoverage().catch((error) => setStatus(`Could not load coverage: ${error.message}`));
+  async function download(path, filename) {
+    const response = await fetch(`${base}/api${path}`, { headers: { Authorization: `Bearer ${adminToken}` } });
+    if (!response.ok) throw new Error(`Backend returned HTTP ${response.status}.`);
+    const blob = await response.blob();
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+  $("#exportJson").onclick = () => download("/wifi/export", "campusnav-wifi-fingerprints.json").catch((error) => setStatus(error.message));
+  $("#exportCsv").onclick = () => download("/wifi/export.csv", "campusnav-wifi-fingerprints.csv").catch((error) => setStatus(error.message));
+  $("#import").onclick = async () => {
+    const file = $("#importFile").files[0];
+    if (!file) { setStatus("Select a reviewed CSV or JSON file."); return; }
+    try {
+      const text = await file.text();
+      let body;
+      if (file.name.toLowerCase().endsWith(".json")) {
+        const parsed = JSON.parse(text);
+        body = { records: Array.isArray(parsed) ? parsed : parsed.records };
+      } else {
+        body = { csv: text };
+      }
+      const result = await request("/wifi/import", { method: "POST", body });
+      setStatus(`Imported ${result.imported} readings (${result.synthetic} flagged synthetic).`);
+      await loadCoverage();
+    } catch (error) { setStatus(`Import failed: ${error.message}`); }
+  };
+})();
+</script>
+</body>
+</html>

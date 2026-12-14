@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ADMIN",
+    "name": "Admin Block",
+    "shortName": "ADMIN",
+    "buildingType": "indoor",
+    "verificationStatus": "verified",
+    "floorCount": 5
+  },
+  {
+    "id": "CAMPUS",
+    "name": "SMVITM Campus",
+    "shortName": "Campus",
+    "buildingType": "outdoor",
+    "verificationStatus": "provisional",
+    "floorCount": 0
+  },
+  {
+    "id": "ECE",
+    "name": "Electronics and Communication Department",
+    "shortName": "ECE",
+    "buildingType": "indoor",
+    "verificationStatus": "provisional",
+    "floorCount": 3
+  },
+  {
+    "id": "MECH",
+    "name": "Civil and Mechanical Department",
+    "shortName": "MECH",
+    "buildingType": "indoor",
+    "verificationStatus": "provisional",
+    "floorCount": 3
+  }
+]

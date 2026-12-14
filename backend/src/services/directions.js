@@ -13,11 +13,11 @@ export function buildRoute(r, nodeMap, floors) {
   const segments = [];
   path.forEach((n, i) => {
     const last = segments[segments.length - 1];
-    if (last && last.floorId === n.floorId) { last.nodeIds.push(n.id); return; }
+    if (last && last.floorId === n.floorId && last.buildingId === n.buildingId) { last.nodeIds.push(n.id); return; }
     if (last) {
       last.exit = { type: E[i - 1].type, name: path[i - 1].name, dir: idx[n.floorId] > idx[last.floorId] ? "up" : "down", toFloorId: n.floorId };
     }
-    segments.push({ floorId: n.floorId, nodeIds: [n.id], entry: last ? last.exit : null });
+    segments.push({ floorId: n.floorId ?? null, buildingId: n.buildingId ?? null, nodeIds: [n.id], entry: last ? last.exit : null });
   });
 
   const steps = [{ text: `Start at ${path[0].name || "your position"}`, type: "start", floorId: path[0].floorId, nodeId: path[0].id }];
@@ -37,7 +37,18 @@ export function buildRoute(r, nodeMap, floors) {
 
   for (let k = 0; k < E.length; k++) {
     const e = E[k], a = path[k], b = path[k + 1];
-    if (e.type !== "walk") {
+    if (e.type === "building_exit") {
+      flush();
+      steps.push({
+        text: a.floorId ? `Exit ${a.buildingId || "the building"} to the campus path` : `Enter ${b.buildingId || "the building"} at ${b.name || "the entrance"}`,
+        type: "building_exit",
+        floorId: b.floorId ?? null,
+        nodeId: b.id,
+      });
+      prev = null;
+      continue;
+    }
+    if (e.type === "stairs" || e.type === "lift") {
       flush();
       let j = k;
       while (E[j + 1] && E[j + 1].type === e.type) j++;

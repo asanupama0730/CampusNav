@@ -4,7 +4,9 @@ import AppHeader from "../components/AppHeader";
 import FloorMap from "../components/FloorMap";
 import FloorTabs from "../components/FloorTabs";
 import RouteSheet from "../components/RouteSheet";
-import { getRoute } from "../services/api";
+import OutdoorMap from "../components/OutdoorMap";
+import DemoBanner from "../components/DemoBanner";
+import { getOutdoorMap, getRoute } from "../services/api";
 
 const HOP_MS = 1300;
 const connector = (x) => (x.type === "lift" ? "the lift" : x.name);
@@ -23,15 +25,23 @@ function HopOverlay({ hop, floors }) {
   );
 }
 
-export default function Navigate({ floors, from, to, accessible, onAccessible, onBack }) {
+export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, from, to, accessible, onAccessible, onBack }) {
   const [route, setRoute] = useState(null);
   const [status, setStatus] = useState("loading");
   const [floorId, setFloorId] = useState(from.floorId);
   const [attempt, setAttempt] = useState(0);
   const [hop, setHop] = useState(null);
   const [sim, setSim] = useState(null);
+  const [outdoor, setOutdoor] = useState(initialOutdoor);
 
-  const nodeMap = useMemo(() => Object.fromEntries(floors.flatMap((f) => f.nodes).map((n) => [n.id, n])), [floors]);
+  const nodeMap = useMemo(() => Object.fromEntries([
+    ...floors.flatMap((f) => f.nodes),
+    ...(outdoor?.nodes ?? []).map((n) => ({ ...n, floorId: null })),
+  ].map((n) => [n.id, n])), [floors, outdoor]);
+
+  useEffect(() => {
+    if (!outdoor) getOutdoorMap().then(setOutdoor).catch(() => {});
+  }, [outdoor]);
 
   useEffect(() => {
     let cancelled = false;
@@ -40,7 +50,7 @@ export default function Navigate({ floors, from, to, accessible, onAccessible, o
       .then((r) => {
         if (cancelled) return;
         if (!r.found) { setRoute(null); setStatus("noroute"); return; }
-        setRoute(r); setStatus("ready"); setFloorId(r.segments[0].floorId);
+        setRoute(r); setStatus("ready"); setFloorId(r.segments[0].floorId ?? null);
       })
       .catch(() => !cancelled && setStatus("error"));
     return () => { cancelled = true; };
@@ -58,9 +68,10 @@ export default function Navigate({ floors, from, to, accessible, onAccessible, o
     if (sim >= route.nodeIds.length - 1) { const t = setTimeout(() => setSim(null), 1800); return () => clearTimeout(t); }
     const cur = nodeMap[route.nodeIds[sim]], nxt = nodeMap[route.nodeIds[sim + 1]];
     const t = setTimeout(() => {
-      if (nxt.floorId !== cur.floorId) {
+      if (nxt.floorId !== cur.floorId && (nxt.floorId || cur.floorId)) {
         const seg = route.segments.find((s) => s.nodeIds.includes(cur.id));
-        hopTo(seg.exit, () => setSim((i) => i + 1));
+        if (seg?.exit && ["stairs", "lift"].includes(seg.exit.type)) hopTo(seg.exit, () => setSim((i) => i + 1));
+        else setSim((i) => i + 1);
       } else setSim(sim + 1);
     }, sim === 0 ? 500 : 520);
     return () => clearTimeout(t);
@@ -71,18 +82,20 @@ export default function Navigate({ floors, from, to, accessible, onAccessible, o
     setFloorId(nodeMap[route.nodeIds[0]].floorId); setSim(0);
   };
 
-  const floor = floors.find((f) => f.id === floorId) ?? floors[0];
+  const floor = floors.find((f) => f.id === floorId) ?? null;
   const segIndex = route ? route.segments.findIndex((s) => s.floorId === floorId) : -1;
   const segment = segIndex >= 0 ? route.segments[segIndex] : null;
-  const prevFloor = segment?.entry && floors.find((f) => f.id === route.segments[segIndex - 1].floorId).name;
+  const prevFloorId = segIndex > 0 ? route.segments[segIndex - 1]?.floorId : null;
+  const prevFloor = segment?.entry && prevFloorId ? floors.find((f) => f.id === prevFloorId)?.name : null;
   const startNode = nodeMap[from.nodeId], destNode = nodeMap[to.nodeId];
   const youRaw = sim != null && route ? nodeMap[route.nodeIds[sim]] : from.current ? startNode : null;
   const youNode = youRaw?.floorId === floorId ? youRaw : null;
-  const exit = segment?.exit;
+  const exit = ["stairs", "lift"].includes(segment?.exit?.type) ? segment.exit : null;
 
   return (
     <div className="nav">
       <AppHeader left={<button className="icon-btn icon-btn--glass" onClick={onBack} aria-label="Back to search"><Icon name="back" /></button>} />
+      {demoMode && <DemoBanner />}
       <div className="routebar">
         <span className="routebar__rail"><Icon name={from.current ? "myLocation" : "originDot"} size={18} /><i /><Icon name="pin" size={18} /></span>
         <span className="routebar__txt">
@@ -90,14 +103,15 @@ export default function Navigate({ floors, from, to, accessible, onAccessible, o
           <span><b>{to.title}</b><small>{to.subtitle}</small></span>
         </span>
       </div>
-      <div className="nav__tabs"><FloorTabs floors={floors} active={floorId} onChange={setFloorId} marked={route?.segments.map((s) => s.floorId)} /></div>
+      <div className="nav__tabs"><FloorTabs floors={floors} active={floorId} onChange={setFloorId} marked={route?.segments.map((s) => s.floorId).filter(Boolean)} /></div>
 
       <div className="nav__stage">
-        <FloorMap floor={floor} segment={segment} destRoomId={to.roomId}
+        {floor ? <FloorMap floor={floor} segment={segment} destRoomId={to.roomId}
           transition={exit ? `${exit.type === "lift" ? "Lift" : exit.name} ${exit.dir === "up" ? "▲" : "▼"} ${floors.find((f) => f.id === exit.toFloorId).name.replace(" floor", "")}` : null}
           arrival={prevFloor ? `Arrive from ${prevFloor}` : null}
           startNode={startNode.floorId === floorId ? startNode : null} youNode={youNode}
           destNode={destNode.floorId === floorId ? destNode : null} />
+          : <OutdoorMap map={outdoor} routeNodeIds={segment?.nodeIds ?? []} currentNodeId={youNode?.id || (floorId === null ? startNode?.id : null)} className="campus-map--navigation" />}
         {exit && !hop && (
           <button className={`hopfab hopfab--${exit.type}`} onClick={() => hopTo(exit)}>
             <Icon name={exit.type} size={22} />
@@ -109,7 +123,7 @@ export default function Navigate({ floors, from, to, accessible, onAccessible, o
       </div>
 
       <RouteSheet floors={floors} dest={to} route={route} status={status} accessible={accessible}
-        onAccessible={onAccessible} onStep={setFloorId} onClose={onBack} onRetry={() => setAttempt((a) => a + 1)}
+        liveTracking={from.current} onAccessible={onAccessible} onStep={setFloorId} onClose={onBack} onRetry={() => setAttempt((a) => a + 1)}
         onSim={toggleSim} simulating={sim != null} />
     </div>
   );

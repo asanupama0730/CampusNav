@@ -3,8 +3,9 @@ import Home from "./pages/Home";
 import Faculty from "./pages/Faculty";
 import Navigate from "./pages/Navigate";
 import QrScanner from "./components/QrScanner";
-import { getFloors, listPlaces, search } from "./services/api";
+import { DEMO_MODE, getFloors, getOutdoorMap, listPlaces, search } from "./services/api";
 import { useCurrentLocation } from "./hooks/useCurrentLocation";
+import DemoBanner from "./components/DemoBanner";
 
 /**
  * home | faculty | navigate.  "From" follows the detected location (QR, beacon, GPS)
@@ -16,6 +17,7 @@ export default function App() {
   const [view, setView] = useState("home");
   const [floors, setFloors] = useState(null);
   const [places, setPlaces] = useState([]);
+  const [outdoor, setOutdoor] = useState(null);
   const [loadError, setLoadError] = useState(false);
   const [from, setFromRaw] = useState(null);
   const [manual, setManual] = useState(false);
@@ -25,12 +27,12 @@ export default function App() {
   const [toast, setToast] = useState("");
 
   const say = (m) => { setToast(m); setTimeout(() => setToast(""), 3200); };
-  const load = () => { setLoadError(false); Promise.all([getFloors(), listPlaces()]).then(([f, p]) => { setFloors(f); setPlaces(p); }).catch(() => setLoadError(true)); };
+  const load = () => { setLoadError(false); Promise.all([getFloors(), listPlaces(), getOutdoorMap()]).then(([f, p, o]) => { setFloors(f); setPlaces(p); setOutdoor(o); }).catch(() => setLoadError(true)); };
   useEffect(load, []);
 
-  const current = loc.loc && {
-    type: "current", current: true, roomId: null, nodeId: loc.loc.nodeId, floorId: loc.loc.floorId,
-    title: "Your location", subtitle: `${loc.loc.title} · ${loc.loc.subtitle}`, source: loc.loc.source,
+  const current = loc.loc?.nodeId && {
+    type: "current", current: ["gps", "wifi"].includes(loc.loc.source), roomId: null, nodeId: loc.loc.nodeId, floorId: loc.loc.floorId,
+    buildingId: loc.loc.buildingId, title: "Your location", subtitle: `${loc.loc.title} · ${loc.loc.subtitle}`, source: loc.loc.source,
   };
   useEffect(() => { if (current && !manual) setFromRaw(current); }, [loc.loc, manual]); // eslint-disable-line
 
@@ -40,6 +42,7 @@ export default function App() {
 
   const go = (dest = to) => {
     if (!from) return say("Choose where you are first (or scan a QR code).");
+    if (!from.nodeId) return say("Your location is not aligned to a surveyed campus path yet. Choose a starting point or scan a QR checkpoint.");
     if (!dest) return say("Choose a destination.");
     if (from.nodeId === dest.nodeId) return say("You’re already there. Choose a different destination.");
     setTo(dest); setView("navigate");
@@ -48,7 +51,7 @@ export default function App() {
   const onScanned = async (text) => { setScan(false); setManual(false); await loc.fromQr(text); };
 
   if (loadError) return (
-    <div className="fullstate"><h1>Map data didn’t load</h1><p>Check your connection (or that the backend is running) and try again.</p>
+    <div className="fullstate"><h1>Map data didn’t load</h1><p>{DEMO_MODE ? "The static demonstration data could not be loaded. Try again." : "Check your connection (or that the backend is running) and try again."}</p>
       <button className="btn" onClick={load}>Reload maps</button></div>
   );
   if (!floors) return <div className="fullstate"><span className="spinner" /><p>Loading floor maps…</p></div>;
@@ -56,14 +59,14 @@ export default function App() {
   return (
     <>
       {view === "home" && (
-        <Home places={places} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
+        <Home demoMode={DEMO_MODE} places={places} outdoor={outdoor} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
           current={{ text: loc.status === "found" ? `${loc.loc.title} · ${loc.loc.subtitle}` : loc.status === "locating" ? "Detecting…" : loc.message || "Tap to detect", onUse: useCurrent }}
           accessible={accessible} setAccessible={setAccessible} onScan={() => setScan(true)}
           onQuick={quick} onPickPerson={go} onDirections={() => go()} onSwap={swap} onFaculty={() => setView("faculty")} />
       )}
-      {view === "faculty" && <Faculty onBack={() => setView("home")} onPick={(p) => { setView("home"); go(p); }} />}
+      {view === "faculty" && <Faculty demoMode={DEMO_MODE} onBack={() => setView("home")} onPick={(p) => { setView("home"); go(p); }} />}
       {view === "navigate" && from && to && (
-        <Navigate floors={floors} from={from} to={to} accessible={accessible} onAccessible={setAccessible} onBack={() => setView("home")} />
+        <Navigate demoMode={DEMO_MODE} floors={floors} outdoor={outdoor} from={from} to={to} accessible={accessible} onAccessible={setAccessible} onBack={() => setView("home")} />
       )}
       {scan && <QrScanner onResult={onScanned} onClose={() => setScan(false)} />}
       {toast && <div className="toast" role="status">{toast}</div>}

@@ -14,8 +14,19 @@ const haversine = (a, b) => {
 function place(nodeId, source, confidence, extra = {}) {
   const { nodeMap, floors } = graph();
   const n = nodeMap[nodeId];
-  return { resolved: true, source, confidence, nodeId, floorId: n.floorId, title: n.name || n.via || "Corridor",
-    subtitle: floors.find((f) => f.id === n.floorId)?.name ?? n.floorId, ...extra };
+  const floorName = floors.find((f) => f.id === n.floorId)?.name;
+  return {
+    resolved: true,
+    source,
+    mode: source === "qr" ? "QR_CHECKPOINT" : source === "gps" ? "OUTDOOR_GPS" : "INDOOR_WIFI",
+    confidence,
+    nodeId,
+    floorId: n.floorId ?? null,
+    buildingId: n.buildingId ?? null,
+    title: n.name || n.via || "Campus location",
+    subtitle: floorName || (n.floorId ? n.floorId : "Campus outdoor map"),
+    ...extra,
+  };
 }
 
 /**

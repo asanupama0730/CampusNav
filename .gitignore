@@ -4,6 +4,12 @@ node_modules/
 # Build files
 dist/
 build/
+**/.gradle/
+android-wifi-scanner/**/build/
+*.apk
+
+# Local campus reference photographs; share only after explicit authorization
+Maps/
 
 # Environment variables and secrets
 .env
