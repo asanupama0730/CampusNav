@@ -1,0 +1,2 @@
+building_id,floor_id,reference_point_id,reference_name,indoor_x,indoor_y,node_id,bssid,ssid,rssi,frequency_mhz,timestamp
+ECE,ECG,EXAMPLE_REF,Example corridor,FICTITIOUS,FICTITIOUS,ECG_C1A,AA:BB:CC:DD:EE:FF,Example-SSID,-55,2412,FICTITIOUS

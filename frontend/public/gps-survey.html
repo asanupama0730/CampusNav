@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#761536">
+  <title>CampusNav GPS Survey</title>
+  <style>
+    body{font:16px system-ui,sans-serif;max-width:760px;margin:0 auto;padding:20px;color:#211b1e;background:#f8eff1}
+    main{background:#fff;border:1px solid #e9d5da;border-radius:16px;padding:20px}
+    label{display:grid;gap:5px;margin:12px 0;font-weight:650}input,select{padding:10px;border:1px solid #cdbec3;border-radius:8px}
+    button{padding:11px 15px;border:0;border-radius:10px;background:#761536;color:white;font-weight:700;margin:4px}
+    .secondary{background:#eee5e8;color:#211b1e}#status{padding:12px;background:#f8eff1;border-radius:8px;white-space:pre-wrap}
+    table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #ddd;text-align:left}
+    .tools{border-top:1px solid #ddd;margin-top:24px;padding-top:16px}.note{font-size:14px;color:#62545a}
+  </style>
+</head>
+<body>
+<main>
+  <h1>CampusNav GPS survey</h1>
+  <p>Use outdoors at a clearly identified gate, entrance, or path junction. Values come from the device; do not edit them into guessed coordinates.</p>
+  <label>Backend API URL<input id="api" placeholder="https://your-campusnav-api.example" autocomplete="url"></label>
+  <button id="loadNodes" class="secondary">Load outdoor nodes</button><span id="nodeStatus" class="note">Enter the backend URL and load the node list.</span>
+  <label>Survey point group ID<input id="id" placeholder="e.g. GATE1_CONTROL" maxlength="40"></label>
+  <label>Location name<input id="name" placeholder="Gate 1, outside the entrance" maxlength="100"></label>
+  <label>Outdoor navigation node<select id="node" required><option value="">Select a surveyed location</option></select></label>
+  <p id="status">No GPS reading yet. Allow location permission and begin recording.</p>
+  <button id="start">Start GPS readings</button><button id="stop" class="secondary">Stop</button>
+  <button id="save">Save current reading</button><button id="download" class="secondary">Download survey CSV</button>
+  <h2>Recorded readings</h2><table><thead><tr><th>Location</th><th>Node</th><th>Time</th><th>Latitude</th><th>Longitude</th><th>Accuracy</th></tr></thead><tbody id="rows"></tbody></table>
+  <section class="tools"><h2>Import reviewed readings (admin)</h2>
+    <p class="note">Only upload readings you physically collected and reviewed. Production API URLs must use HTTPS. The admin token is sent in an Authorization header and is not saved by this page.</p>
+    <label>Admin API token<input id="token" type="password" autocomplete="off"></label>
+    <label>Survey CSV file<input id="file" type="file" accept=".csv,text/csv"></label>
+    <button id="import">Import verified readings</button>
+  </section>
+  <p class="note">At each point, stand still, wait for the displayed accuracy to stabilize, and save several samples. Use readings of 25 m accuracy or better; the server rejects weaker readings. Download the CSV before leaving this page.</p>
+</main>
+<script>
+(() => {
+  let watch = null, latest = null;
+  const status = document.querySelector("#status");
+  const rows = [];
+  const apiField = document.querySelector("#api");
+  if (location.hostname === "localhost" || location.hostname === "127.0.0.1") apiField.value = "http://localhost:5000";
+  const apiBase = () => {
+    const url = new URL(apiField.value.trim());
+    if (url.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(url.hostname)) {
+      throw new Error("The backend URL must use HTTPS outside localhost.");
+    }
+    return url.origin;
+  };
+  document.querySelector("#loadNodes").onclick = async () => {
+    const nodeStatus = document.querySelector("#nodeStatus");
+    try {
+      nodeStatus.textContent = "Loading outdoor nodes…";
+      const response = await fetch(`${apiBase()}/api/outdoor`);
+      if (!response.ok) throw new Error(`Backend returned HTTP ${response.status}.`);
+      const map = await response.json();
+      const select = document.querySelector("#node");
+      select.replaceChildren(new Option("Select a surveyed location", ""));
+      for (const node of map.nodes) {
+        const provisional = node.verificationStatus !== "surveyed" ? " (map location not surveyed)" : "";
+        select.add(new Option(`${node.id} — ${node.name}${provisional}`, node.id));
+      }
+      nodeStatus.textContent = `${map.nodes.length} outdoor nodes loaded.`;
+    } catch (error) {
+      nodeStatus.textContent = error.message;
+    }
+  };
+  document.querySelector("#start").onclick = () => {
+    if (!navigator.geolocation) { status.textContent = "This browser does not support geolocation."; return; }
+    if (watch !== null) navigator.geolocation.clearWatch(watch);
+    watch = navigator.geolocation.watchPosition((p) => {
+      latest = p;
+      const c = p.coords;
+      status.textContent = `Live device reading\nLatitude: ${c.latitude}\nLongitude: ${c.longitude}\nAccuracy: ±${Math.round(c.accuracy)} m\nTimestamp: ${new Date(p.timestamp).toISOString()}`;
+    }, (e) => { status.textContent = `GPS error: ${e.message}`; },
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+  };
+  document.querySelector("#stop").onclick = () => {
+    if (watch !== null) navigator.geolocation.clearWatch(watch);
+    watch = null;
+    status.textContent += "\nTracking stopped.";
+  };
+  document.querySelector("#save").onclick = () => {
+    if (!latest) { status.textContent = "No GPS reading to save."; return; }
+    const locationId = document.querySelector("#id").value.trim();
+    const locationName = document.querySelector("#name").value.trim();
+    const outdoorNodeId = document.querySelector("#node").value;
+    if (!locationId || !locationName || !outdoorNodeId) {
+      status.textContent = "Enter the survey point ID and name, then select an outdoor node.";
+      return;
+    }
+    const c = latest.coords;
+    rows.push({
+      record_id: `GPS_${crypto.randomUUID().replaceAll("-", "").slice(0, 20)}`,
+      location_id: locationId,
+      building: "Campus",
+      outdoor_node_id: outdoorNodeId,
+      entrance_or_junction: locationName,
+      latitude: c.latitude,
+      longitude: c.longitude,
+      accuracy_m: c.accuracy,
+      timestamp: new Date(latest.timestamp).toISOString(),
+      verification_notes: "",
+    });
+    const tr = document.createElement("tr");
+    for (const value of [locationName, outdoorNodeId, new Date(latest.timestamp).toLocaleTimeString(),
+      c.latitude.toFixed(7), c.longitude.toFixed(7), `±${Math.round(c.accuracy)} m`]) {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    }
+    document.querySelector("#rows").appendChild(tr);
+    status.textContent = `Saved ${rows.length} reading(s) in this page session.${c.accuracy > 25 ? " This reading is too inaccurate for server import." : " Accuracy is within the import limit."} Download CSV to keep them.`;
+  };
+  window.addEventListener("beforeunload", () => { if (watch !== null) navigator.geolocation.clearWatch(watch); });
+  document.querySelector("#download").onclick = () => {
+    if (!rows.length) { status.textContent = "Save at least one reading before downloading."; return; }
+    const cols = ["record_id","location_id","building","outdoor_node_id","entrance_or_junction","latitude","longitude","accuracy_m","timestamp","verification_notes"];
+    const quote = (v) => `"${String(v ?? "").replaceAll('"','""')}"`;
+    const content = [cols.join(","), ...rows.map(r => cols.map(k => quote(r[k])).join(","))].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], {type:"text/csv"}));
+    a.download = "campusnav-gps-survey.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  document.querySelector("#import").onclick = async () => {
+    const token = document.querySelector("#token").value.trim();
+    const file = document.querySelector("#file").files[0];
+    if (!token || !file) { status.textContent = "Enter the admin token and select a reviewed CSV file."; return; }
+    try {
+      const response = await fetch(`${apiBase()}/api/gps/control-points/import`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ csv: await file.text() }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || `Backend returned HTTP ${response.status}.`);
+      status.textContent = `Imported ${result.imported} GPS readings across ${result.updatedOutdoorNodes} outdoor nodes.`;
+      document.querySelector("#token").value = "";
+    } catch (error) {
+      status.textContent = `Import failed: ${error.message}`;
+    }
+  };
+})();
+</script>
+</body>
+</html>

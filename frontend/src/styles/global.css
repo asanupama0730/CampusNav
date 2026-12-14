@@ -37,6 +37,9 @@ h1, h2, h4, .brand__name { font-family: var(--serif); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .state { padding: 14px 4px; color: var(--soft); }
 .state--error { background: #fdecea; color: var(--danger); border-radius: 12px; padding: 12px 14px; margin-top: 10px; display: grid; gap: 8px; justify-items: start; }
+.demo-banner { max-width: 580px; margin: 8px auto; padding: 10px 14px; border: 1px solid var(--gold-l); border-radius: 12px; background: #fff8e6; color: #594514; font-size: .82rem; line-height: 1.4; }
+.demo-banner strong { margin-right: 4px; }
+.demo-gps-reading { margin-top: 8px; color: var(--soft); font-size: .82rem; overflow-wrap: anywhere; }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 999px; z-index: 90; max-width: 90vw; text-align: center; }
 .fullstate { height: 100%; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 24px; }
 .flip { display: inline-flex; transform: rotate(180deg); }
@@ -74,6 +77,23 @@ h1, h2, h4, .brand__name { font-family: var(--serif); }
 .college b { color: var(--ink); font-family: var(--serif); } .college a { color: var(--brand); display: inline-flex; gap: 6px; align-items: center; }
 .college__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
 .college__tags i { font-style: normal; font-size: .78rem; background: #f3dfe5; color: var(--brand); padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+.tracking-tools { background: var(--white); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 9px; }
+.tracking-tools > p { color: var(--soft); font-size: .9rem; }
+.tracking-tools label { display: grid; gap: 4px; font-size: .86rem; font-weight: 700; }
+.tracking-tools input { min-width: 0; border: 1.5px solid var(--line); border-radius: 9px; padding: 9px; }
+.tracking-tools__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.campus-map { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 8px; }
+.campus-map svg { width: 100%; max-height: 420px; display: block; }
+.campus-map__road { fill: none; stroke: #e7e0d7; stroke-width: 68; }
+.campus-map__path { stroke: #aaa1a0; stroke-width: 8; stroke-linecap: round; }
+.campus-map__route { fill: none; stroke: var(--blue); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.campus-map circle { stroke: #fff; stroke-width: 3; }
+.campus-map text { font-size: 15px; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.campus-map .campus-map__admin-label { font-size: 20px; font-weight: 700; stroke: none; fill: var(--soft); }
+.campus-map__current { filter: drop-shadow(0 0 7px var(--blue)); }
+.campus-map > small { padding: 4px 8px 8px; }
+.campus-map--navigation { position: absolute; inset: 0; border-radius: 0; display: grid; place-items: center; overflow: auto; }
+.campus-map--navigation svg { max-height: 100%; }
 .search__field { display: flex; align-items: center; gap: 10px; background: var(--white); border: 2px solid var(--ink); border-radius: 14px; padding: 0 14px; height: 54px; }
 .search__field--solo { margin: 4px 0 8px; } .search__field input { flex: 1; border: 0; outline: 0; background: none; min-width: 0; }
 

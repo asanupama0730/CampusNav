@@ -2,7 +2,7 @@ import { useState } from "react";
 import Icon from "./Icon";
 import { minutes } from "../utils/format";
 
-const ICON = { start: "pin", walk: "walk", left: "turnLeft", right: "turnRight", stairs: "stairs", lift: "lift", end: "pin" };
+const ICON = { start: "pin", walk: "walk", left: "turnLeft", right: "turnRight", stairs: "stairs", lift: "lift", building_exit: "pin", end: "pin" };
 
 function StepIcon({ s }) {
   return (
@@ -22,10 +22,10 @@ function Journey({ route, floors }) {
         <span key={i} className="journey__item">
           {i > 0 && (
             <i className={`journey__via journey__via--${route.segments[i - 1].exit.type}`}>
-              <Icon name={route.segments[i - 1].exit.type} size={14} />
+              <Icon name={["stairs", "lift"].includes(route.segments[i - 1].exit.type) ? route.segments[i - 1].exit.type : "pin"} size={14} />
             </i>
           )}
-          <b>{floors.find((f) => f.id === s.floorId).name.replace(" floor", "")}</b>
+          <b>{s.floorId ? floors.find((f) => f.id === s.floorId)?.name.replace(" floor", "") || s.floorId : "Campus"}</b>
         </span>
       ))}
     </div>
@@ -33,7 +33,7 @@ function Journey({ route, floors }) {
 }
 
 /** Bottom sheet: summary, step-free toggle, step-by-step directions. */
-export default function RouteSheet({ floors, dest, route, status, accessible, onAccessible, onStep, onClose, onRetry, onSim, simulating }) {
+export default function RouteSheet({ floors, dest, route, status, accessible, liveTracking, onAccessible, onStep, onClose, onRetry, onSim, simulating }) {
   const [open, setOpen] = useState(false);
   return (
     <section className="sheet" aria-live="polite">
@@ -62,7 +62,9 @@ export default function RouteSheet({ floors, dest, route, status, accessible, on
       {status === "ready" && route && (<>
         <div className="sheet__summary"><b>{route.distance} m</b><span>about {minutes(route.distance)} min</span></div>
         <Journey route={route} floors={floors} />
-        <button className="btn btn--ghost sim" onClick={onSim}><Icon name="walk" size={18} /> {simulating ? "Stop preview" : "Preview the walk"}</button>
+        {liveTracking && <p className="state">Live guidance recalculates when a new map-aligned GPS or indoor Wi-Fi location is received.</p>}
+        <button className="btn btn--ghost sim" onClick={onSim}><Icon name="walk" size={18} /> {simulating ? "Stop simulated preview" : "Preview route (simulation)"}</button>
+        {simulating && <p className="state">This moving marker is a simulated preview, not live location tracking.</p>}
         <button className="sheet__toggle" onClick={() => setOpen(!open)}>
           {open ? "Hide" : "Show"} directions <span className={open ? "flip" : ""}><Icon name="chevron" size={18} /></span>
         </button>

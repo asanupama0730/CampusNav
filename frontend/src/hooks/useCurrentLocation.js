@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
-import { locate } from "../services/api";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { getWifiSessionPosition, locate, updateGpsPosition } from "../services/api";
 
 const REASON = {
   "gps-not-configured": "Your phone can’t place you indoors. Scan a QR code or choose where you are.",
@@ -20,6 +20,15 @@ const REASON = {
  */
 export function useCurrentLocation(qrStart) {
   const [state, setState] = useState({ status: "idle", loc: null, message: "" });
+  const [tracking, setTracking] = useState(false);
+  const watchId = useRef(null);
+  const wifiPoll = useRef(null);
+  const sessionId = useRef(null);
+  const wifiSeenAt = useRef(0);
+  if (!sessionId.current) {
+    sessionId.current = sessionStorage.getItem("campusnav-session-id") || crypto.randomUUID();
+    sessionStorage.setItem("campusnav-session-id", sessionId.current);
+  }
 
   const apply = useCallback((r, fallbackMsg) => {
     if (r.resolved) setState({ status: "found", loc: r, message: "" });
@@ -34,17 +43,109 @@ export function useCurrentLocation(qrStart) {
   const detect = useCallback(() => {
     if (!("geolocation" in navigator)) return setState({ status: "unknown", loc: null, message: REASON.unsupported });
     setState((s) => ({ ...s, status: "locating" }));
-    navigator.geolocation.getCurrentPosition(
+    if (watchId.current != null) navigator.geolocation.clearWatch(watchId.current);
+    setTracking(true);
+    watchId.current = navigator.geolocation.watchPosition(
       async (p) => {
-        try { apply(await locate({ gps: { lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy } })); }
-        catch { apply({ resolved: false, reason: "noFix" }); }
+        const reading = {
+          lat: p.coords.latitude,
+          lng: p.coords.longitude,
+          accuracy: p.coords.accuracy,
+          heading: p.coords.heading,
+          speed: p.coords.speed,
+          timestamp: p.timestamp,
+        };
+        try {
+          const gps = await updateGpsPosition({ ...reading, sessionId: sessionId.current });
+          if (wifiSeenAt.current && Date.now() - wifiSeenAt.current < 15000) return;
+          const aligned = gps.status === "aligned";
+          setState((s) => {
+            if (!aligned && s.loc?.source === "qr") return { ...s, status: "found", message: "" };
+            return {
+              ...s,
+              status: aligned ? "found" : "unknown",
+              loc: {
+                resolved: aligned,
+                source: "gps",
+                nodeId: gps.snappedPosition?.nodeId || null,
+                floorId: null,
+                title: aligned ? "GPS-aligned campus position" : "GPS position not map-aligned",
+                subtitle: aligned ? "Campus map aligned" : "A surveyed campus position is required for routing",
+                gps,
+              },
+              message: aligned
+                ? ""
+                : "GPS is live, but its campus-map alignment is not surveyed yet. Your location cannot guide a route.",
+            };
+          });
+        } catch {
+          apply({ resolved: false, reason: "noFix" });
+        }
       },
-      (err) => setState({ status: err.code === 1 ? "denied" : "unknown", loc: null, message: err.code === 1 ? REASON.denied : REASON.noFix }),
+      (err) => setState((s) => s.loc?.source === "qr" ? s : {
+        status: err.code === 1 ? "denied" : "unknown",
+        loc: null,
+        message: err.code === 1 ? REASON.denied : REASON.noFix,
+      }),
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 }
     );
   }, [apply]);
 
-  useEffect(() => { qrStart ? fromQr(qrStart) : detect(); }, []); // eslint-disable-line
+  const stop = useCallback(() => {
+    if (watchId.current != null) navigator.geolocation.clearWatch(watchId.current);
+    watchId.current = null;
+    setTracking(false);
+  }, []);
+
+  const connectWifi = useCallback((id, token) => {
+    if (wifiPoll.current) clearInterval(wifiPoll.current);
+    if (!id || !token) throw new Error("Enter the temporary session ID and pairing token.");
+    sessionStorage.setItem("campusnav-wifi-session", id);
+    sessionStorage.setItem("campusnav-wifi-token", token);
+    const poll = async () => {
+      try {
+        const result = await getWifiSessionPosition(id, token);
+        const position = result.position;
+        if (result.mode === "INDOOR_WIFI" && position?.status === "resolved" && position.nearestNodeId) {
+          wifiSeenAt.current = Date.now();
+          setState({
+            status: "found",
+            message: "",
+            loc: {
+              resolved: true,
+              source: "wifi",
+              mode: "INDOOR_WIFI",
+              nodeId: position.nearestNodeId,
+              floorId: position.floorId,
+              buildingId: position.buildingId,
+              title: position.referencePointId || "Indoor Wi-Fi position",
+              subtitle: `${position.buildingId} · ${position.floorId}`,
+              confidence: position.confidence,
+            },
+          });
+        }
+      } catch {
+        setState((s) => ({ ...s, message: "Wi-Fi companion session is unavailable or expired." }));
+      }
+    };
+    poll();
+    wifiPoll.current = setInterval(poll, 3000);
+    return () => {
+      if (wifiPoll.current) clearInterval(wifiPoll.current);
+      wifiPoll.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (qrStart) {
+      fromQr(qrStart);
+      detect();
+    } else detect();
+  }, []); // eslint-disable-line
+  useEffect(() => () => {
+    if (watchId.current != null) navigator.geolocation.clearWatch(watchId.current);
+    if (wifiPoll.current) clearInterval(wifiPoll.current);
+  }, []);
 
   useEffect(() => {
     const onPush = (e) => {
@@ -56,5 +157,5 @@ export function useCurrentLocation(qrStart) {
     return () => window.removeEventListener("campusnav:location", onPush);
   }, [apply, fromQr]);
 
-  return { ...state, detect, fromQr };
+  return { ...state, detect, stop, tracking, fromQr, connectWifi, sessionId: sessionId.current };
 }
