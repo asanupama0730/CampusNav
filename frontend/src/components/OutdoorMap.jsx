@@ -33,7 +33,7 @@ export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = nul
         {map.mapImage
           ? <image href={map.mapImage} x="0" y="0" width={width} height={height} preserveAspectRatio="none" />
           : <rect width={width} height={height} className="campus-map__ground" />}
-        {edges.map((e) => {
+        {!map.mapImage && edges.map((e) => {
           const a = byId[e.fromId], b = byId[e.toId];
           if (!a || !b || a.x == null || b.x == null) return null;
           return (
@@ -45,7 +45,7 @@ export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = nul
         })}
         <polyline points={routePoints} className="campus-map__route-halo" />
         <polyline points={routePoints} className="campus-map__route" />
-        {nodes.map((n) => {
+        {!map.mapImage && nodes.map((n) => {
           if (n.x == null || n.y == null) return null;
           const isRouteNode = routeNodes.has(n.id);
           const isCurrent = n.id === currentNodeId;

@@ -90,6 +90,9 @@ h1, h2, h4, .brand__name { font-family: var(--serif); }
 .campus-map__ground { fill: #edf2e8; }
 .campus-map__path-halo { stroke: #fff; stroke-width: 10; stroke-linecap: round; opacity: .9; }
 .campus-map__path { stroke: #1668b2; stroke-width: 4.5; stroke-linecap: round; opacity: .88; }
+.campus-map--image .campus-map__road { filter: drop-shadow(0 1px 2px rgba(31,26,28,.45)); }
+.campus-map--image .campus-map__road .campus-map__path-halo { fill: none; stroke: rgba(255,255,255,.96); stroke-width: 13; }
+.campus-map--image .campus-map__road .campus-map__path { fill: none; stroke: #1267b3; stroke-width: 7; stroke-dasharray: 12 8; opacity: .98; vector-effect: non-scaling-stroke; }
 .campus-map__route-halo { fill: none; stroke: #fff; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
 .campus-map__route { fill: none; stroke: #0758b5; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .campus-map circle { stroke: #fff; stroke-width: 3; }

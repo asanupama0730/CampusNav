@@ -86,7 +86,7 @@ test("ECE and Mechanical cross-building routing and outdoor map", async () => {
   assert.equal(outdoor.mode, "SCHEMATIC");
   assert.equal(outdoor.geographicAlignment, "pending-survey");
   assert.equal(outdoor.mapImage, "/maps/campus-overview.jpeg");
-  assert.deepEqual([outdoor.width, outdoor.height], [1026, 768]);
+  assert.deepEqual([outdoor.width, outdoor.height], [1020, 768]);
   assert.ok(!outdoor.shapes, "campus map uses the original image, not footprint boxes");
   assert.ok(outdoor.nodes.some((node) => node.id === "O_ADMIN" && node.y === 390));
   assert.ok(outdoor.nodes.some((n) => n.id === "O_GATE1"));

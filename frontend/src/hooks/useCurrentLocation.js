@@ -66,9 +66,6 @@ export function useCurrentLocation(qrStart) {
           timestamp: p.timestamp,
         };
         try {
-          const gps = await updateGpsPosition({ ...reading, sessionId: sessionId.current });
-          if (wifiSeenAt.current && Date.now() - wifiSeenAt.current < 15000) return;
-          const aligned = gps.status === "aligned";
           const previous = stableGps.current;
           const movedM = previous ? distanceMeters(previous, reading) : Infinity;
           const movementThresholdM = Math.max(3, reading.accuracy * 0.25);
@@ -77,31 +74,50 @@ export function useCurrentLocation(qrStart) {
             lat: previous ? previous.lat + 0.25 * (reading.lat - previous.lat) : reading.lat,
             lng: previous ? previous.lng + 0.25 * (reading.lng - previous.lng) : reading.lng,
           };
-          const stableGpsResult = {
-            ...gps,
-            rawPosition: {
-              ...gps.rawPosition,
-              lat: stableGps.current.lat,
-              lng: stableGps.current.lng,
-            },
+          const rawPosition = { ...reading, lat: stableGps.current.lat, lng: stableGps.current.lng };
+          const liveGps = {
+            mode: "OUTDOOR_GPS",
+            status: "raw-only",
+            rawPosition,
+            filteredPosition: null,
+            snappedPosition: null,
+            alignment: "pending-survey",
           };
-          setState((s) => {
-            if (!aligned && s.loc?.source === "qr") return { ...s, status: "found", message: "" };
-            return {
+          if (wifiSeenAt.current && Date.now() - wifiSeenAt.current < 15000) return;
+          setState({
+            status: "found",
+            message: "",
+            loc: {
+              resolved: true,
+              source: "gps",
+              nodeId: null,
+              floorId: null,
+              title: "Live GPS position",
+              subtitle: "Map alignment pending for route guidance",
+              gps: liveGps,
+            },
+          });
+
+          try {
+            const gps = await updateGpsPosition({ ...reading, sessionId: sessionId.current });
+            if (wifiSeenAt.current && Date.now() - wifiSeenAt.current < 15000) return;
+            const aligned = gps.status === "aligned";
+            setState((s) => s.loc?.source !== "gps" ? s : {
               ...s,
-              status: "found",
               loc: {
-                resolved: true,
-                source: "gps",
+                ...s.loc,
                 nodeId: gps.snappedPosition?.nodeId || null,
-                floorId: null,
                 title: aligned ? "GPS-aligned campus position" : "Live GPS position",
                 subtitle: aligned ? "Campus map aligned" : "Map alignment pending for route guidance",
-                gps: stableGpsResult,
+                gps: {
+                  ...gps,
+                  rawPosition,
+                },
               },
-              message: "",
-            };
-          });
+            });
+          } catch {
+            // Browser GPS remains available even when map alignment is unavailable.
+          }
         } catch {
           apply({ resolved: false, reason: "noFix" });
         }
@@ -111,7 +127,7 @@ export function useCurrentLocation(qrStart) {
         loc: null,
         message: err.code === 1 ? REASON.denied : REASON.noFix,
       }),
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 }
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
   }, [apply]);
 

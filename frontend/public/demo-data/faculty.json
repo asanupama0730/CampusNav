@@ -9,7 +9,7 @@
     "alias": "",
     "buildingId": "ADMIN",
     "title": "Dr. Nagaraj Bhat",
-    "subtitle": "Principal · Principal Room",
+    "subtitle": "Principal · Principal Room · Admin Block · Ground floor",
     "name": "Dr. Nagaraj Bhat",
     "role": "Principal",
     "roomName": "Principal Room"
@@ -24,7 +24,7 @@
     "alias": "",
     "buildingId": "ADMIN",
     "title": "Dr. Sadananda L",
-    "subtitle": "Head of Department (HOD), CSE · HOD Cabin",
+    "subtitle": "Head of Department (HOD), CSE · HOD Cabin · Admin Block · Second floor",
     "name": "Dr. Sadananda L",
     "role": "Head of Department (HOD), CSE",
     "roomName": "HOD Cabin"
@@ -39,7 +39,7 @@
     "alias": "",
     "buildingId": "ADMIN",
     "title": "Dr. Sudarshan Rao K",
-    "subtitle": "Dean (Academics) · Dean Room",
+    "subtitle": "Dean (Academics) · Dean Room · Admin Block · Ground floor",
     "name": "Dr. Sudarshan Rao K",
     "role": "Dean (Academics)",
     "roomName": "Dean Room"
@@ -54,7 +54,7 @@
     "alias": "",
     "buildingId": "ADMIN",
     "title": "Dr. Tejaswini H",
-    "subtitle": "Head of Department (HOD), AI & DS · HOD Cabin",
+    "subtitle": "Head of Department (HOD), AI & DS · HOD Cabin · Admin Block · Third floor",
     "name": "Dr. Tejaswini H",
     "role": "Head of Department (HOD), AI & DS",
     "roomName": "HOD Cabin"
@@ -69,7 +69,7 @@
     "buildingId": "ADMIN",
     "title": "CSE Staffroom 1",
     "alias": "",
-    "subtitle": "Second floor · CSE",
+    "subtitle": "Admin Block · Second floor · CSE",
     "name": "CSE Staffroom 1",
     "role": "Staff room · CSE",
     "roomName": "Second floor"
@@ -84,7 +84,7 @@
     "buildingId": "ADMIN",
     "title": "CSE Staffroom 2",
     "alias": "",
-    "subtitle": "Second floor · CSE",
+    "subtitle": "Admin Block · Second floor · CSE",
     "name": "CSE Staffroom 2",
     "role": "Staff room · CSE",
     "roomName": "Second floor"
@@ -99,7 +99,7 @@
     "buildingId": "ADMIN",
     "title": "Basic Science Staffroom",
     "alias": "",
-    "subtitle": "First floor · Basic Science & Labs",
+    "subtitle": "Admin Block · First floor · Basic Science & Labs",
     "name": "Basic Science Staffroom",
     "role": "Staff room · Basic Science & Labs",
     "roomName": "First floor"
@@ -114,7 +114,7 @@
     "buildingId": "ADMIN",
     "title": "ML and DS Staffroom",
     "alias": "",
-    "subtitle": "Basement · AI & ML",
+    "subtitle": "Admin Block · Basement · AI & ML",
     "name": "ML and DS Staffroom",
     "role": "Staff room · AI & ML",
     "roomName": "Basement"
@@ -129,7 +129,7 @@
     "buildingId": "ADMIN",
     "title": "Physics and Chemistry Staffroom",
     "alias": "",
-    "subtitle": "Basement · AI & ML",
+    "subtitle": "Admin Block · Basement · AI & ML",
     "name": "Physics and Chemistry Staffroom",
     "role": "Staff room · AI & ML",
     "roomName": "Basement"

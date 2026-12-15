@@ -14,7 +14,7 @@
         "buildingId": "MECH",
         "title": "Boys Washroom",
         "alias": "",
-        "subtitle": "Civil and Mechanical Second floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Second floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -26,7 +26,7 @@
         "buildingId": "MECH",
         "title": "C204",
         "alias": "",
-        "subtitle": "Classroom · Civil and Mechanical Second floor · Civil and Mechanical"
+        "subtitle": "Classroom · Civil and Mechanical Department · Civil and Mechanical Second floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -38,7 +38,7 @@
         "buildingId": "MECH",
         "title": "Chemistry Lab",
         "alias": "",
-        "subtitle": "Civil and Mechanical Second floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Second floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -50,7 +50,7 @@
         "buildingId": "MECH",
         "title": "Design Lab",
         "alias": "",
-        "subtitle": "Civil and Mechanical Second floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Second floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -62,7 +62,7 @@
         "buildingId": "MECH",
         "title": "Staff Room",
         "alias": "",
-        "subtitle": "Civil and Mechanical Second floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Second floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -74,7 +74,7 @@
         "buildingId": "MECH",
         "title": "Staircase 1",
         "alias": "",
-        "subtitle": "Civil and Mechanical Second floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Second floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -86,7 +86,7 @@
         "buildingId": "MECH",
         "title": "Staircase 2",
         "alias": "",
-        "subtitle": "Civil and Mechanical Second floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Second floor · Civil and Mechanical"
       }
     ]
   },
@@ -105,7 +105,7 @@
         "buildingId": "MECH",
         "title": "C103",
         "alias": "",
-        "subtitle": "Classroom · Civil and Mechanical First floor · Civil"
+        "subtitle": "Classroom · Civil and Mechanical Department · Civil and Mechanical First floor · Civil"
       },
       {
         "type": "room",
@@ -117,7 +117,7 @@
         "buildingId": "MECH",
         "title": "C104",
         "alias": "",
-        "subtitle": "Classroom · Civil and Mechanical First floor · Civil"
+        "subtitle": "Classroom · Civil and Mechanical Department · Civil and Mechanical First floor · Civil"
       },
       {
         "type": "room",
@@ -129,7 +129,7 @@
         "buildingId": "MECH",
         "title": "C106",
         "alias": "",
-        "subtitle": "Classroom · Civil and Mechanical First floor · Civil"
+        "subtitle": "Classroom · Civil and Mechanical Department · Civil and Mechanical First floor · Civil"
       },
       {
         "type": "room",
@@ -141,7 +141,7 @@
         "buildingId": "MECH",
         "title": "C107",
         "alias": "",
-        "subtitle": "Classroom · Civil and Mechanical First floor · Civil"
+        "subtitle": "Classroom · Civil and Mechanical Department · Civil and Mechanical First floor · Civil"
       },
       {
         "type": "room",
@@ -153,7 +153,7 @@
         "buildingId": "MECH",
         "title": "Civil HOD Cabin",
         "alias": "",
-        "subtitle": "Civil and Mechanical First floor · Civil"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical First floor · Civil"
       },
       {
         "type": "room",
@@ -165,7 +165,7 @@
         "buildingId": "MECH",
         "title": "Girls Washroom",
         "alias": "",
-        "subtitle": "Civil and Mechanical First floor · Civil"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical First floor · Civil"
       },
       {
         "type": "room",
@@ -177,7 +177,7 @@
         "buildingId": "MECH",
         "title": "Staff Room 1",
         "alias": "",
-        "subtitle": "Civil and Mechanical First floor · Civil"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical First floor · Civil"
       },
       {
         "type": "room",
@@ -189,7 +189,7 @@
         "buildingId": "MECH",
         "title": "Staff Room 2",
         "alias": "",
-        "subtitle": "Civil and Mechanical First floor · Civil"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical First floor · Civil"
       },
       {
         "type": "room",
@@ -201,7 +201,7 @@
         "buildingId": "MECH",
         "title": "Staircase 1",
         "alias": "",
-        "subtitle": "Civil and Mechanical First floor · Civil"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical First floor · Civil"
       },
       {
         "type": "room",
@@ -213,7 +213,7 @@
         "buildingId": "MECH",
         "title": "Staircase 2",
         "alias": "",
-        "subtitle": "Civil and Mechanical First floor · Civil"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical First floor · Civil"
       }
     ]
   },
@@ -232,7 +232,7 @@
         "buildingId": "MECH",
         "title": "Boys Washroom",
         "alias": "",
-        "subtitle": "Civil and Mechanical Ground floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Ground floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -244,7 +244,7 @@
         "buildingId": "MECH",
         "title": "C004",
         "alias": "",
-        "subtitle": "Classroom · Civil and Mechanical Ground floor · Civil and Mechanical"
+        "subtitle": "Classroom · Civil and Mechanical Department · Civil and Mechanical Ground floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -256,7 +256,7 @@
         "buildingId": "MECH",
         "title": "Concrete and Highway Material Lab",
         "alias": "",
-        "subtitle": "Civil and Mechanical Ground floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Ground floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -268,7 +268,7 @@
         "buildingId": "MECH",
         "title": "Geology Lab",
         "alias": "",
-        "subtitle": "Civil and Mechanical Ground floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Ground floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -280,7 +280,7 @@
         "buildingId": "MECH",
         "title": "Imaginary Gallery",
         "alias": "",
-        "subtitle": "Civil and Mechanical Ground floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Ground floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -292,7 +292,7 @@
         "buildingId": "MECH",
         "title": "Mechanical HOD Cabin",
         "alias": "",
-        "subtitle": "Civil and Mechanical Ground floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Ground floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -304,7 +304,7 @@
         "buildingId": "MECH",
         "title": "Staircase 1",
         "alias": "",
-        "subtitle": "Civil and Mechanical Ground floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Ground floor · Civil and Mechanical"
       },
       {
         "type": "room",
@@ -316,7 +316,7 @@
         "buildingId": "MECH",
         "title": "Tutorial 1 / Creativity Center",
         "alias": "",
-        "subtitle": "Civil and Mechanical Ground floor · Civil and Mechanical"
+        "subtitle": "Civil and Mechanical Department · Civil and Mechanical Ground floor · Civil and Mechanical"
       }
     ]
   },
@@ -335,7 +335,7 @@
         "buildingId": "ECE",
         "title": "B201",
         "alias": "",
-        "subtitle": "Classroom · ECE Second floor · ECE"
+        "subtitle": "Classroom · Electronics and Communication Department · ECE Second floor · ECE"
       },
       {
         "type": "room",
@@ -347,7 +347,7 @@
         "buildingId": "ECE",
         "title": "B202",
         "alias": "",
-        "subtitle": "Classroom · ECE Second floor · ECE"
+        "subtitle": "Classroom · Electronics and Communication Department · ECE Second floor · ECE"
       },
       {
         "type": "room",
@@ -359,7 +359,7 @@
         "buildingId": "ECE",
         "title": "B203",
         "alias": "",
-        "subtitle": "Classroom · ECE Second floor · ECE"
+        "subtitle": "Classroom · Electronics and Communication Department · ECE Second floor · ECE"
       },
       {
         "type": "room",
@@ -371,7 +371,7 @@
         "buildingId": "ECE",
         "title": "B204",
         "alias": "",
-        "subtitle": "Classroom · ECE Second floor · ECE"
+        "subtitle": "Classroom · Electronics and Communication Department · ECE Second floor · ECE"
       },
       {
         "type": "room",
@@ -383,7 +383,7 @@
         "buildingId": "ECE",
         "title": "B205",
         "alias": "",
-        "subtitle": "Classroom · ECE Second floor · ECE"
+        "subtitle": "Classroom · Electronics and Communication Department · ECE Second floor · ECE"
       },
       {
         "type": "room",
@@ -395,7 +395,7 @@
         "buildingId": "ECE",
         "title": "Boys Washroom",
         "alias": "",
-        "subtitle": "ECE Second floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Second floor · ECE"
       },
       {
         "type": "room",
@@ -407,7 +407,7 @@
         "buildingId": "ECE",
         "title": "Girls Washroom",
         "alias": "",
-        "subtitle": "ECE Second floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Second floor · ECE"
       },
       {
         "type": "room",
@@ -419,7 +419,7 @@
         "buildingId": "ECE",
         "title": "Project Lab",
         "alias": "",
-        "subtitle": "ECE Second floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Second floor · ECE"
       },
       {
         "type": "room",
@@ -431,7 +431,7 @@
         "buildingId": "ECE",
         "title": "Staff Room",
         "alias": "",
-        "subtitle": "ECE Second floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Second floor · ECE"
       },
       {
         "type": "room",
@@ -443,7 +443,7 @@
         "buildingId": "ECE",
         "title": "Staircase 1",
         "alias": "",
-        "subtitle": "ECE Second floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Second floor · ECE"
       },
       {
         "type": "room",
@@ -455,7 +455,7 @@
         "buildingId": "ECE",
         "title": "Staircase 2",
         "alias": "",
-        "subtitle": "ECE Second floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Second floor · ECE"
       }
     ]
   },
@@ -474,7 +474,7 @@
         "buildingId": "ECE",
         "title": "Boys Washroom",
         "alias": "",
-        "subtitle": "ECE First floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE First floor · ECE"
       },
       {
         "type": "room",
@@ -484,9 +484,9 @@
         "nodeId": "EC1_CNLAB",
         "floorId": "EC1",
         "buildingId": "ECE",
-        "title": "CN Lab / Computer Network Lab",
+        "title": "CN Lab",
         "alias": "",
-        "subtitle": "ECE First floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE First floor · ECE"
       },
       {
         "type": "room",
@@ -498,7 +498,7 @@
         "buildingId": "ECE",
         "title": "Communication / Analog Electronics Lab",
         "alias": "",
-        "subtitle": "ECE First floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE First floor · ECE"
       },
       {
         "type": "room",
@@ -510,7 +510,7 @@
         "buildingId": "ECE",
         "title": "Digital Electronics Lab",
         "alias": "",
-        "subtitle": "ECE First floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE First floor · ECE"
       },
       {
         "type": "room",
@@ -522,7 +522,7 @@
         "buildingId": "ECE",
         "title": "Digital Signal Processing / Microprocessor Lab",
         "alias": "",
-        "subtitle": "ECE First floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE First floor · ECE"
       },
       {
         "type": "room",
@@ -534,7 +534,7 @@
         "buildingId": "ECE",
         "title": "Girls Washroom",
         "alias": "",
-        "subtitle": "ECE First floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE First floor · ECE"
       },
       {
         "type": "room",
@@ -546,7 +546,7 @@
         "buildingId": "ECE",
         "title": "Staff Room",
         "alias": "",
-        "subtitle": "ECE First floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE First floor · ECE"
       },
       {
         "type": "room",
@@ -558,7 +558,7 @@
         "buildingId": "ECE",
         "title": "Staff Room",
         "alias": "",
-        "subtitle": "Electronics and Communication Department ? ECE First floor ? ECE"
+        "subtitle": "Electronics and Communication Department · ECE First floor · ECE"
       },
       {
         "type": "room",
@@ -570,7 +570,7 @@
         "buildingId": "ECE",
         "title": "Staircase 1",
         "alias": "",
-        "subtitle": "ECE First floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE First floor · ECE"
       },
       {
         "type": "room",
@@ -582,7 +582,7 @@
         "buildingId": "ECE",
         "title": "Staircase 2",
         "alias": "",
-        "subtitle": "ECE First floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE First floor · ECE"
       }
     ]
   },
@@ -601,7 +601,7 @@
         "buildingId": "ECE",
         "title": "B001",
         "alias": "",
-        "subtitle": "Classroom · ECE Ground floor · ECE"
+        "subtitle": "Classroom · Electronics and Communication Department · ECE Ground floor · ECE"
       },
       {
         "type": "room",
@@ -613,7 +613,7 @@
         "buildingId": "ECE",
         "title": "B002",
         "alias": "",
-        "subtitle": "Classroom · ECE Ground floor · ECE"
+        "subtitle": "Classroom · Electronics and Communication Department · ECE Ground floor · ECE"
       },
       {
         "type": "room",
@@ -625,7 +625,7 @@
         "buildingId": "ECE",
         "title": "B003",
         "alias": "",
-        "subtitle": "Classroom · ECE Ground floor · ECE"
+        "subtitle": "Classroom · Electronics and Communication Department · ECE Ground floor · ECE"
       },
       {
         "type": "room",
@@ -637,7 +637,7 @@
         "buildingId": "ECE",
         "title": "Boys Washroom",
         "alias": "",
-        "subtitle": "ECE Ground floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Ground floor · ECE"
       },
       {
         "type": "room",
@@ -649,7 +649,7 @@
         "buildingId": "ECE",
         "title": "EC HOD Cabin",
         "alias": "",
-        "subtitle": "ECE Ground floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Ground floor · ECE"
       },
       {
         "type": "room",
@@ -661,7 +661,7 @@
         "buildingId": "ECE",
         "title": "Embedded System Lab",
         "alias": "",
-        "subtitle": "ECE Ground floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Ground floor · ECE"
       },
       {
         "type": "room",
@@ -673,7 +673,7 @@
         "buildingId": "ECE",
         "title": "Girls Washroom",
         "alias": "",
-        "subtitle": "ECE Ground floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Ground floor · ECE"
       },
       {
         "type": "room",
@@ -685,7 +685,7 @@
         "buildingId": "ECE",
         "title": "Staff Room",
         "alias": "",
-        "subtitle": "ECE Ground floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Ground floor · ECE"
       },
       {
         "type": "room",
@@ -697,7 +697,7 @@
         "buildingId": "ECE",
         "title": "Staircase 1",
         "alias": "",
-        "subtitle": "ECE Ground floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Ground floor · ECE"
       },
       {
         "type": "room",
@@ -709,7 +709,7 @@
         "buildingId": "ECE",
         "title": "Tutorial Room",
         "alias": "",
-        "subtitle": "ECE Ground floor · ECE"
+        "subtitle": "Electronics and Communication Department · ECE Ground floor · ECE"
       }
     ]
   },
@@ -728,7 +728,7 @@
         "buildingId": "ADMIN",
         "title": "Boys Washroom 4",
         "alias": "toilet restroom wc bathroom",
-        "subtitle": "Third floor · DS (AI & DS)"
+        "subtitle": "Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -740,7 +740,7 @@
         "buildingId": "ADMIN",
         "title": "A302",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Third floor · DS (AI & DS)"
+        "subtitle": "Classroom · Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -752,7 +752,7 @@
         "buildingId": "ADMIN",
         "title": "A303",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Third floor · DS (AI & DS)"
+        "subtitle": "Classroom · Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -764,7 +764,7 @@
         "buildingId": "ADMIN",
         "title": "A304",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Third floor · DS (AI & DS)"
+        "subtitle": "Classroom · Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -776,7 +776,7 @@
         "buildingId": "ADMIN",
         "title": "A306",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Third floor · DS (AI & DS)"
+        "subtitle": "Classroom · Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -788,7 +788,7 @@
         "buildingId": "ADMIN",
         "title": "Computer Center 2",
         "alias": "",
-        "subtitle": "Third floor · DS (AI & DS)"
+        "subtitle": "Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -800,7 +800,7 @@
         "buildingId": "ADMIN",
         "title": "Computer Center 3",
         "alias": "",
-        "subtitle": "Third floor · DS (AI & DS)"
+        "subtitle": "Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -812,7 +812,7 @@
         "buildingId": "ADMIN",
         "title": "Girls Washroom",
         "alias": "toilet restroom wc bathroom",
-        "subtitle": "Third floor · DS (AI & DS)"
+        "subtitle": "Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -824,7 +824,7 @@
         "buildingId": "ADMIN",
         "title": "HOD Cabin",
         "alias": "",
-        "subtitle": "Third floor · DS (AI & DS)"
+        "subtitle": "Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -836,7 +836,7 @@
         "buildingId": "ADMIN",
         "title": "Lift",
         "alias": "elevator",
-        "subtitle": "Third floor · DS (AI & DS)"
+        "subtitle": "Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -848,7 +848,7 @@
         "buildingId": "ADMIN",
         "title": "Physics Research Center",
         "alias": "",
-        "subtitle": "Third floor · DS (AI & DS)"
+        "subtitle": "Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -860,7 +860,7 @@
         "buildingId": "ADMIN",
         "title": "Staircase 1",
         "alias": "staircase steps",
-        "subtitle": "Third floor · DS (AI & DS)"
+        "subtitle": "Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -872,7 +872,7 @@
         "buildingId": "ADMIN",
         "title": "Staircase 2",
         "alias": "staircase steps",
-        "subtitle": "Third floor · DS (AI & DS)"
+        "subtitle": "Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "room",
@@ -884,7 +884,7 @@
         "buildingId": "ADMIN",
         "title": "VTU Research Center, Dept of CSE",
         "alias": "",
-        "subtitle": "Third floor · DS (AI & DS)"
+        "subtitle": "Admin Block · Third floor · DS (AI & DS)"
       },
       {
         "type": "person",
@@ -896,7 +896,7 @@
         "alias": "",
         "buildingId": "ADMIN",
         "title": "Dr. Tejaswini H",
-        "subtitle": "Head of Department (HOD), AI & DS · HOD Cabin"
+        "subtitle": "Head of Department (HOD), AI & DS · HOD Cabin · Admin Block · Third floor"
       }
     ]
   },
@@ -915,7 +915,7 @@
         "buildingId": "ADMIN",
         "title": "Boys Washroom 3",
         "alias": "toilet restroom wc bathroom",
-        "subtitle": "Second floor · CSE"
+        "subtitle": "Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -927,7 +927,7 @@
         "buildingId": "ADMIN",
         "title": "A201",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Second floor · CSE"
+        "subtitle": "Classroom · Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -939,7 +939,7 @@
         "buildingId": "ADMIN",
         "title": "A202",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Second floor · CSE"
+        "subtitle": "Classroom · Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -951,7 +951,7 @@
         "buildingId": "ADMIN",
         "title": "A203",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Second floor · CSE"
+        "subtitle": "Classroom · Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -963,7 +963,7 @@
         "buildingId": "ADMIN",
         "title": "A204",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Second floor · CSE"
+        "subtitle": "Classroom · Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -975,7 +975,7 @@
         "buildingId": "ADMIN",
         "title": "A206",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Second floor · CSE"
+        "subtitle": "Classroom · Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -987,7 +987,7 @@
         "buildingId": "ADMIN",
         "title": "A207",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Second floor · CSE"
+        "subtitle": "Classroom · Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -999,7 +999,7 @@
         "buildingId": "ADMIN",
         "title": "CSE Staffroom 1",
         "alias": "",
-        "subtitle": "Second floor · CSE"
+        "subtitle": "Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -1011,7 +1011,7 @@
         "buildingId": "ADMIN",
         "title": "CSE Staffroom 2",
         "alias": "",
-        "subtitle": "Second floor · CSE"
+        "subtitle": "Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -1023,7 +1023,7 @@
         "buildingId": "ADMIN",
         "title": "Girls Washroom 3",
         "alias": "toilet restroom wc bathroom",
-        "subtitle": "Second floor · CSE"
+        "subtitle": "Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -1035,7 +1035,7 @@
         "buildingId": "ADMIN",
         "title": "HOD Cabin",
         "alias": "",
-        "subtitle": "Second floor · CSE"
+        "subtitle": "Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -1047,7 +1047,7 @@
         "buildingId": "ADMIN",
         "title": "Lift",
         "alias": "elevator",
-        "subtitle": "Second floor · CSE"
+        "subtitle": "Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -1059,7 +1059,7 @@
         "buildingId": "ADMIN",
         "title": "Staircase 1",
         "alias": "staircase steps",
-        "subtitle": "Second floor · CSE"
+        "subtitle": "Admin Block · Second floor · CSE"
       },
       {
         "type": "room",
@@ -1071,7 +1071,7 @@
         "buildingId": "ADMIN",
         "title": "Staircase 2",
         "alias": "staircase steps",
-        "subtitle": "Second floor · CSE"
+        "subtitle": "Admin Block · Second floor · CSE"
       },
       {
         "type": "person",
@@ -1083,7 +1083,7 @@
         "alias": "",
         "buildingId": "ADMIN",
         "title": "Dr. Sadananda L",
-        "subtitle": "Head of Department (HOD), CSE · HOD Cabin"
+        "subtitle": "Head of Department (HOD), CSE · HOD Cabin · Admin Block · Second floor"
       }
     ]
   },
@@ -1102,7 +1102,7 @@
         "buildingId": "ADMIN",
         "title": "Basic Science Staffroom",
         "alias": "",
-        "subtitle": "First floor · Basic Science & Labs"
+        "subtitle": "Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1114,7 +1114,7 @@
         "buildingId": "ADMIN",
         "title": "Boys Washroom 2",
         "alias": "toilet restroom wc bathroom",
-        "subtitle": "First floor · Basic Science & Labs"
+        "subtitle": "Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1126,7 +1126,7 @@
         "buildingId": "ADMIN",
         "title": "CAED Lab",
         "alias": "",
-        "subtitle": "First floor · Basic Science & Labs"
+        "subtitle": "Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1138,7 +1138,7 @@
         "buildingId": "ADMIN",
         "title": "A101",
         "alias": "classroom class room",
-        "subtitle": "Classroom · First floor · Basic Science & Labs"
+        "subtitle": "Classroom · Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1150,7 +1150,7 @@
         "buildingId": "ADMIN",
         "title": "A102",
         "alias": "classroom class room",
-        "subtitle": "Classroom · First floor · Basic Science & Labs"
+        "subtitle": "Classroom · Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1162,7 +1162,7 @@
         "buildingId": "ADMIN",
         "title": "A103",
         "alias": "classroom class room",
-        "subtitle": "Classroom · First floor · Basic Science & Labs"
+        "subtitle": "Classroom · Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1174,7 +1174,7 @@
         "buildingId": "ADMIN",
         "title": "A104",
         "alias": "classroom class room",
-        "subtitle": "Classroom · First floor · Basic Science & Labs"
+        "subtitle": "Classroom · Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1186,7 +1186,7 @@
         "buildingId": "ADMIN",
         "title": "A105",
         "alias": "classroom class room",
-        "subtitle": "Classroom · First floor · Basic Science & Labs"
+        "subtitle": "Classroom · Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1198,7 +1198,7 @@
         "buildingId": "ADMIN",
         "title": "A106",
         "alias": "classroom class room",
-        "subtitle": "Classroom · First floor · Basic Science & Labs"
+        "subtitle": "Classroom · Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1210,7 +1210,7 @@
         "buildingId": "ADMIN",
         "title": "Girls Washroom 2",
         "alias": "toilet restroom wc bathroom",
-        "subtitle": "First floor · Basic Science & Labs"
+        "subtitle": "Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1222,7 +1222,7 @@
         "buildingId": "ADMIN",
         "title": "Lift",
         "alias": "elevator",
-        "subtitle": "First floor · Basic Science & Labs"
+        "subtitle": "Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1234,7 +1234,7 @@
         "buildingId": "ADMIN",
         "title": "Server Room",
         "alias": "",
-        "subtitle": "First floor · Basic Science & Labs"
+        "subtitle": "Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1246,7 +1246,7 @@
         "buildingId": "ADMIN",
         "title": "Staircase 1",
         "alias": "staircase steps",
-        "subtitle": "First floor · Basic Science & Labs"
+        "subtitle": "Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1258,7 +1258,7 @@
         "buildingId": "ADMIN",
         "title": "Staircase 2",
         "alias": "staircase steps",
-        "subtitle": "First floor · Basic Science & Labs"
+        "subtitle": "Admin Block · First floor · Basic Science & Labs"
       },
       {
         "type": "room",
@@ -1270,7 +1270,7 @@
         "buildingId": "ADMIN",
         "title": "TR Room",
         "alias": "",
-        "subtitle": "First floor · Basic Science & Labs"
+        "subtitle": "Admin Block · First floor · Basic Science & Labs"
       }
     ]
   },
@@ -1301,7 +1301,7 @@
         "buildingId": "ADMIN",
         "title": "Board Room",
         "alias": "",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1313,7 +1313,7 @@
         "buildingId": "ADMIN",
         "title": "Boys Washroom 1",
         "alias": "toilet restroom wc bathroom",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1325,7 +1325,7 @@
         "buildingId": "ADMIN",
         "title": "CEO Office",
         "alias": "",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1337,7 +1337,7 @@
         "buildingId": "ADMIN",
         "title": "Dean Room",
         "alias": "",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1349,7 +1349,7 @@
         "buildingId": "ADMIN",
         "title": "Girls Washroom 1",
         "alias": "toilet restroom wc bathroom",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1361,7 +1361,7 @@
         "buildingId": "ADMIN",
         "title": "Incubation Room",
         "alias": "",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1373,7 +1373,7 @@
         "buildingId": "ADMIN",
         "title": "Lift",
         "alias": "elevator",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1385,7 +1385,7 @@
         "buildingId": "ADMIN",
         "title": "Medical Room",
         "alias": "",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1397,7 +1397,7 @@
         "buildingId": "ADMIN",
         "title": "Office",
         "alias": "",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1409,7 +1409,7 @@
         "buildingId": "ADMIN",
         "title": "Placement Room",
         "alias": "",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1421,7 +1421,7 @@
         "buildingId": "ADMIN",
         "title": "Principal Room",
         "alias": "",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1433,7 +1433,7 @@
         "buildingId": "ADMIN",
         "title": "Seminar Hall",
         "alias": "",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1445,7 +1445,7 @@
         "buildingId": "ADMIN",
         "title": "Staircase 1",
         "alias": "staircase steps",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1457,7 +1457,7 @@
         "buildingId": "ADMIN",
         "title": "Staircase 2",
         "alias": "staircase steps",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "room",
@@ -1469,7 +1469,7 @@
         "buildingId": "ADMIN",
         "title": "Transport Room",
         "alias": "",
-        "subtitle": "Ground floor · Administration"
+        "subtitle": "Admin Block · Ground floor · Administration"
       },
       {
         "type": "person",
@@ -1481,7 +1481,7 @@
         "alias": "",
         "buildingId": "ADMIN",
         "title": "Dr. Nagaraj Bhat",
-        "subtitle": "Principal · Principal Room"
+        "subtitle": "Principal · Principal Room · Admin Block · Ground floor"
       },
       {
         "type": "person",
@@ -1493,7 +1493,7 @@
         "alias": "",
         "buildingId": "ADMIN",
         "title": "Dr. Sudarshan Rao K",
-        "subtitle": "Dean (Academics) · Dean Room"
+        "subtitle": "Dean (Academics) · Dean Room · Admin Block · Ground floor"
       }
     ]
   },
@@ -1512,7 +1512,7 @@
         "buildingId": "ADMIN",
         "title": "Chemistry Research Center",
         "alias": "",
-        "subtitle": "Basement · AI & ML"
+        "subtitle": "Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1524,7 +1524,7 @@
         "buildingId": "ADMIN",
         "title": "A-B02",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Basement · AI & ML"
+        "subtitle": "Classroom · Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1536,7 +1536,7 @@
         "buildingId": "ADMIN",
         "title": "A-B03",
         "alias": "classroom class room",
-        "subtitle": "Classroom · Basement · AI & ML"
+        "subtitle": "Classroom · Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1548,7 +1548,7 @@
         "buildingId": "ADMIN",
         "title": "General Computer Center",
         "alias": "",
-        "subtitle": "Basement · AI & ML"
+        "subtitle": "Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1560,7 +1560,7 @@
         "buildingId": "ADMIN",
         "title": "Girls & Boys Washroom",
         "alias": "toilet restroom wc bathroom",
-        "subtitle": "Basement · AI & ML"
+        "subtitle": "Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1572,7 +1572,7 @@
         "buildingId": "ADMIN",
         "title": "Lift",
         "alias": "elevator",
-        "subtitle": "Basement · AI & ML"
+        "subtitle": "Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1584,7 +1584,7 @@
         "buildingId": "ADMIN",
         "title": "Maintenance Room",
         "alias": "",
-        "subtitle": "Basement · AI & ML"
+        "subtitle": "Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1596,7 +1596,7 @@
         "buildingId": "ADMIN",
         "title": "ML and DS Staffroom",
         "alias": "",
-        "subtitle": "Basement · AI & ML"
+        "subtitle": "Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1608,7 +1608,7 @@
         "buildingId": "ADMIN",
         "title": "Open Air Auditorium",
         "alias": "",
-        "subtitle": "Basement · AI & ML"
+        "subtitle": "Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1620,7 +1620,7 @@
         "buildingId": "ADMIN",
         "title": "Physics and Chemistry Staffroom",
         "alias": "",
-        "subtitle": "Basement · AI & ML"
+        "subtitle": "Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1632,7 +1632,7 @@
         "buildingId": "ADMIN",
         "title": "Staircase 1",
         "alias": "staircase steps",
-        "subtitle": "Basement · AI & ML"
+        "subtitle": "Admin Block · Basement · AI & ML"
       },
       {
         "type": "room",
@@ -1644,7 +1644,7 @@
         "buildingId": "ADMIN",
         "title": "Staircase 2",
         "alias": "staircase steps",
-        "subtitle": "Basement · AI & ML"
+        "subtitle": "Admin Block · Basement · AI & ML"
       }
     ]
   },
@@ -1692,6 +1692,18 @@
       {
         "type": "outdoor",
         "kind": "junction",
+        "id": "O_EAST",
+        "roomId": null,
+        "nodeId": "O_EAST",
+        "floorId": null,
+        "buildingId": "CAMPUS",
+        "title": "East Junction",
+        "subtitle": "Campus outdoor map",
+        "alias": "East Junction junction campus"
+      },
+      {
+        "type": "outdoor",
+        "kind": "junction",
         "id": "O_J3",
         "roomId": null,
         "nodeId": "O_J3",
@@ -1727,6 +1739,18 @@
       },
       {
         "type": "outdoor",
+        "kind": "junction",
+        "id": "O_G1R",
+        "roomId": null,
+        "nodeId": "O_G1R",
+        "floorId": null,
+        "buildingId": "CAMPUS",
+        "title": "Gate 1 junction",
+        "subtitle": "Campus outdoor map",
+        "alias": "Gate 1 junction junction campus"
+      },
+      {
+        "type": "outdoor",
         "kind": "gate",
         "id": "O_GATE2",
         "roomId": null,
@@ -1736,6 +1760,18 @@
         "title": "Gate 2",
         "subtitle": "Campus outdoor map",
         "alias": "Gate 2 gate campus"
+      },
+      {
+        "type": "outdoor",
+        "kind": "junction",
+        "id": "O_G2R",
+        "roomId": null,
+        "nodeId": "O_G2R",
+        "floorId": null,
+        "buildingId": "CAMPUS",
+        "title": "Gate 2 junction",
+        "subtitle": "Campus outdoor map",
+        "alias": "Gate 2 junction junction campus"
       },
       {
         "type": "outdoor",
@@ -1784,6 +1820,42 @@
         "title": "Niramaya",
         "subtitle": "Campus outdoor map",
         "alias": "Niramaya facility campus"
+      },
+      {
+        "type": "outdoor",
+        "kind": "junction",
+        "id": "O_NORTH",
+        "roomId": null,
+        "nodeId": "O_NORTH",
+        "floorId": null,
+        "buildingId": "CAMPUS",
+        "title": "North Junction",
+        "subtitle": "Campus outdoor map",
+        "alias": "North Junction junction campus"
+      },
+      {
+        "type": "outdoor",
+        "kind": "junction",
+        "id": "O_NE",
+        "roomId": null,
+        "nodeId": "O_NE",
+        "floorId": null,
+        "buildingId": "CAMPUS",
+        "title": "Northeast Junction",
+        "subtitle": "Campus outdoor map",
+        "alias": "Northeast Junction junction campus"
+      },
+      {
+        "type": "outdoor",
+        "kind": "junction",
+        "id": "O_NW",
+        "roomId": null,
+        "nodeId": "O_NW",
+        "floorId": null,
+        "buildingId": "CAMPUS",
+        "title": "Northwest Junction",
+        "subtitle": "Campus outdoor map",
+        "alias": "Northwest Junction junction campus"
       },
       {
         "type": "outdoor",

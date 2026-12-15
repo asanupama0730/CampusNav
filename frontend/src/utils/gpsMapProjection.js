@@ -1,7 +1,7 @@
 const CAMPUS_ANCHORS = [
-  { lat: 13.2541, lng: 74.7845, x: 650, y: 150 },
-  { lat: 13.2548, lng: 74.7851, x: 500, y: 390 },
-  { lat: 13.2538, lng: 74.7836, x: 952, y: 100 },
+  { lat: 13.2541, lng: 74.7845, x: 710, y: 185 },
+  { lat: 13.2548, lng: 74.7851, x: 510, y: 430 },
+  { lat: 13.2538, lng: 74.7836, x: 880, y: 135 },
 ];
 
 function solve3x3(matrix, values) {
