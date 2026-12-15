@@ -51,13 +51,9 @@ export default function PlacePicker({ kind, value, onChange, places, current, on
       {open && (
         <div className="pp__panel" role="listbox">
           {isFrom && !q && (<>
-            <button className="pp__row pp__row--live" onClick={() => current.onUse()}>
+            <button className="pp__row pp__row--live" onClick={() => { current.onUse(); setOpen(false); }}>
               <span className="pp__dot"><Icon name="myLocation" size={20} /></span>
               <span><b>Your location</b><small>{current.text}</small></span>
-            </button>
-            <button className="pp__row" onClick={onScan}>
-              <span className="pp__dot pp__dot--qr"><Icon name="qr" size={18} /></span>
-              <span><b>Scan a QR code</b><small>Use the code on the nearest wall or door</small></span>
             </button>
           </>)}
           {groups.map((g) => (

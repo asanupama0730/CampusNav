@@ -12,7 +12,7 @@ const BUILDING_NAMES = {
   MECH: "Civil & Mechanical",
 };
 
-export default function CampusMaps({ floors, outdoor, onBack }) {
+export default function CampusMaps({ floors, outdoor, livePosition, onBack }) {
   const groups = useMemo(() => {
     const byBuilding = new Map([["CAMPUS", { id: "CAMPUS", maps: [] }]]);
     floors.forEach((floor) => {
@@ -76,7 +76,7 @@ export default function CampusMaps({ floors, outdoor, onBack }) {
               </div>
             </div>
             <div className="maps-canvas maps-canvas--outdoor">
-              <OutdoorMap map={outdoor} />
+              <OutdoorMap map={outdoor} livePosition={livePosition} />
             </div>
             <small className="maps-hint">Choose a building to browse its available floor plans.</small>
           </section>

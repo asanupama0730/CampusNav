@@ -111,7 +111,10 @@ export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, fr
           arrival={prevFloor ? `Arrive from ${prevFloor}` : null}
           startNode={startNode.floorId === floorId ? startNode : null} youNode={youNode}
           destNode={destNode.floorId === floorId ? destNode : null} />
-          : <OutdoorMap map={outdoor} routeNodeIds={segment?.nodeIds ?? []} currentNodeId={youNode?.id || (floorId === null ? startNode?.id : null)} className="campus-map--navigation" />}
+          : <OutdoorMap map={outdoor} routeNodeIds={segment?.nodeIds ?? []}
+              currentNodeId={youNode?.id || (floorId === null ? startNode?.id : null)}
+              livePosition={from.current && from.source === "gps" ? from.gps?.rawPosition : null}
+              className="campus-map--navigation" />}
         {exit && !hop && (
           <button className={`hopfab hopfab--${exit.type}`} onClick={() => hopTo(exit)}>
             <Icon name={exit.type} size={22} />

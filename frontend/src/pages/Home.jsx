@@ -71,7 +71,7 @@ export default function Home({ demoMode, places, outdoor, from, to, setFrom, set
         {demoMode
           ? <section className="tracking-tools" aria-label="Indoor Wi-Fi positioning disabled">
               <h2 className="section-title">Indoor Wi-Fi positioning is unavailable</h2>
-              <p>Indoor Wi-Fi location is unavailable until a scanner is connected and campus fingerprints are collected. Use a QR checkpoint or choose a starting place.</p>
+              <p>Indoor Wi-Fi location is unavailable until a scanner is connected and campus fingerprints are collected. Browser location uses GPS and device/network positioning where supported.</p>
             </section>
           : <section className="tracking-tools" aria-label="Indoor Wi-Fi pairing">
               <h2 className="section-title">Indoor Wi-Fi positioning</h2>
@@ -87,7 +87,9 @@ export default function Home({ demoMode, places, outdoor, from, to, setFrom, set
 
         <section>
           <h2 className="section-title">Campus overview</h2>
-          <OutdoorMap map={outdoor} currentNodeId={loc.loc?.gps?.snappedPosition?.nodeId || loc.loc?.nodeId} />
+          <OutdoorMap map={outdoor}
+            currentNodeId={loc.loc?.gps?.snappedPosition?.nodeId || loc.loc?.nodeId}
+            livePosition={loc.loc?.source === "gps" ? loc.loc.gps?.rawPosition : null} />
         </section>
 
         <section className="maps-promo">

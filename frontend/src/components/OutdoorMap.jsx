@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { projectGpsToMap } from "../utils/gpsMapProjection";
 
 const COLORS = {
   gate: "#1d7a46",
@@ -12,7 +13,7 @@ const NODE_LABEL_OFFSETS = {
   O_J3: { x: 95, y: 65 },
 };
 
-export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = null, className = "" }) {
+export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = null, livePosition = null, className = "" }) {
   const nodes = map?.nodes ?? [];
   const edges = map?.edges ?? [];
   const routeNodes = new Set(routeNodeIds);
@@ -25,6 +26,7 @@ export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = nul
 
   if (!map) return <p className="state">Campus map unavailable.</p>;
   const width = map.width || 1000, height = map.height || 1050;
+  const livePoint = livePosition ? projectGpsToMap(livePosition, width, height) : null;
   return (
     <div className={`campus-map${map.mapImage ? " campus-map--image" : ""} ${className}`}>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="SMVITM campus map">
@@ -65,6 +67,12 @@ export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = nul
             </g>
           );
         })}
+        {livePoint && (
+          <g transform={`translate(${livePoint.x} ${livePoint.y})`} className="campus-map__live-location" aria-label="Your live location">
+            <circle r={28} className="campus-map__live-pulse" />
+            <circle r={11} className="campus-map__live-dot" />
+          </g>
+        )}
       </svg>
       <div className="campus-map__legend" aria-label="Campus map legend">
         <span><i className="campus-map__legend-path" />Walkable paths</span>

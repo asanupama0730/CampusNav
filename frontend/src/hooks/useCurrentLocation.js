@@ -12,6 +12,15 @@ const REASON = {
   unsupported: "This device can’t share its location. Scan a QR code or choose where you are.",
 };
 
+const distanceMeters = (a, b) => {
+  const radians = (value) => value * Math.PI / 180;
+  const dLat = radians(b.lat - a.lat);
+  const dLng = radians(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 +
+    Math.cos(radians(a.lat)) * Math.cos(radians(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6371000 * Math.asin(Math.sqrt(h));
+};
+
 /**
  * Works out the user's current floor / room automatically:
  *  QR (?start=NODE_ID or scanner)  >  BLE beacons  >  GPS (outdoors).
@@ -25,6 +34,7 @@ export function useCurrentLocation(qrStart) {
   const wifiPoll = useRef(null);
   const sessionId = useRef(null);
   const wifiSeenAt = useRef(0);
+  const stableGps = useRef(null);
   if (!sessionId.current) {
     sessionId.current = sessionStorage.getItem("campusnav-session-id") || crypto.randomUUID();
     sessionStorage.setItem("campusnav-session-id", sessionId.current);
@@ -59,23 +69,37 @@ export function useCurrentLocation(qrStart) {
           const gps = await updateGpsPosition({ ...reading, sessionId: sessionId.current });
           if (wifiSeenAt.current && Date.now() - wifiSeenAt.current < 15000) return;
           const aligned = gps.status === "aligned";
+          const previous = stableGps.current;
+          const movedM = previous ? distanceMeters(previous, reading) : Infinity;
+          const movementThresholdM = Math.max(3, reading.accuracy * 0.25);
+          if (previous && movedM < movementThresholdM) return;
+          stableGps.current = {
+            lat: previous ? previous.lat + 0.25 * (reading.lat - previous.lat) : reading.lat,
+            lng: previous ? previous.lng + 0.25 * (reading.lng - previous.lng) : reading.lng,
+          };
+          const stableGpsResult = {
+            ...gps,
+            rawPosition: {
+              ...gps.rawPosition,
+              lat: stableGps.current.lat,
+              lng: stableGps.current.lng,
+            },
+          };
           setState((s) => {
             if (!aligned && s.loc?.source === "qr") return { ...s, status: "found", message: "" };
             return {
               ...s,
-              status: aligned ? "found" : "unknown",
+              status: "found",
               loc: {
-                resolved: aligned,
+                resolved: true,
                 source: "gps",
                 nodeId: gps.snappedPosition?.nodeId || null,
                 floorId: null,
-                title: aligned ? "GPS-aligned campus position" : "GPS position not map-aligned",
-                subtitle: aligned ? "Campus map aligned" : "A surveyed campus position is required for routing",
-                gps,
+                title: aligned ? "GPS-aligned campus position" : "Live GPS position",
+                subtitle: aligned ? "Campus map aligned" : "Map alignment pending for route guidance",
+                gps: stableGpsResult,
               },
-              message: aligned
-                ? ""
-                : "GPS is live, but its campus-map alignment is not surveyed yet. Your location cannot guide a route.",
+              message: "",
             };
           });
         } catch {

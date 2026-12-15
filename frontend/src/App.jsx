@@ -30,9 +30,10 @@ export default function App() {
   const load = () => { setLoadError(false); Promise.all([getFloors(), listPlaces(), getOutdoorMap()]).then(([f, p, o]) => { setFloors(f); setPlaces(p); setOutdoor(o); }).catch(() => setLoadError(true)); };
   useEffect(load, []);
 
-  const current = loc.loc?.nodeId && {
+  const current = loc.loc && {
     type: "current", current: ["gps", "wifi"].includes(loc.loc.source), roomId: null, nodeId: loc.loc.nodeId, floorId: loc.loc.floorId,
     buildingId: loc.loc.buildingId, title: "Your location", subtitle: `${loc.loc.title} · ${loc.loc.subtitle}`, source: loc.loc.source,
+    gps: loc.loc.gps,
   };
   useEffect(() => { if (current && !manual) setFromRaw(current); }, [loc.loc, manual]); // eslint-disable-line
 
@@ -58,7 +59,9 @@ export default function App() {
 
   return (
     <>
-      {view === "maps" && <CampusMaps floors={floors ?? []} outdoor={outdoor} onBack={() => setView("home")} />}
+      {view === "maps" && <CampusMaps floors={floors ?? []} outdoor={outdoor}
+        livePosition={loc.loc?.source === "gps" ? loc.loc.gps?.rawPosition : null}
+        onBack={() => setView("home")} />}
       {view === "home" && (
         <Home demoMode={DEMO_MODE} places={places} outdoor={outdoor} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
           current={{ text: loc.status === "found" ? `${loc.loc.title} · ${loc.loc.subtitle}` : loc.status === "locating" ? "Detecting…" : loc.message || "Tap to detect", onUse: useCurrent }}

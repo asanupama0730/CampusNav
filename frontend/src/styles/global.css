@@ -97,6 +97,10 @@ h1, h2, h4, .brand__name { font-family: var(--serif); }
 .campus-map .campus-map__node-label { font-size: 13px; font-weight: 600; stroke: none; }
 .campus-map__node-label-bg { fill: rgba(255,255,255,.94); stroke: rgba(31,26,28,.2); stroke-width: 1; }
 .campus-map__current { filter: drop-shadow(0 0 7px var(--blue)); }
+.campus-map__live-location { pointer-events: none; }
+.campus-map__live-pulse { fill: rgba(26,115,232,.22); stroke: rgba(26,115,232,.45); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: live-location-pulse 1.8s ease-out infinite; }
+.campus-map__live-dot { fill: var(--blue); stroke: #fff; stroke-width: 5; filter: drop-shadow(0 2px 5px rgba(26,115,232,.55)); }
+@keyframes live-location-pulse { 0% { transform: scale(.45); opacity: 1; } 100% { transform: scale(1.15); opacity: .12; } }
 .campus-map--image .campus-map__route { stroke: #004da8; }
 .campus-map__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; padding: 8px 4px 2px; color: var(--soft); font-size: .78rem; }
 .campus-map__legend span { display: inline-flex; align-items: center; gap: 6px; }
