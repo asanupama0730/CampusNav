@@ -68,10 +68,15 @@ export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, fr
     if (sim >= route.nodeIds.length - 1) { const t = setTimeout(() => setSim(null), 1800); return () => clearTimeout(t); }
     const cur = nodeMap[route.nodeIds[sim]], nxt = nodeMap[route.nodeIds[sim + 1]];
     const t = setTimeout(() => {
-      if (nxt.floorId !== cur.floorId && (nxt.floorId || cur.floorId)) {
+      if (nxt.floorId !== cur.floorId) {
         const seg = route.segments.find((s) => s.nodeIds.includes(cur.id));
-        if (seg?.exit && ["stairs", "lift"].includes(seg.exit.type)) hopTo(seg.exit, () => setSim((i) => i + 1));
-        else setSim((i) => i + 1);
+        const nextFloorId = nxt.floorId ?? null;
+        if (seg?.exit && ["stairs", "lift"].includes(seg.exit.type)) {
+          hopTo(seg.exit, () => { setFloorId(nextFloorId); setSim((i) => i + 1); });
+        } else {
+          setFloorId(nextFloorId);
+          setSim((i) => i + 1);
+        }
       } else setSim(sim + 1);
     }, sim === 0 ? 500 : 520);
     return () => clearTimeout(t);
@@ -84,7 +89,9 @@ export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, fr
 
   const floor = floors.find((f) => f.id === floorId) ?? null;
   const segIndex = route ? route.segments.findIndex((s) => s.floorId === floorId) : -1;
-  const segment = segIndex >= 0 ? route.segments[segIndex] : null;
+  const segment = floorId === null && route
+    ? { floorId: null, nodeIds: route.segments.filter((s) => s.floorId == null).flatMap((s) => s.nodeIds) }
+    : segIndex >= 0 ? route.segments[segIndex] : null;
   const prevFloorId = segIndex > 0 ? route.segments[segIndex - 1]?.floorId : null;
   const prevFloor = segment?.entry && prevFloorId ? floors.find((f) => f.id === prevFloorId)?.name : null;
   const startNode = nodeMap[from.nodeId], destNode = nodeMap[to.nodeId];
@@ -103,7 +110,9 @@ export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, fr
           <span><b>{to.title}</b><small>{to.subtitle}</small></span>
         </span>
       </div>
-      <div className="nav__tabs"><FloorTabs floors={floors} active={floorId} onChange={setFloorId} marked={route?.segments.map((s) => s.floorId).filter(Boolean)} /></div>
+      <div className="nav__tabs"><FloorTabs floors={floors} active={floorId} onChange={setFloorId}
+        marked={route?.segments.map((s) => s.floorId).filter(Boolean)}
+        showCampus={route?.segments.some((s) => s.floorId == null)} /></div>
 
       <div className="nav__stage">
         {floor ? <FloorMap floor={floor} segment={segment} destRoomId={to.roomId}

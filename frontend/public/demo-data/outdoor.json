@@ -251,154 +251,758 @@
       "toId": "O_G1R",
       "distance": 10.6,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          325,
+          710
+        ],
+        [
+          320,
+          696
+        ],
+        [
+          322,
+          680
+        ],
+        [
+          329,
+          662
+        ],
+        [
+          340,
+          644
+        ],
+        [
+          348,
+          625
+        ]
+      ]
     },
     {
       "fromId": "O_G1R",
       "toId": "O_J1",
       "distance": 23.6,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          348,
+          625
+        ],
+        [
+          368,
+          603
+        ],
+        [
+          396,
+          588
+        ],
+        [
+          430,
+          579
+        ],
+        [
+          466,
+          575
+        ],
+        [
+          500,
+          575
+        ],
+        [
+          500,
+          500
+        ]
+      ]
     },
     {
       "fromId": "O_J1",
       "toId": "O_J3",
       "distance": 18.2,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          500,
+          500
+        ],
+        [
+          535,
+          502
+        ],
+        [
+          570,
+          509
+        ],
+        [
+          610,
+          519
+        ],
+        [
+          650,
+          520
+        ]
+      ]
     },
     {
       "fromId": "O_J3",
       "toId": "O_G2R",
       "distance": 12.8,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          650,
+          520
+        ],
+        [
+          660,
+          540
+        ],
+        [
+          666,
+          565
+        ],
+        [
+          669,
+          594
+        ],
+        [
+          670,
+          625
+        ]
+      ]
     },
     {
       "fromId": "O_G2R",
       "toId": "O_GATE2",
       "distance": 10.5,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          670,
+          625
+        ],
+        [
+          680,
+          645
+        ],
+        [
+          687,
+          668
+        ],
+        [
+          691,
+          690
+        ],
+        [
+          691,
+          710
+        ]
+      ]
     },
     {
       "fromId": "O_J1",
       "toId": "O_ADMIN",
       "distance": 13.2,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          500,
+          500
+        ],
+        [
+          500,
+          478
+        ],
+        [
+          500,
+          456
+        ],
+        [
+          500,
+          434
+        ],
+        [
+          500,
+          412
+        ],
+        [
+          500,
+          390
+        ]
+      ]
     },
     {
       "fromId": "O_ADMIN",
       "toId": "O_J2",
       "distance": 23.7,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          500,
+          390
+        ],
+        [
+          500,
+          420
+        ],
+        [
+          492,
+          438
+        ],
+        [
+          480,
+          451
+        ],
+        [
+          462,
+          460
+        ],
+        [
+          440,
+          465
+        ],
+        [
+          418,
+          462
+        ],
+        [
+          396,
+          452
+        ],
+        [
+          378,
+          436
+        ],
+        [
+          364,
+          416
+        ],
+        [
+          353,
+          392
+        ],
+        [
+          345,
+          367
+        ],
+        [
+          340,
+          345
+        ],
+        [
+          312,
+          330
+        ]
+      ]
     },
     {
       "fromId": "O_J2",
       "toId": "O_NW",
       "distance": 18,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          312,
+          330
+        ],
+        [
+          314,
+          300
+        ],
+        [
+          323,
+          270
+        ],
+        [
+          339,
+          238
+        ],
+        [
+          365,
+          190
+        ]
+      ]
     },
     {
       "fromId": "O_NW",
       "toId": "O_NORTH",
       "distance": 18,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          365,
+          190
+        ],
+        [
+          390,
+          166
+        ],
+        [
+          420,
+          148
+        ],
+        [
+          460,
+          132
+        ],
+        [
+          500,
+          125
+        ]
+      ]
     },
     {
       "fromId": "O_NORTH",
       "toId": "O_NE",
       "distance": 23,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          500,
+          125
+        ],
+        [
+          540,
+          125
+        ],
+        [
+          580,
+          134
+        ],
+        [
+          620,
+          150
+        ],
+        [
+          650,
+          171
+        ],
+        [
+          680,
+          190
+        ]
+      ]
     },
     {
       "fromId": "O_NE",
       "toId": "O_EAST",
       "distance": 16.8,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          680,
+          190
+        ],
+        [
+          697,
+          220
+        ],
+        [
+          705,
+          250
+        ],
+        [
+          700,
+          280
+        ],
+        [
+          690,
+          305
+        ],
+        [
+          690,
+          330
+        ]
+      ]
     },
     {
       "fromId": "O_EAST",
       "toId": "O_J1",
       "distance": 30.6,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          690,
+          330
+        ],
+        [
+          688,
+          360
+        ],
+        [
+          678,
+          390
+        ],
+        [
+          660,
+          416
+        ],
+        [
+          638,
+          440
+        ],
+        [
+          610,
+          462
+        ],
+        [
+          582,
+          480
+        ],
+        [
+          550,
+          493
+        ],
+        [
+          520,
+          500
+        ],
+        [
+          500,
+          500
+        ]
+      ]
     },
     {
       "fromId": "O_J2",
       "toId": "O_MECH",
       "distance": 9.8,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          312,
+          330
+        ],
+        [
+          288,
+          330
+        ],
+        [
+          260,
+          330
+        ],
+        [
+          230,
+          330
+        ]
+      ]
     },
     {
       "fromId": "O_J2",
       "toId": "O_ECE",
       "distance": 13.4,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          312,
+          330
+        ],
+        [
+          306,
+          354
+        ],
+        [
+          301,
+          380
+        ],
+        [
+          306,
+          405
+        ],
+        [
+          316,
+          427
+        ],
+        [
+          330,
+          440
+        ]
+      ]
     },
     {
       "fromId": "O_NORTH",
       "toId": "O_WORKSHOP",
       "distance": 7.2,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          500,
+          125
+        ],
+        [
+          498,
+          105
+        ],
+        [
+          496,
+          85
+        ],
+        [
+          493,
+          65
+        ]
+      ]
     },
     {
       "fromId": "O_NW",
       "toId": "O_NIRAMAYA",
       "distance": 8.8,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          365,
+          190
+        ],
+        [
+          350,
+          180
+        ],
+        [
+          336,
+          166
+        ],
+        [
+          322,
+          152
+        ],
+        [
+          310,
+          142
+        ]
+      ]
     },
     {
       "fromId": "O_NW",
       "toId": "O_POWER",
       "distance": 14,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          365,
+          190
+        ],
+        [
+          358,
+          166
+        ],
+        [
+          350,
+          140
+        ],
+        [
+          342,
+          110
+        ],
+        [
+          332,
+          78
+        ]
+      ]
     },
     {
       "fromId": "O_NE",
       "toId": "O_LIBRARY",
       "distance": 6,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          680,
+          190
+        ],
+        [
+          670,
+          180
+        ],
+        [
+          662,
+          170
+        ],
+        [
+          656,
+          160
+        ],
+        [
+          650,
+          150
+        ]
+      ]
     },
     {
       "fromId": "O_EAST",
       "toId": "O_CANTEEN",
       "distance": 9.6,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          690,
+          330
+        ],
+        [
+          700,
+          347
+        ],
+        [
+          700,
+          367
+        ],
+        [
+          694,
+          389
+        ],
+        [
+          685,
+          410
+        ]
+      ]
     },
     {
       "fromId": "O_J1",
       "toId": "O_TEMPLE",
       "distance": 12.6,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          500,
+          500
+        ],
+        [
+          475,
+          510
+        ],
+        [
+          450,
+          520
+        ],
+        [
+          425,
+          528
+        ],
+        [
+          400,
+          532
+        ]
+      ]
     },
     {
       "fromId": "O_G2R",
       "toId": "O_HOSTEL",
       "distance": 71.5,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          670,
+          625
+        ],
+        [
+          706,
+          616
+        ],
+        [
+          744,
+          600
+        ],
+        [
+          781,
+          576
+        ],
+        [
+          813,
+          544
+        ],
+        [
+          840,
+          504
+        ],
+        [
+          862,
+          460
+        ],
+        [
+          878,
+          416
+        ],
+        [
+          882,
+          372
+        ],
+        [
+          876,
+          330
+        ],
+        [
+          864,
+          288
+        ],
+        [
+          858,
+          248
+        ],
+        [
+          868,
+          211
+        ],
+        [
+          890,
+          176
+        ],
+        [
+          920,
+          142
+        ],
+        [
+          952,
+          100
+        ]
+      ]
     },
     {
       "fromId": "O_G1R",
       "toId": "O_PARKING",
       "distance": 10.5,
       "type": "pedestrian",
-      "accessible": true
+      "accessible": true,
+      "points": [
+        [
+          348,
+          625
+        ],
+        [
+          330,
+          638
+        ],
+        [
+          308,
+          649
+        ],
+        [
+          286,
+          656
+        ],
+        [
+          268,
+          660
+        ]
+      ]
     }
   ],
   "entrances": [

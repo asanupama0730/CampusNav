@@ -47,7 +47,7 @@ function buildRoute(route, nodeMap, floors) {
 
   path.forEach((node, index) => {
     const last = segments[segments.length - 1];
-    if (last && last.floorId === node.floorId && last.buildingId === node.buildingId) {
+    if (last && (last.floorId ?? null) === (node.floorId ?? null)) {
       last.nodeIds.push(node.id);
       return;
     }

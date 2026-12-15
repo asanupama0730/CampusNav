@@ -13,7 +13,7 @@ export function buildRoute(r, nodeMap, floors) {
   const segments = [];
   path.forEach((n, i) => {
     const last = segments[segments.length - 1];
-    if (last && last.floorId === n.floorId && last.buildingId === n.buildingId) { last.nodeIds.push(n.id); return; }
+    if (last && (last.floorId ?? null) === (n.floorId ?? null)) { last.nodeIds.push(n.id); return; }
     if (last) {
       last.exit = { type: E[i - 1].type, name: path[i - 1].name, dir: idx[n.floorId] > idx[last.floorId] ? "up" : "down", toFloorId: n.floorId };
     }

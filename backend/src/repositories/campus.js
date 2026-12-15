@@ -1,5 +1,5 @@
 import { pool } from "../config/db.js";
-import { OUTDOOR_MAP } from "../../../database/tools/source/data/extended-campus.js";
+import { OUTDOOR_EDGES, OUTDOOR_MAP } from "../../../database/tools/source/data/extended-campus.js";
 
 const ENTRANCE_NODE = "G_ENT";
 const json = (v) => (typeof v === "string" ? JSON.parse(v) : v);   // MySQL returns parsed JSON, MariaDB returns text
@@ -187,6 +187,10 @@ export async function getOutdoorMap() {
          FROM building_entrances`,
     ),
   ]);
+  const edgePaths = new Map(OUTDOOR_EDGES.map(([fromId, toId, , , , points]) => [
+    `${fromId}\u0000${toId}`,
+    points,
+  ]));
   return {
     ...OUTDOOR_MAP,
     mode: "SCHEMATIC",
@@ -198,7 +202,15 @@ export async function getOutdoorMap() {
       latitude: n.latitude == null ? null : Number(n.latitude),
       longitude: n.longitude == null ? null : Number(n.longitude),
     })),
-    edges: edges.map((e) => ({ ...e, distance: Number(e.distance), accessible: !!e.accessible })),
+    edges: edges.map((e) => {
+      const points = edgePaths.get(`${e.fromId}\u0000${e.toId}`);
+      return {
+        ...e,
+        distance: Number(e.distance),
+        accessible: !!e.accessible,
+        ...(points && { points }),
+      };
+    }),
     entrances,
   };
 }

@@ -5,7 +5,7 @@ const BUILDING_NAMES = {
 };
 
 /** Select a building, then a floor. A dot marks floors the current route passes through. */
-export default function FloorTabs({ floors, active, onChange, marked = [] }) {
+export default function FloorTabs({ floors, active, onChange, marked = [], showCampus = false }) {
   const buildings = [...new Map(floors.map((floor) => [floor.buildingId, floor])).values()];
   const currentBuildingId = floors.find((floor) => floor.id === active)?.buildingId || null;
   const visibleFloors = floors.filter((floor) => floor.buildingId === currentBuildingId);
@@ -13,6 +13,13 @@ export default function FloorTabs({ floors, active, onChange, marked = [] }) {
   return (
     <>
       <div className="maps-buildings nav__buildings" role="tablist" aria-label="Buildings">
+        {showCampus && (
+          <button role="tab" aria-selected={active === null} aria-label="Campus map"
+            className={`maps-building ${active === null ? "is-active" : ""}`}
+            onClick={() => onChange(null)}>
+            Campus
+          </button>
+        )}
         {buildings.map((floor) => (
           <button key={floor.buildingId} role="tab" aria-selected={floor.buildingId === currentBuildingId}
             className={`maps-building ${floor.buildingId === currentBuildingId ? "is-active" : ""}`}

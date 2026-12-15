@@ -246,7 +246,11 @@ export const OUTDOOR_EDGES = CAMPUS_MAP.paths.flatMap((path) => {
   return keys.slice(0, -1).map((from, index) => {
     const to = keys[index + 1];
     const a = CAMPUS_MAP.nodes[from], b = CAMPUS_MAP.nodes[to];
-    const distance = Math.round(Math.hypot(a[0] - b[0], a[1] - b[1]) * CAMPUS_MAP.mpu * 10) / 10;
-    return [OUTDOOR_NODE_INFO[from].id, OUTDOOR_NODE_INFO[to].id, distance, "pedestrian", 1];
+    const points = CAMPUS_MAP.edgePaths?.[`${from}-${to}`] ??
+      CAMPUS_MAP.edgePaths?.[`${to}-${from}`]?.slice().reverse() ?? [a.slice(0, 2), b.slice(0, 2)];
+    const drawingDistance = points.slice(1).reduce((total, point, pointIndex) =>
+      total + Math.hypot(point[0] - points[pointIndex][0], point[1] - points[pointIndex][1]), 0);
+    const distance = Math.round(drawingDistance * CAMPUS_MAP.mpu * 10) / 10;
+    return [OUTDOOR_NODE_INFO[from].id, OUTDOOR_NODE_INFO[to].id, distance, "pedestrian", 1, points];
   });
 });

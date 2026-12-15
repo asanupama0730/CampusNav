@@ -32,7 +32,7 @@
 - Confirm each ECE and Civil/Mechanical room, corridor, door, staircase, lift, and graph connection against physical plans and an on-site walk-through.
 - Collect real Wi-Fi fingerprints at known rooms, corridors, and staircase landings using the Android scanner; keep BSSID/SSID exports private.
 - Deploy a secured live API and explicitly enable the survey tools before collecting data from phones over the public website. The current static site's survey pages remain disabled.
-- Pair the Android scanner and website, then test indoor/outdoor transitions and route recalculation on campus in both directions. The current static site does not perform automatic switching.
+- Pair the Android scanner and website, then test indoor/outdoor transitions and route recalculation on campus in both directions. The simulated route preview automatically switches between floor and campus maps; live switching still requires verified map-aligned location updates.
 - Install and test the APK on a physical Android device.
 - Preserve the production URL above when updating the existing Vercel project so the presentation QR remains valid.
 

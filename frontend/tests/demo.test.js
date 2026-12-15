@@ -64,6 +64,15 @@ test("static snapshot includes supplied plan images and routing geometry", async
   assert.ok(outdoor.nodes.some((node) => node.id === "O_CANTEEN"));
   assert.ok(outdoor.nodes.some((node) => node.id === "O_ADMIN" && node.y === 390));
   assert.ok(outdoor.nodes.every((node) => node.latitude === null && node.longitude === null));
+  assert.ok(outdoor.edges.every((edge) => edge.points?.length >= 3), "outdoor tracks retain curved map geometry");
+  for (const edge of outdoor.edges) {
+    const from = outdoor.nodes.find((node) => node.id === edge.fromId);
+    const to = outdoor.nodes.find((node) => node.id === edge.toId);
+    assert.deepEqual(edge.points[0], [from.x, from.y], `${edge.fromId} track starts at its node`);
+    assert.deepEqual(edge.points.at(-1), [to.x, to.y], `${edge.toId} track ends at its node`);
+    assert.ok(edge.points.every(([x, y]) => x >= 0 && x <= outdoor.width && y >= 0 && y <= outdoor.height),
+      `${edge.fromId} to ${edge.toId} stays inside the map bounds`);
+  }
 });
 
 test("search finds Canteen, Admin Block, Seminar Hall and classrooms", async () => {
@@ -91,6 +100,13 @@ test("Dijkstra routes cover outdoor, cross-building and multi-floor destinations
 
   const stepFree = await demo.getRoute({ startNodeId: "G_ENT", endNodeId: "F2_A203", accessible: true });
   assert.ok(stepFree.steps.some((step) => step.type === "lift"));
+});
+
+test("cross-building routes expose a continuous campus segment between floor maps", async () => {
+  const route = await demo.getRoute({ startNodeId: "G_ENT", endNodeId: "ECG_EMBLAB" });
+  assert.equal(route.found, true);
+  assert.deepEqual(route.segments.map((segment) => segment.floorId), ["G", null, "ECG"]);
+  assert.ok(route.segments[1].nodeIds.includes("O_ECE"));
 });
 
 test("QR start resolves while GPS remains unsnapped and Wi-Fi remains disabled", async () => {
