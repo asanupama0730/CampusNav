@@ -39,6 +39,7 @@ function dijkstra(nodes, edges, start, end, { accessible = false } = {}) {
 const turnAngle = (a, b) => Math.atan2(a.x * b.y - a.y * b.x, a.x * b.x + a.y * b.y) * (180 / Math.PI);
 const BUILDING_NAMES = { ADMIN: "Admin Block", ECE: "ECE Block", MECH: "Civil and Mechanical Block" };
 const buildingName = (id) => BUILDING_NAMES[id] || id || "the building";
+const edgeEstimated = (edge) => !!edge.distanceEstimated || ["building_exit", "pedestrian"].includes(edge.type);
 
 function buildRoute(route, nodeMap, floors) {
   const floorOrder = Object.fromEntries(floors.map((floor, index) => [floor.id, index]));
@@ -55,7 +56,7 @@ function buildRoute(route, nodeMap, floors) {
       last.nodeIds.push(node.id);
       if (edges[index]) {
         last.distance += edges[index].distance;
-        last.distanceEstimated ||= !!edges[index].distanceEstimated;
+        last.distanceEstimated ||= edgeEstimated(edges[index]);
       }
       return;
     }
@@ -77,7 +78,7 @@ function buildRoute(route, nodeMap, floors) {
     };
     if (edges[index]) {
       segment.distance += edges[index].distance;
-      segment.distanceEstimated ||= !!edges[index].distanceEstimated;
+      segment.distanceEstimated ||= edgeEstimated(edges[index]);
     }
     segments.push(segment);
   });

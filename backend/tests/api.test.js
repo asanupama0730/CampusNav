@@ -122,6 +122,9 @@ test("cross-building routes preserve one continuous estimated campus segment", a
     assert.equal(campus.buildingId, "CAMPUS");
     assert.equal(campus.distanceEstimated, true);
     assert.equal(route.distanceEstimated, true);
+    if (startNodeId === "F2_A204") {
+      assert.equal(route.segments.find((segment) => segment.floorId === "G").distanceEstimated, true);
+    }
     assert.ok(route.steps.some((step) => step.type === "building_exit" && step.text.startsWith("Exit ")));
     assert.ok(route.steps.some((step) => step.type === "walk" && /Walk towards (Admin Block|Civil and Mechanical Block)/.test(step.text)));
     assert.ok(route.steps.some((step) => step.type === "building_exit" && step.text.startsWith("Enter ")));

@@ -107,6 +107,9 @@ test("cross-building route preview retains and estimates the entire outdoor segm
     assert.equal(campus.buildingId, "CAMPUS");
     assert.equal(campus.distanceEstimated, true);
     assert.equal(route.distanceEstimated, true);
+    if (startNodeId === "F2_A204") {
+      assert.equal(route.segments.find((segment) => segment.floorId === "G").distanceEstimated, true);
+    }
     const outdoor = await demo.getOutdoorMap();
     for (const id of outdoorOrder) {
       const node = outdoor.nodes.find((candidate) => candidate.id === id);

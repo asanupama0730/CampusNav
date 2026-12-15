@@ -5,6 +5,7 @@
 const cross = (a, b) => Math.atan2(a.x * b.y - a.y * b.x, a.x * b.x + a.y * b.y) * (180 / Math.PI);
 const BUILDING_NAMES = { ADMIN: "Admin Block", ECE: "ECE Block", MECH: "Civil and Mechanical Block" };
 const buildingName = (id) => BUILDING_NAMES[id] || id || "the building";
+const edgeEstimated = (edge) => !!edge.distanceEstimated || ["building_exit", "pedestrian"].includes(edge.type);
 
 export function buildRoute(r, nodeMap, floors) {
   const idx = Object.fromEntries(floors.map((f, i) => [f.id, i]));
@@ -21,7 +22,7 @@ export function buildRoute(r, nodeMap, floors) {
       last.nodeIds.push(n.id);
       if (E[i]) {
         last.distance += E[i].distance;
-        last.distanceEstimated ||= !!E[i].distanceEstimated;
+        last.distanceEstimated ||= edgeEstimated(E[i]);
       }
       return;
     }
@@ -38,7 +39,7 @@ export function buildRoute(r, nodeMap, floors) {
     };
     if (E[i]) {
       segment.distance += E[i].distance;
-      segment.distanceEstimated ||= !!E[i].distanceEstimated;
+      segment.distanceEstimated ||= edgeEstimated(E[i]);
     }
     segments.push(segment);
   });
