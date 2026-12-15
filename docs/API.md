@@ -11,6 +11,12 @@ Existing endpoints remain backward compatible:
 - `POST /api/route`
 - `POST /api/locate`
 
+## Route response
+
+`POST /api/route` returns `nodeIds`, ordered `segments`, and `steps`. All consecutive outdoor nodes are represented by one segment with `floorId: null` and `buildingId: "CAMPUS"`, including the building entrance points. Each segment includes its distance and `distanceEstimated`; the top-level route includes `distanceEstimated` when any portion is provisional or unsurveyed. Direction steps identify building exits, outdoor walking, and building entry.
+
+The website's route preview changes between floor maps and the campus map using these segments. This is a simulated preview, independent of GPS-based live tracking.
+
 ## Extended endpoints
 
 ### Directory and maps

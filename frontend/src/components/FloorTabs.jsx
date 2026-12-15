@@ -13,6 +13,11 @@ export default function FloorTabs({ floors, active, onChange, marked = [] }) {
   return (
     <>
       <div className="maps-buildings nav__buildings" role="tablist" aria-label="Buildings">
+        <button role="tab" aria-selected={active === null}
+          className={`maps-building ${active === null ? "is-active" : ""}`}
+          onClick={() => onChange(null)}>
+          Campus map
+        </button>
         {buildings.map((floor) => (
           <button key={floor.buildingId} role="tab" aria-selected={floor.buildingId === currentBuildingId}
             className={`maps-building ${floor.buildingId === currentBuildingId ? "is-active" : ""}`}

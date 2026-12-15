@@ -37,18 +37,26 @@ function dijkstra(nodes, edges, start, end, { accessible = false } = {}) {
 }
 
 const turnAngle = (a, b) => Math.atan2(a.x * b.y - a.y * b.x, a.x * b.x + a.y * b.y) * (180 / Math.PI);
+const BUILDING_NAMES = { ADMIN: "Admin Block", ECE: "ECE Block", MECH: "Civil and Mechanical Block" };
+const buildingName = (id) => BUILDING_NAMES[id] || id || "the building";
 
 function buildRoute(route, nodeMap, floors) {
   const floorOrder = Object.fromEntries(floors.map((floor, index) => [floor.id, index]));
   const floorNames = Object.fromEntries(floors.map((floor) => [floor.id, floor.name]));
+  const floorStatus = Object.fromEntries(floors.map((floor) => [floor.id, floor.verificationStatus]));
   const path = route.nodeIds.map((id) => nodeMap[id]);
   const edges = route.edges;
   const segments = [];
 
   path.forEach((node, index) => {
     const last = segments[segments.length - 1];
-    if (last && last.floorId === node.floorId && last.buildingId === node.buildingId) {
+    const segmentBuildingId = node.floorId == null ? "CAMPUS" : node.buildingId ?? null;
+    if (last && last.floorId === (node.floorId ?? null) && last.buildingId === segmentBuildingId) {
       last.nodeIds.push(node.id);
+      if (edges[index]) {
+        last.distance += edges[index].distance;
+        last.distanceEstimated ||= !!edges[index].distanceEstimated;
+      }
       return;
     }
     if (last) {
@@ -59,13 +67,21 @@ function buildRoute(route, nodeMap, floors) {
         toFloorId: node.floorId,
       };
     }
-    segments.push({
+    const segment = {
       floorId: node.floorId ?? null,
-      buildingId: node.buildingId ?? null,
+      buildingId: segmentBuildingId,
       nodeIds: [node.id],
       entry: last ? last.exit : null,
-    });
+      distance: 0,
+      distanceEstimated: node.floorId == null || floorStatus[node.floorId] !== "verified",
+    };
+    if (edges[index]) {
+      segment.distance += edges[index].distance;
+      segment.distanceEstimated ||= !!edges[index].distanceEstimated;
+    }
+    segments.push(segment);
   });
+  segments.forEach((segment) => { segment.distance = Math.round(segment.distance * 10) / 10; });
 
   const steps = [{ text: `Start at ${path[0].name || "your position"}`, type: "start", floorId: path[0].floorId, nodeId: path[0].id }];
   let run = null, previousVector = null;
@@ -87,7 +103,9 @@ function buildRoute(route, nodeMap, floors) {
     if (edge.type === "building_exit") {
       flush();
       steps.push({
-        text: from.floorId ? `Exit ${from.buildingId || "the building"} to the campus path` : `Enter ${to.buildingId || "the building"} at ${to.name || "the entrance"}`,
+        text: from.floorId
+          ? `Exit ${buildingName(from.buildingId)} at ${from.name || "the entrance"}`
+          : `Enter ${buildingName(to.buildingId)} at ${to.name || "the entrance"}`,
         type: "building_exit",
         floorId: to.floorId ?? null,
         nodeId: to.id,
@@ -101,13 +119,37 @@ function buildRoute(route, nodeMap, floors) {
       while (edges[endIndex + 1] && edges[endIndex + 1].type === edge.type) endIndex++;
       const destination = path[endIndex + 1], count = endIndex - index + 1;
       const direction = floorOrder[destination.floorId] > floorOrder[from.floorId] ? "up" : "down";
-      const connector = edge.type === "lift" ? "the lift" : from.name;
+      const connector = edge.type === "lift" ? "the lift" : from.name || "the staircase";
       steps.push({
         text: `Take ${connector} ${direction}${count > 1 ? ` ${count} floors` : ""} to the ${floorNames[destination.floorId]}`,
         type: edge.type,
         dir: direction,
         floorId: destination.floorId,
         nodeId: destination.id,
+      });
+      index = endIndex;
+      previousVector = null;
+      continue;
+    }
+    if (edge.type === "pedestrian" && from.floorId == null && to.floorId == null) {
+      flush();
+      let endIndex = index, distance = edge.distance;
+      while (edges[endIndex + 1]?.type === "pedestrian" && path[endIndex + 1].floorId == null && path[endIndex + 2].floorId == null) {
+        endIndex++;
+        distance += edges[endIndex].distance;
+      }
+      const destination = path[path.length - 1];
+      const target = destination.buildingId && destination.buildingId !== "CAMPUS"
+        ? buildingName(destination.buildingId)
+        : destination.name || "your destination";
+      const metres = Math.max(1, Math.round(distance));
+      steps.push({
+        text: `Walk towards ${target} (estimated ${metres} m)`,
+        type: "walk",
+        floorId: null,
+        nodeId: path[endIndex + 1].id,
+        distance,
+        estimated: true,
       });
       index = endIndex;
       previousVector = null;
@@ -138,7 +180,14 @@ function buildRoute(route, nodeMap, floors) {
 
   const destination = path[path.length - 1];
   steps.push({ text: `You have arrived at ${destination.name || "your destination"}`, type: "end", floorId: destination.floorId, nodeId: destination.id });
-  return { found: true, distance: Math.round(route.distance), nodeIds: route.nodeIds, segments, steps };
+  return {
+    found: true,
+    distance: Math.round(route.distance),
+    distanceEstimated: segments.some((segment) => segment.distanceEstimated),
+    nodeIds: route.nodeIds,
+    segments,
+    steps,
+  };
 }
 
 export function findDemoRoute({ nodes, edges, floors, startNodeId, endNodeId, accessible = false }) {

@@ -106,6 +106,39 @@ test("ECE and Mechanical cross-building routing and outdoor map", async () => {
   }
 });
 
+test("cross-building routes preserve one continuous estimated campus segment", async () => {
+  for (const [startNodeId, endNodeId] of [
+    ["MC2_C204", "F2_A204"],
+    ["F2_A204", "MC2_C204"],
+  ]) {
+    const route = await post("/api/route", { startNodeId, endNodeId, accessible: false });
+    assert.equal(route.found, true, `${startNodeId} -> ${endNodeId}`);
+    const campus = route.segments.find((segment) => segment.floorId === null);
+    assert.ok(campus, "the route includes an outdoor campus segment");
+    const expectedOutdoorOrder = startNodeId === "MC2_C204"
+      ? ["O_MECH", "O_J2", "O_ADMIN"]
+      : ["O_ADMIN", "O_J2", "O_MECH"];
+    assert.deepEqual(campus.nodeIds, expectedOutdoorOrder);
+    assert.equal(campus.buildingId, "CAMPUS");
+    assert.equal(campus.distanceEstimated, true);
+    assert.equal(route.distanceEstimated, true);
+    assert.ok(route.steps.some((step) => step.type === "building_exit" && step.text.startsWith("Exit ")));
+    assert.ok(route.steps.some((step) => step.type === "walk" && /Walk towards (Admin Block|Civil and Mechanical Block)/.test(step.text)));
+    assert.ok(route.steps.some((step) => step.type === "building_exit" && step.text.startsWith("Enter ")));
+    assert.ok(route.steps.some((step) => /Second floor/.test(step.text)));
+  }
+
+  for (const [startNodeId, endNodeId] of [
+    ["ECG_ENT", "O_ADMIN"],
+    ["ECG_ENT", "O_MECH"],
+    ["MCG_ENT", "O_CANTEEN"],
+    ["O_GATE1", "G_SEM"],
+    ["G_ENT", "F2_A204"],
+  ]) {
+    assert.equal((await post("/api/route", { startNodeId, endNodeId })).found, true, `${startNodeId} -> ${endNodeId}`);
+  }
+});
+
 test("GPS update reports unaligned live fixes without inventing a campus node", async () => {
   const now = Date.now();
   const valid = await fetch(base + "/api/gps/update", {

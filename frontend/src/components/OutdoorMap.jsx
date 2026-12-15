@@ -12,7 +12,7 @@ const NODE_LABEL_OFFSETS = {
   O_J3: { x: 95, y: 65 },
 };
 
-export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = null, className = "" }) {
+export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = null, routeStartNodeId = null, routeEndNodeId = null, className = "" }) {
   const nodes = map?.nodes ?? [];
   const edges = map?.edges ?? [];
   const routeNodes = new Set(routeNodeIds);
@@ -27,7 +27,7 @@ export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = nul
   const width = map.width || 1000, height = map.height || 1050;
   return (
     <div className={`campus-map${map.mapImage ? " campus-map--image" : ""} ${className}`}>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="SMVITM campus map">
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="SMVITM campus map with route">
         {map.mapImage
           ? <image href={map.mapImage} x="0" y="0" width={width} height={height} preserveAspectRatio="none" />
           : <rect width={width} height={height} className="campus-map__ground" />}
@@ -47,19 +47,25 @@ export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = nul
           if (n.x == null || n.y == null) return null;
           const isRouteNode = routeNodes.has(n.id);
           const isCurrent = n.id === currentNodeId;
+          const isRouteStart = n.id === routeStartNodeId;
+          const isRouteEnd = n.id === routeEndNodeId;
           const isReference = n.kind === "junction" || n.kind === "gate";
           if (!isReference && !isRouteNode && !isCurrent) return null;
           const label = NODE_LABEL_OFFSETS[n.id] || { x: 0, y: 30 };
           const showLabel = isRouteNode || isCurrent;
-          const labelWidth = Math.max(70, n.name.length * 7 + 16);
+          const entrance = map.entrances?.find((item) => item.outdoorNodeId === n.id);
+          const name = entrance?.name || n.name || "Campus route point";
+          const labelWidth = Math.max(70, name.length * 7 + 16);
           return (
-            <g key={n.id} transform={`translate(${n.x} ${n.y})`}>
-              <circle r={isCurrent ? 15 : isRouteNode ? 12 : 9} fill={COLORS[n.kind] || "#6b6468"}
-                className={isCurrent ? "campus-map__current" : ""} />
+            <g key={n.id} transform={`translate(${n.x} ${n.y})`}
+              data-route-start={isRouteStart ? "true" : undefined} data-route-end={isRouteEnd ? "true" : undefined}>
+              <circle r={isCurrent ? 15 : isRouteStart || isRouteEnd ? 17 : isRouteNode ? 12 : 9}
+                fill={isRouteStart ? "#1d7a46" : isRouteEnd ? "#d93025" : COLORS[n.kind] || "#6b6468"}
+                className={`${isCurrent ? "campus-map__current" : ""}${isRouteStart ? " campus-map__route-start" : ""}${isRouteEnd ? " campus-map__route-end" : ""}`} />
               {showLabel && (
                 <g transform={`translate(${label.x} ${label.y})`}>
                   <rect x={-labelWidth / 2} y="-12" width={labelWidth} height="24" rx="8" className="campus-map__node-label-bg" />
-                  <text className="campus-map__node-label" textAnchor="middle" dominantBaseline="central">{n.name}</text>
+                  <text className="campus-map__node-label" textAnchor="middle" dominantBaseline="central">{name}</text>
                 </g>
               )}
             </g>
@@ -70,6 +76,8 @@ export default function OutdoorMap({ map, routeNodeIds = [], currentNodeId = nul
         <span><i className="campus-map__legend-path" />Walkable paths</span>
         <span><i className="campus-map__legend-junction" />Junctions</span>
         <span><i className="campus-map__legend-gate" />Campus gates</span>
+        <span><i className="campus-map__legend-start" />Starting entrance</span>
+        <span><i className="campus-map__legend-end" />Destination entrance</span>
         <span>Building names are printed on the map</span>
       </div>
       <small>Campus layout, paths, and distances are provisional pending an on-site survey.</small>
