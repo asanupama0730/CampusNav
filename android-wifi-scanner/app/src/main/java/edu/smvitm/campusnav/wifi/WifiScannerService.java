@@ -57,7 +57,8 @@ public class WifiScannerService extends Service {
 
   private final BroadcastReceiver scanReceiver = new BroadcastReceiver() {
     @Override public void onReceive(Context context, Intent intent) {
-      submitCurrentScan();
+      if (intent.getBooleanExtra(WifiManager.EXTRA_RESULTS_UPDATED, false)) submitCurrentScan();
+      else updateNotification("No fresh Wi-Fi scan; waiting for a new measurement.");
     }
   };
 

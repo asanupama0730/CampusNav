@@ -146,7 +146,8 @@ export async function getFloors(buildingId) {
 }
 
 export async function getBuildings() {
-  const [rows] = await pool.query(
+  const [[rows], [geofences]] = await Promise.all([
+    pool.query(
     `SELECT b.id, b.name, b.short_name AS shortName, b.building_type AS buildingType,
             b.verification_status AS verificationStatus,
             COUNT(DISTINCT f.id) AS floorCount
@@ -154,8 +155,18 @@ export async function getBuildings() {
        LEFT JOIN floors f ON f.building_id = b.id
       GROUP BY b.id, b.name, b.short_name, b.building_type, b.verification_status
       ORDER BY b.id`,
-  );
-  return rows.map((b) => ({ ...b, floorCount: Number(b.floorCount) }));
+    ),
+    pool.query("SELECT building_id AS buildingId, boundary FROM building_geofences"),
+  ]);
+  const boundaryByBuilding = new Map(geofences.map((entry) => [
+    entry.buildingId,
+    entry.boundary == null ? null : json(entry.boundary),
+  ]));
+  return rows.map((b) => ({
+    ...b,
+    floorCount: Number(b.floorCount),
+    geographicBoundary: boundaryByBuilding.get(b.id) ?? null,
+  }));
 }
 
 export async function getBuildingFloors(buildingId) {

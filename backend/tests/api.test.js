@@ -148,9 +148,19 @@ test("Wi-Fi positioning requires an unexpired paired session", async () => {
     assert.equal(paired.status, 201);
     const session = await paired.json();
     sessionId = session.sessionId;
-    const response = await fetch(base + "/api/wifi/position", {
+    const missingTimestamp = await fetch(base + "/api/wifi/position", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pairingToken: session.pairingToken, measurements: [{ bssid: "AA:BB:CC:DD:EE:FF", rssi: -60 }] }),
+    });
+    assert.equal(missingTimestamp.status, 400);
+    const staleTimestamp = await fetch(base + "/api/wifi/position", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pairingToken: session.pairingToken, measurements: [{ bssid: "AA:BB:CC:DD:EE:FF", rssi: -60, timestamp: Date.now() - 60000 }] }),
+    });
+    assert.equal(staleTimestamp.status, 400);
+    const response = await fetch(base + "/api/wifi/position", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pairingToken: session.pairingToken, measurements: [{ bssid: "AA:BB:CC:DD:EE:FF", rssi: -60, timestamp: Date.now() }] }),
     });
     assert.equal(response.status, 200);
     const result = await response.json();
@@ -184,6 +194,12 @@ test("admin endpoints reject missing and invalid credentials", async () => {
       method: "POST", headers: { Authorization: "Bearer different-token" },
     });
     assert.equal(invalid.status, 401);
+    const invalidBoundary = await fetch(base + "/api/buildings/ADMIN/boundary", {
+      method: "PUT",
+      headers: { Authorization: "Bearer configured-test-token", "Content-Type": "application/json" },
+      body: JSON.stringify({ boundary: [[13, 74], [13, 74.1], [13, 74.1]] }),
+    });
+    assert.equal(invalidBoundary.status, 400);
     const invalidQr = await fetch(base + "/api/qr/generate", {
       method: "POST",
       headers: { Authorization: "Bearer configured-test-token", "Content-Type": "application/json" },

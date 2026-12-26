@@ -37,11 +37,13 @@ $pair | Select-Object sessionId, pairingToken, expiresInSeconds
 Remove-Variable adminToken
 ```
 
-Enter the session ID and pairing token in the website's Indoor Wi-Fi positioning section. Enter the HTTPS backend URL and the same temporary token in the Android companion. The token expires after 24 hours; do not reuse it for calibration or share it publicly. For an on-campus phone, the backend must be reachable over HTTPS; the local HTTP URL is not accepted by the Android app.
+Create a live tracking session in `wifi-calibration.html`, then enter its session ID and pairing token in the website's Indoor Wi-Fi positioning section. Enter the HTTPS backend URL and the same temporary token in the Android companion. The token expires after 24 hours; do not reuse it for calibration or share it publicly. For an on-campus phone, the backend must be reachable over HTTPS; the local HTTP URL is not accepted by the Android app.
+
+The visitor website switches to a building's ground-floor map after two accurate GPS fixes inside its administrator-saved boundary. Two distinct resolved Wi-Fi scans are required to locate the visitor on their actual indoor floor. Survey the geographic boundary and calibrate multiple points per floor first. The browser cannot scan nearby networks; a stale or throttled Android scan is not submitted as a new position.
 
 ## User-controlled operation
 
-The foreground service submits real BSSID/RSSI readings only after the user enters an HTTPS API URL and pairing token and taps Start. The app displays upload/permission errors in its foreground notification and retries on later scans. Stopping the service stops submission.
+The foreground service submits real BSSID/RSSI readings only after the user accepts the in-app consent checkbox, enters an HTTPS API URL and pairing token, and taps Start. The app displays upload/permission errors in its foreground notification and retries on later scans. Stopping the service stops submission.
 
 ## Security
 

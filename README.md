@@ -6,6 +6,7 @@ CampusNav is a React/Vite website with an Express API and MySQL map data for SMV
 
 - The outdoor map is schematic. Campus GPS coordinates, path alignment, and building entrances must be collected on site before GPS can place visitors on a route.
 - Indoor Wi-Fi positioning needs real BSSID/RSSI fingerprints collected with the Android companion. It reports an uncalibrated or unknown result until there is sufficient real data.
+- Automatic indoor/outdoor map switching also requires a surveyed geographic boundary for each building. Configure boundaries and Wi-Fi points at `http://localhost:5173/wifi-calibration.html`; no boundary or live position is guessed.
 - The ECE and Civil/Mechanical floor drawings, doors, stairs, and cross-floor paths require physical verification. Do not treat simulated route preview as live tracking.
 - Browser GPS requires HTTPS (localhost is allowed). Android Wi-Fi scanning requires a compatible Android phone and a reachable HTTPS API.
 - The public site is available at [https://frontend-dusky-two-27.vercel.app](https://frontend-dusky-two-27.vercel.app). It serves a static campus-data snapshot without a hosted backend or database.
@@ -86,6 +87,7 @@ See [docs/API.md](./docs/API.md) for request formats and protected calibration/a
 
 - The source GPS collection tool can be used in local development at `http://localhost:5173/gps-survey.html` with the local backend. Record actual outdoor readings, download and review the CSV, then import only after verifying the local database target. Do not import guessed coordinates.
 - The source Wi-Fi calibration tool can be used in local development at `http://localhost:5173/wifi-calibration.html` with the local backend. Select a building/floor/node, pair the Android app, and collect real measurements while stationary.
+- The Home page has a separate, clearly labeled indoor map-switch simulation for demonstrations. It uses saved building layouts and nodes only; it is not live tracking and creates no Wi-Fi/GPS readings.
 - The admin token is only held in each tool page's memory and sent as a bearer header. Do not publish it. Do not expose exported Wi-Fi identifiers or survey files.
 - The public Vercel demo intentionally replaces both tool pages with a disabled notice; it has no backend or admin token.
 
@@ -140,6 +142,7 @@ This writes `qr\output\CampusNav-Presentation-Access.png`, `qr\output\CampusNav-
 - Survey real GPS positions at campus gates, building entrances, and outdoor junctions; align the map before relying on GPS route origins.
 - Confirm ECE and Civil/Mechanical rooms, doors, corridors, stairs, lifts, and cross-floor connections on site.
 - Collect real Wi-Fi fingerprints at known rooms, corridors, and staircase landings using the Android companion; keep raw network identifiers private.
+- In the Wi-Fi calibration page, click each real survey point on the corresponding saved floor layout, then enter surveyed building boundary vertices (latitude,longitude) in order. Two accurate GPS fixes inside a surveyed building boundary switch the map to its ground floor; two distinct matching Wi-Fi scans are required to locate the visitor on their actual indoor floor.
 - After securing and enabling a live HTTPS API and calibration pages, pair the Android scanner and phone website, then test automatic outdoor-GPS/indoor-Wi-Fi transitions and route recalculation in both directions.
 - The current public Vercel demo does not perform map-aligned live GPS routing, indoor Wi-Fi positioning, or automatic mode switching. Do not treat simulated route preview as a physical navigation test.
 

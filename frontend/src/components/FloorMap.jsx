@@ -62,7 +62,7 @@ function Pill({ x, y, u, text, tone }) {
 }
 
 /** Interactive SVG floor viewer: drag to pan, pinch / wheel / buttons to zoom. Auto-fits the route. */
-export default function FloorMap({ floor, segment, startNode, youNode, destNode, transition, arrival, destRoomId }) {
+export default function FloorMap({ floor, segment, startNode, youNode, destNode, transition, arrival, destRoomId, livePosition }) {
   const W = floor.w, H = floor.h, u = floor.fs;
   const [v, setV] = useState({ k: 1, x: 0, y: 0 });
   const svgRef = useRef(null);
@@ -127,6 +127,13 @@ export default function FloorMap({ floor, segment, startNode, youNode, destNode,
           {startNode && (!youNode || youNode.id !== startNode.id) && <circle cx={startNode.x} cy={startNode.y} r={u * 0.75} className="mk-origin" style={{ strokeWidth: u * 0.3 }} />}
           {youNode && (<g><circle cx={youNode.x} cy={youNode.y} r={u * 2.2} className="mk-pulse" />
             <circle cx={youNode.x} cy={youNode.y} r={u * 0.85} className="mk-you" style={{ strokeWidth: u * 0.32 }} /></g>)}
+          {livePosition && livePosition.x != null && livePosition.y != null && (
+            <g transform={`translate(${livePosition.x} ${livePosition.y})`} className="indoor-live-location" aria-label="Live indoor Wi-Fi location">
+              {livePosition.uncertaintyRadius > 0 && <circle r={livePosition.uncertaintyRadius} className="indoor-live-location__uncertainty" />}
+              <circle r={u * 2.2} className="mk-pulse" />
+              <circle r={u * 0.9} className="mk-you" style={{ strokeWidth: u * 0.32 }} />
+            </g>
+          )}
           {destNode && (
             <g transform={`translate(${destNode.x} ${destNode.y}) scale(${u / 12})`} className="mk-dest">
               <path d="M0 0C-10-14-14-20-14-27a14 14 0 0128 0C14-20 10-14 0 0z" /><circle cy="-27" r="5" />

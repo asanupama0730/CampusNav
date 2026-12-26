@@ -16,12 +16,22 @@
     .note{font-size:14px;color:#62545a}#status{padding:12px;background:#f8eff1;border-radius:8px;white-space:pre-wrap}
     table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:left}
     textarea{width:100%;min-height:75px;overflow-wrap:anywhere}
+    #calibrationMap{height:min(65vh,650px);min-height:300px;border:1px solid #cdbec3;border-radius:12px;overflow:hidden;background:#f5f1f2;touch-action:manipulation}
+    #calibrationMap svg{display:block;width:100%;height:100%}
+    #calibrationMap .map-shape{fill:#fff;stroke:#6b6468;stroke-width:1.5;vector-effect:non-scaling-stroke}
+    #calibrationMap .map-shape--corridor{fill:#f1e9ec}
+    #calibrationMap .map-shape--hall{fill:#fbf7f8;stroke-dasharray:5 4}
+    #calibrationMap text{font:14px system-ui,sans-serif;fill:#211b1e;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+    #calibrationMap .map-node{fill:#1a73e8;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+    #calibrationMap .map-reference{fill:#a07a1e;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+    #calibrationMap .map-selected{fill:#1a73e8;stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none}
+    @media(max-width:600px){body{padding:10px}main{padding:14px}}
   </style>
 </head>
 <body>
 <main>
   <h1>CampusNav Wi-Fi calibration</h1>
-  <p>Administrator tool for recording real Wi-Fi fingerprints at known ECE and Civil/Mechanical rooms, corridors and stair landings. Calibration does not create simulated readings.</p>
+  <p>Administrator tool for recording real Wi-Fi fingerprints on existing building floor layouts. Calibration does not create simulated readings.</p>
   <label>Backend API URL (HTTPS outside localhost)<input id="api" placeholder="https://your-campusnav-api.example" autocomplete="url"></label>
   <label>Admin API token<input id="adminToken" type="password" autocomplete="off"></label>
   <button id="connect">Connect and load maps</button>
@@ -37,11 +47,25 @@
       <label>Indoor map X<input id="x" type="number" step="0.01" min="0"></label>
       <label>Indoor map Y<input id="y" type="number" step="0.01" min="0"></label>
     </div>
+    <p class="note">Choose a floor, then click the known position on its saved layout. Coordinates are stored in that floor’s map units, so resizing the page will not move the point. The closest saved navigation node is selected automatically for route guidance.</p>
+    <div id="calibrationMap" aria-label="Select a Wi-Fi reference position on the floor layout"></div>
     <button id="create" disabled>Create reference point</button>
     <button id="pair" class="secondary" disabled>Create one-hour Android calibration session</button>
     <label>Reference point ID<input id="referenceId" readonly></label>
     <label>Temporary Android pairing token (shown once)<textarea id="pairingToken" readonly></textarea></label>
     <p class="note">Enter the backend HTTPS URL, token and reference point ID into the Android companion. Leave the reference point ID blank for normal live-position tracking. Tokens expire; do not share them or include them in photos.</p>
+    <h3>Pair a visitor tracking session</h3>
+    <p class="note">Create one private session per visitor. Use the same session ID and token in the visitor page and Android scanner. Do not reuse the calibration token.</p>
+    <button id="livePair" class="secondary" disabled>Create live tracking session</button>
+    <label>Live tracking session ID<input id="liveSessionId" readonly></label>
+    <label>Live tracking pairing token (shown once)<textarea id="livePairingToken" readonly></textarea></label>
+  </section>
+
+  <section class="section">
+    <h2>Building entry/exit boundary</h2>
+    <p class="note">Enter surveyed GPS boundary vertices in order, one latitude,longitude pair per line. This is used with Wi-Fi fingerprint evidence for automatic map switching. Do not enter guessed coordinates.</p>
+    <label>Boundary vertices (latitude, longitude)<textarea id="boundary" placeholder="13.0000000,74.0000000&#10;13.0000000,74.0001000&#10;13.0001000,74.0001000"></textarea></label>
+    <button id="saveBoundary" class="secondary" disabled>Save surveyed boundary</button>
   </section>
 
   <section class="section">
@@ -72,6 +96,9 @@
   let base = "";
   let adminToken = "";
   let floors = [];
+  let buildings = [];
+  let referencePoints = [];
+  let selectedFloor = null;
   let currentReferenceId = "";
   const setStatus = (message) => { $("#status").textContent = message; };
   const origin = () => {
@@ -98,8 +125,90 @@
   function enableControls(enabled) {
     for (const id of ["create","refresh","exportJson","exportCsv","import"]) $(`#${id}`).disabled = !enabled;
   }
+  function renderCalibrationMap() {
+    const host = $("#calibrationMap");
+    host.replaceChildren();
+    const floor = selectedFloor;
+    if (!floor) {
+      host.textContent = "Select a floor to view its saved layout.";
+      return;
+    }
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", `0 0 ${floor.w} ${floor.h}`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `${floor.name} calibration layout. Click a known position.`);
+    if (floor.mapImage) {
+      const image = document.createElementNS(svg.namespaceURI, "image");
+      image.setAttribute("href", floor.mapImage);
+      image.setAttribute("width", floor.w);
+      image.setAttribute("height", floor.h);
+      image.setAttribute("preserveAspectRatio", "none");
+      svg.appendChild(image);
+    }
+    for (const shape of floor.shapes || []) {
+      const tag = shape.pts ? "polygon" : shape.d ? "path" : "rect";
+      const element = document.createElementNS(svg.namespaceURI, tag);
+      element.setAttribute("class", `map-shape map-shape--${shape.type}`);
+      if (shape.pts) element.setAttribute("points", shape.pts.map((point) => point.join(",")).join(" "));
+      else if (shape.d) element.setAttribute("d", shape.d);
+      else for (const key of ["x", "y", "w", "h"]) element.setAttribute(key === "w" ? "width" : key === "h" ? "height" : key, shape[key]);
+      svg.appendChild(element);
+      if (shape.label) {
+        const label = document.createElementNS(svg.namespaceURI, "text");
+        label.setAttribute("x", shape.lx);
+        label.setAttribute("y", shape.ly);
+        label.textContent = shape.label;
+        svg.appendChild(label);
+      }
+    }
+    const points = referencePoints.filter((point) => point.floorId === floor.id);
+    for (const point of points) {
+      const marker = document.createElementNS(svg.namespaceURI, "circle");
+      marker.setAttribute("class", "map-reference");
+      marker.setAttribute("cx", point.indoorX);
+      marker.setAttribute("cy", point.indoorY);
+      marker.setAttribute("r", Math.max(floor.fs || 12, 8));
+      const title = document.createElementNS(svg.namespaceURI, "title");
+      title.textContent = `${point.name} (${point.measurementCount} readings)`;
+      marker.appendChild(title);
+      svg.appendChild(marker);
+    }
+    for (const node of floor.nodes || []) {
+      const marker = document.createElementNS(svg.namespaceURI, "circle");
+      marker.setAttribute("class", "map-node");
+      marker.setAttribute("cx", node.x);
+      marker.setAttribute("cy", node.y);
+      marker.setAttribute("r", Math.max(floor.fs || 12, 6));
+      svg.appendChild(marker);
+    }
+    const selected = document.createElementNS(svg.namespaceURI, "circle");
+    selected.setAttribute("class", "map-selected");
+    selected.setAttribute("r", Math.max(floor.fs || 12, 10));
+    selected.style.display = "none";
+    svg.appendChild(selected);
+    const updateSelected = () => {
+      const x = Number($("#x").value), y = Number($("#y").value);
+      selected.setAttribute("cx", String(x));
+      selected.setAttribute("cy", String(y));
+      selected.style.display = Number.isFinite(x) && Number.isFinite(y) ? "" : "none";
+    };
+    svg.addEventListener("click", (event) => {
+      const rect = svg.getBoundingClientRect();
+      const x = Math.max(0, Math.min(floor.w, ((event.clientX - rect.left) / rect.width) * floor.w));
+      const y = Math.max(0, Math.min(floor.h, ((event.clientY - rect.top) / rect.height) * floor.h));
+      $("#x").value = x.toFixed(2);
+      $("#y").value = y.toFixed(2);
+      updateSelected();
+    });
+    $("#x").oninput = updateSelected;
+    $("#y").oninput = updateSelected;
+    host.appendChild(svg);
+    updateSelected();
+  }
   async function loadCoverage() {
     const rows = await request("/wifi/reference-points");
+    referencePoints = rows;
     const body = $("#coverage");
     body.replaceChildren();
     for (const item of rows) {
@@ -111,6 +220,7 @@
       }
       body.appendChild(tr);
     }
+    renderCalibrationMap();
     setStatus(`${rows.length} reference points loaded. No measurement data is sent until the Android scanner is started.`);
   }
   $("#connect").onclick = async () => {
@@ -118,13 +228,15 @@
       base = origin();
       adminToken = $("#adminToken").value.trim();
       if (adminToken.length < 24) throw new Error("Enter the administrator token.");
-      const buildings = await request("/buildings", { auth: false });
+      buildings = await request("/buildings", { auth: false });
       $("#building").replaceChildren(new Option("Select a building", ""));
-      for (const building of buildings.filter((item) => ["ECE","MECH"].includes(item.id))) {
+      for (const building of buildings.filter((item) => item.buildingType === "indoor")) {
         $("#building").add(new Option(building.name, building.id));
       }
       await loadCoverage();
       enableControls(true);
+      $("#livePair").disabled = false;
+      $("#saveBoundary").disabled = false;
     } catch (error) {
       adminToken = "";
       enableControls(false);
@@ -134,6 +246,10 @@
   $("#building").onchange = async () => {
     try {
       const buildingId = $("#building").value;
+      const building = buildings.find((item) => item.id === buildingId);
+      $("#boundary").value = (building?.geographicBoundary || []).map((point) => point.join(",")).join("\n");
+      selectedFloor = null;
+      renderCalibrationMap();
       floors = buildingId ? await request(`/floors?buildingId=${encodeURIComponent(buildingId)}`, { auth: false }) : [];
       $("#floor").replaceChildren(new Option("Select a floor", ""));
       for (const floor of floors) $("#floor").add(new Option(floor.name, floor.id));
@@ -144,9 +260,11 @@
   };
   $("#floor").onchange = () => {
     const floor = floors.find((item) => item.id === $("#floor").value);
+    selectedFloor = floor || null;
     $("#node").replaceChildren(new Option("Select a node", ""));
     for (const node of floor?.nodes || []) $("#node").add(new Option(`${node.name || node.id} (${node.id})`, node.id));
     $("#node").disabled = !floor;
+    renderCalibrationMap();
   };
   $("#node").onchange = () => {
     const floor = floors.find((item) => item.id === $("#floor").value);
@@ -177,6 +295,29 @@
       $("#pairingToken").value = pair.pairingToken;
       setStatus(`One-hour calibration session created. Enter its token and reference ID in the Android companion. Expires in ${pair.expiresInSeconds} seconds.`);
     } catch (error) { setStatus(`Could not create calibration session: ${error.message}`); }
+  };
+  $("#livePair").onclick = async () => {
+    try {
+      const pair = await request("/positioning/pair", { method: "POST", body: {} });
+      $("#liveSessionId").value = pair.sessionId;
+      $("#livePairingToken").value = pair.pairingToken;
+      setStatus(`Live tracking session created. It expires in ${pair.expiresInSeconds} seconds. Keep the token private.`);
+    } catch (error) { setStatus(`Could not create live tracking session: ${error.message}`); }
+  };
+  $("#saveBoundary").onclick = async () => {
+    const buildingId = $("#building").value;
+    if (!buildingId) { setStatus("Select a building before saving its boundary."); return; }
+    try {
+      const boundary = $("#boundary").value.trim().split(/\r?\n/).filter(Boolean).map((line) => {
+        const coordinates = line.split(",").map((value) => Number(value.trim()));
+        if (coordinates.length !== 2 || !coordinates.every(Number.isFinite)) throw new Error("Each boundary row must be latitude,longitude.");
+        return coordinates;
+      });
+      await request(`/buildings/${encodeURIComponent(buildingId)}/boundary`, { method: "PUT", body: { boundary } });
+      const building = buildings.find((item) => item.id === buildingId);
+      if (building) building.geographicBoundary = boundary;
+      setStatus(`Surveyed geographic boundary saved for ${buildingId}. Indoor switching will still require matching Wi-Fi fingerprints.`);
+    } catch (error) { setStatus(`Could not save the boundary: ${error.message}`); }
   };
   $("#refresh").onclick = () => loadCoverage().catch((error) => setStatus(`Could not load coverage: ${error.message}`));
   async function download(path, filename) {

@@ -48,6 +48,10 @@ Only real phone observations may be used. The Android app's readings should be l
 5. Walk between points and confirm the route updates only when a new map-aligned position is received. Try a cross-floor route and physically verify the real stairs/lift before relying on its instructions.
 6. Test the reverse transition outside and record failed or ambiguous transitions. QR is a location fallback, not continuous tracking.
 
+## Demo-only map-switch simulation
+
+The Home page includes a separate indoor tracking simulation for demonstrations. Select a building, floor, and saved navigation node, then use the entry/exit controls to switch between the outdoor campus map and that database-backed floor layout. The marker and status are explicitly labeled as simulation only. This mode does not scan Wi-Fi/GPS, create calibration records, alter live tracking, or demonstrate physical positioning accuracy.
+
 ## Map verification checklist
 
 - Confirm every room label, room number, door, and corridor connection.

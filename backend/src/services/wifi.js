@@ -2,7 +2,14 @@ import { pool } from "../config/db.js";
 
 const BSSID_RE = /^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$/;
 
-export function validateWifiScan(measurements) {
+function timestampMillis(value) {
+  if (typeof value === "number") return value;
+  if (typeof value !== "string" || !value.trim()) return NaN;
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? numeric : Date.parse(value);
+}
+
+export function validateWifiScan(measurements, { now = Date.now(), maxAgeMs = 45000, maxFutureMs = 5000, requireTimestamp = false } = {}) {
   if (!Array.isArray(measurements) || measurements.length < 1 || measurements.length > 100) {
     return { valid: false, reason: "measurements must contain 1 to 100 entries" };
   }
@@ -13,33 +20,129 @@ export function validateWifiScan(measurements) {
     if (!Number.isInteger(m.rssi) || m.rssi < -120 || m.rssi > -20) {
       return { valid: false, reason: "invalid-rssi" };
     }
+    if (m.timestamp == null) {
+      if (requireTimestamp) return { valid: false, reason: "timestamp-required" };
+    } else {
+      const timestamp = timestampMillis(m.timestamp);
+      if (!Number.isFinite(timestamp)) return { valid: false, reason: "invalid-timestamp" };
+      if (timestamp < now - maxAgeMs || timestamp > now + maxFutureMs) {
+        return { valid: false, reason: "stale-wifi-scan" };
+      }
+    }
   }
   return { valid: true };
 }
 
-export async function matchWifiFingerprint(measurements, { k = 3 } = {}) {
+export function estimateWifiPosition(references, measurements, { k = 5, minMatches = 2, timestamp = new Date().toISOString() } = {}) {
+  const observed = new Map(measurements.map((m) => [m.bssid.toLowerCase(), m.rssi]));
+  const scored = references.map((ref) => {
+    let sum = 0;
+    let matched = 0;
+    for (const [bssid, rssi] of observed) {
+      if (ref.signals.has(bssid)) {
+        sum += Math.abs(rssi - ref.signals.get(bssid));
+        matched++;
+      } else sum += 18;
+    }
+    for (const bssid of ref.signals.keys()) if (!observed.has(bssid)) sum += 18;
+    return {
+      ...ref,
+      distance: sum / Math.max(1, observed.size + ref.signals.size),
+      matched,
+    };
+  }).sort((a, b) => a.distance - b.distance);
+
+  const candidates = scored.slice(0, k).filter((candidate) => candidate.matched >= minMatches);
+  if (!candidates.length) {
+    return { status: "unknown", reason: "insufficient-common-access-points", mode: "INDOOR_WIFI", confidence: 0 };
+  }
+
+  const best = candidates[0];
+  const neighbors = candidates.filter((candidate) =>
+    candidate.buildingId === best.buildingId && candidate.floorId === best.floorId);
+  const averageDistance = neighbors.reduce((sum, candidate) => sum + candidate.distance, 0) / neighbors.length;
+  const matchRatio = Math.min(...neighbors.map((candidate) =>
+    candidate.matched / Math.max(1, Math.min(observed.size, candidate.signals.size))));
+  const confidence = Math.max(0, Math.min(0.99,
+    (1 - averageDistance / 35) * Math.min(1, best.matched / 3) * matchRatio));
+  const status = confidence < 0.35 ? "low-confidence" : "resolved";
+  const weights = neighbors.map((candidate) => 1 / Math.max(1, candidate.distance));
+  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+  const hasCoordinates = neighbors.every((candidate) =>
+    Number.isFinite(candidate.x) && Number.isFinite(candidate.y));
+  const x = hasCoordinates
+    ? neighbors.reduce((sum, candidate, index) => sum + candidate.x * weights[index], 0) / totalWeight
+    : null;
+  const y = hasCoordinates
+    ? neighbors.reduce((sum, candidate, index) => sum + candidate.y * weights[index], 0) / totalWeight
+    : null;
+  const uncertaintyRadius = hasCoordinates && neighbors.length > 1
+    ? Math.sqrt(neighbors.reduce((sum, candidate, index) => {
+      const dx = candidate.x - x, dy = candidate.y - y;
+      return sum + weights[index] * (dx * dx + dy * dy);
+    }, 0) / totalWeight)
+    : null;
+
+  return {
+    status,
+    mode: "INDOOR_WIFI",
+    buildingId: best.buildingId,
+    buildingName: best.buildingName,
+    floorId: status === "low-confidence" ? null : best.floorId,
+    floorName: status === "low-confidence" ? null : best.floorName,
+    indoorPosition: hasCoordinates && status === "resolved"
+      ? { x: Number(x.toFixed(2)), y: Number(y.toFixed(2)) }
+      : null,
+    uncertaintyRadius: uncertaintyRadius == null ? null : Number(uncertaintyRadius.toFixed(2)),
+    nearestNodeId: status === "low-confidence" ? null : best.nodeId,
+    referencePointId: status === "low-confidence" ? null : best.referenceId,
+    confidence: Number(confidence.toFixed(3)),
+    timestamp,
+  };
+}
+
+export function smoothWifiPosition(position, previous, alpha = 0.35) {
+  if (position.status !== "resolved" || previous?.status !== "resolved" ||
+      position.buildingId !== previous.buildingId || position.floorId !== previous.floorId ||
+      !position.indoorPosition || !previous.indoorPosition) return position;
+  return {
+    ...position,
+    indoorPosition: {
+      x: Number((previous.indoorPosition.x + alpha * (position.indoorPosition.x - previous.indoorPosition.x)).toFixed(2)),
+      y: Number((previous.indoorPosition.y + alpha * (position.indoorPosition.y - previous.indoorPosition.y)).toFixed(2)),
+    },
+  };
+}
+
+export async function matchWifiFingerprint(measurements, { k = 5 } = {}) {
   const validation = validateWifiScan(measurements);
   if (!validation.valid) return { status: "invalid", reason: validation.reason, mode: "INDOOR_WIFI", confidence: 0 };
 
   const [rows] = await pool.query(
-    `SELECT r.id AS reference_id, r.building_id, r.floor_id, r.node_id,
+    `SELECT r.id AS reference_id, r.building_id, b.name AS building_name,
+            r.floor_id, f.name AS floor_name, r.node_id,
             r.indoor_x, r.indoor_y, m.bssid, AVG(m.rssi) AS rssi,
             COUNT(m.id) AS sample_count
        FROM wifi_reference_points r
        JOIN wifi_measurements m ON m.reference_point_id = r.id
-      WHERE m.synthetic = 0
-      GROUP BY r.id, r.building_id, r.floor_id, r.node_id, r.indoor_x, r.indoor_y, m.bssid`,
+       JOIN buildings b ON b.id = r.building_id
+       JOIN floors f ON f.id = r.floor_id
+       JOIN wifi_access_points a ON a.bssid = m.bssid
+      WHERE m.synthetic = 0 AND a.enabled = 1
+      GROUP BY r.id, r.building_id, b.name, r.floor_id, f.name, r.node_id,
+               r.indoor_x, r.indoor_y, m.bssid`,
   );
   if (!rows.length) return { status: "uncalibrated", reason: "no-fingerprints", mode: "INDOOR_WIFI", confidence: 0 };
 
-  const observed = new Map(measurements.map((m) => [m.bssid.toLowerCase(), m.rssi]));
   const refs = new Map();
   for (const row of rows) {
     const bssid = row.bssid.toLowerCase();
     const ref = refs.get(row.reference_id) || {
       referenceId: row.reference_id,
       buildingId: row.building_id,
+      buildingName: row.building_name,
       floorId: row.floor_id,
+      floorName: row.floor_name,
       nodeId: row.node_id,
       x: row.indoor_x == null ? null : Number(row.indoor_x),
       y: row.indoor_y == null ? null : Number(row.indoor_y),
@@ -49,51 +152,22 @@ export async function matchWifiFingerprint(measurements, { k = 3 } = {}) {
     refs.set(row.reference_id, ref);
   }
 
-  const scored = [...refs.values()].map((ref) => {
-    const observedKeys = [...observed.keys()];
-    let sum = 0;
-    let matched = 0;
-    for (const bssid of observedKeys) {
-      if (ref.signals.has(bssid)) {
-        sum += Math.abs(observed.get(bssid) - ref.signals.get(bssid));
-        matched++;
-      } else {
-        sum += 18;
-      }
-    }
-    for (const bssid of ref.signals.keys()) {
-      if (!observed.has(bssid)) sum += 18;
-    }
-    const distance = sum / Math.max(1, observedKeys.length + ref.signals.size);
-    return { ...ref, distance, matched };
-  }).sort((a, b) => a.distance - b.distance);
-
-  const candidates = scored.slice(0, k).filter((n) => n.matched > 0);
-  if (!candidates.length) return { status: "unknown", reason: "no-common-access-point", mode: "INDOOR_WIFI", confidence: 0 };
-  const result = candidates[0];
-  const neighbors = candidates.filter((n) => n.buildingId === result.buildingId && n.floorId === result.floorId);
-
-  const averageDistance = neighbors.reduce((sum, n) => sum + n.distance, 0) / neighbors.length;
-  const confidence = Math.max(0, Math.min(0.99, 1 - averageDistance / 35));
-  const status = confidence < 0.35 ? "low-confidence" : "resolved";
-
-  let x = null, y = null;
-  if (neighbors.every((n) => n.x != null && n.y != null)) {
-    const weights = neighbors.map((n) => 1 / Math.max(1, n.distance));
-    const total = weights.reduce((sum, w) => sum + w, 0);
-    x = neighbors.reduce((sum, n, i) => sum + n.x * weights[i], 0) / total;
-    y = neighbors.reduce((sum, n, i) => sum + n.y * weights[i], 0) / total;
-  }
-
-  return {
-    status,
-    mode: "INDOOR_WIFI",
-    buildingId: result.buildingId,
-    floorId: status === "low-confidence" ? null : result.floorId,
-    indoorPosition: x == null ? null : { x: Number(x.toFixed(2)), y: Number(y.toFixed(2)) },
-    nearestNodeId: status === "low-confidence" ? null : result.nodeId,
-    referencePointId: status === "low-confidence" ? null : result.referenceId,
-    confidence: Number(confidence.toFixed(3)),
-    timestamp: new Date().toISOString(),
-  };
+  const observedAt = measurements.reduce((latest, measurement) => {
+    const timestamp = timestampMillis(measurement.timestamp);
+    return Number.isFinite(timestamp) ? Math.max(latest, timestamp) : latest;
+  }, 0);
+  const position = estimateWifiPosition([...refs.values()], measurements, {
+    k,
+    ...(observedAt > 0 && { timestamp: new Date(observedAt).toISOString() }),
+  });
+  if (position.status !== "resolved" || !position.indoorPosition) return position;
+  const [nodes] = await pool.query(
+    "SELECT id, x, y FROM nodes WHERE building_id=? AND floor_id=?",
+    [position.buildingId, position.floorId],
+  );
+  const nearest = nodes.reduce((best, node) => {
+    const distance = Math.hypot(Number(node.x) - position.indoorPosition.x, Number(node.y) - position.indoorPosition.y);
+    return !best || distance < best.distance ? { id: node.id, distance } : best;
+  }, null);
+  return nearest ? { ...position, nearestNodeId: nearest.id } : position;
 }

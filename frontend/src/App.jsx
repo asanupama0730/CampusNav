@@ -4,7 +4,7 @@ import Faculty from "./pages/Faculty";
 import Navigate from "./pages/Navigate";
 import CampusMaps from "./pages/CampusMaps";
 import QrScanner from "./components/QrScanner";
-import { DEMO_MODE, getFloors, getOutdoorMap, listPlaces, search } from "./services/api";
+import { DEMO_MODE, getBuildings, getFloors, getOutdoorMap, listPlaces, search } from "./services/api";
 import { useCurrentLocation } from "./hooks/useCurrentLocation";
 
 /**
@@ -13,9 +13,9 @@ import { useCurrentLocation } from "./hooks/useCurrentLocation";
  */
 export default function App() {
   const qrStart = new URLSearchParams(window.location.search).get("start");
-  const loc = useCurrentLocation(qrStart);
   const [view, setView] = useState("home");
   const [floors, setFloors] = useState(null);
+  const [buildings, setBuildings] = useState([]);
   const [places, setPlaces] = useState([]);
   const [outdoor, setOutdoor] = useState(null);
   const [loadError, setLoadError] = useState(false);
@@ -25,15 +25,18 @@ export default function App() {
   const [accessible, setAccessible] = useState(false);
   const [scan, setScan] = useState(false);
   const [toast, setToast] = useState("");
+  const loc = useCurrentLocation(qrStart, buildings, floors ?? []);
 
   const say = (m) => { setToast(m); setTimeout(() => setToast(""), 3200); };
-  const load = () => { setLoadError(false); Promise.all([getFloors(), listPlaces(), getOutdoorMap()]).then(([f, p, o]) => { setFloors(f); setPlaces(p); setOutdoor(o); }).catch(() => setLoadError(true)); };
+  const load = () => { setLoadError(false); Promise.all([getFloors(), listPlaces(), getOutdoorMap(), getBuildings()]).then(([f, p, o, b]) => { setFloors(f); setPlaces(p); setOutdoor(o); setBuildings(b); }).catch(() => setLoadError(true)); };
   useEffect(load, []);
 
   const current = loc.loc && {
     type: "current", current: ["gps", "wifi"].includes(loc.loc.source), roomId: null, nodeId: loc.loc.nodeId, floorId: loc.loc.floorId,
     buildingId: loc.loc.buildingId, title: "Your location", subtitle: `${loc.loc.title} · ${loc.loc.subtitle}`, source: loc.loc.source,
     gps: loc.loc.gps,
+    indoorPosition: loc.loc.indoorPosition,
+    confidence: loc.loc.confidence,
   };
   useEffect(() => { if (current && !manual) setFromRaw(current); }, [loc.loc, manual]); // eslint-disable-line
 
@@ -61,9 +64,10 @@ export default function App() {
     <>
       {view === "maps" && <CampusMaps floors={floors ?? []} outdoor={outdoor}
         livePosition={loc.loc?.source === "gps" ? loc.loc.gps?.rawPosition : null}
+        liveLocation={loc.loc} wifiStatus={loc.wifiStatus}
         onBack={() => setView("home")} />}
       {view === "home" && (
-        <Home demoMode={DEMO_MODE} places={places} outdoor={outdoor} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
+        <Home demoMode={DEMO_MODE} floors={floors ?? []} places={places} outdoor={outdoor} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
           current={{ text: loc.status === "found" ? `${loc.loc.title} · ${loc.loc.subtitle}` : loc.status === "locating" ? "Detecting…" : loc.message || "Tap to detect", onUse: useCurrent }}
           accessible={accessible} setAccessible={setAccessible} onScan={() => setScan(true)}
           onQuick={quick} onPickPerson={go} onDirections={() => go()} onSwap={swap} onFaculty={() => setView("faculty")}

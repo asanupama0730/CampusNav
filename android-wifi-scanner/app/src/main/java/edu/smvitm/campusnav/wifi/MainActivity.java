@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -31,6 +32,8 @@ public class MainActivity extends Activity {
     pairingToken.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
     EditText referencePointId = new EditText(this);
     referencePointId.setHint("Calibration reference point ID (optional)");
+    CheckBox consent = new CheckBox(this);
+    consent.setText("I consent to sending live Wi-Fi RSSI scans for this session. No location history is stored.");
     TextView status = new TextView(this);
     status.setText("Enter HTTPS API URL and pairing token.");
 
@@ -39,6 +42,10 @@ public class MainActivity extends Activity {
     start.setOnClickListener(v -> {
       String endpoint = baseUrl.getText().toString().trim();
       String token = pairingToken.getText().toString().trim();
+      if (!consent.isChecked()) {
+        status.setText("Consent is required before Wi-Fi scans are sent.");
+        return;
+      }
       Uri uri = Uri.parse(endpoint);
       if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null) {
         status.setText("Enter a reachable HTTPS backend URL.");
@@ -67,6 +74,7 @@ public class MainActivity extends Activity {
     layout.addView(baseUrl);
     layout.addView(pairingToken);
     layout.addView(referencePointId);
+    layout.addView(consent);
     layout.addView(start);
     layout.addView(stop);
     layout.addView(status);

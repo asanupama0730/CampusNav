@@ -5,12 +5,25 @@ import { findRoute } from "../services/routing.js";
 import { locate } from "../services/locate.js";
 import { badRequest, isId, wrap } from "../middleware/http.js";
 import { validateGpsReading, GpsFilter, distanceBetweenGps } from "../services/gps.js";
-import { validateWifiScan, matchWifiFingerprint } from "../services/wifi.js";
+import { validateWifiScan, matchWifiFingerprint, smoothWifiPosition } from "../services/wifi.js";
 import { generateQr, campusAppUrl } from "../services/qr.js";
 import { parseCsv } from "../utils/csv.js";
 import crypto from "node:crypto";
 
 export const api = Router();
+
+const requireAdmin = (req, res, next) => {
+  const configured = process.env.ADMIN_API_TOKEN;
+  if (!configured) return res.status(503).json({ error: "admin-api-token-not-configured" });
+  const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  const tokenBytes = Buffer.from(token);
+  const configuredBytes = Buffer.from(configured);
+  if (!token || tokenBytes.length !== configuredBytes.length ||
+      !crypto.timingSafeEqual(tokenBytes, configuredBytes)) {
+    return res.status(401).json({ error: "unauthorized" });
+  }
+  next();
+};
 
 api.get("/health", wrap(async (_req, res) => { await pool.query("SELECT 1"); res.json({ ok: true, database: "connected" }); }));
 api.get("/floors", wrap(async (req, res) => res.json(await getFloors(req.query.buildingId))));
@@ -42,6 +55,31 @@ api.post("/locate", wrap(async (req, res) => {
 }));
 
 api.get("/buildings", wrap(async (_req, res) => res.json(await getBuildings())));
+api.put("/buildings/:id/boundary", requireAdmin, wrap(async (req, res) => {
+  if (!isId(req.params.id)) return badRequest(res, "building id must be valid");
+  const boundary = req.body?.boundary;
+  if (!Array.isArray(boundary) || boundary.length < 3 || boundary.length > 200 ||
+      boundary.some((point) => !Array.isArray(point) || point.length !== 2 ||
+        !Number.isFinite(point[0]) || point[0] < -90 || point[0] > 90 ||
+        !Number.isFinite(point[1]) || point[1] < -180 || point[1] > 180)) {
+    return badRequest(res, "boundary must contain 3 to 200 [latitude, longitude] points");
+  }
+  const area = boundary.reduce((sum, point, index) => {
+    const next = boundary[(index + 1) % boundary.length];
+    return sum + point[1] * next[0] - next[1] * point[0];
+  }, 0);
+  if (new Set(boundary.map((point) => `${point[0]},${point[1]}`)).size < 3 || Math.abs(area) < 1e-10) {
+    return badRequest(res, "boundary must enclose a non-zero geographic area");
+  }
+  const [[building]] = await pool.query("SELECT id FROM buildings WHERE id=?", [req.params.id]);
+  if (!building) return res.status(404).json({ error: "building-not-found" });
+  await pool.query(
+    `INSERT INTO building_geofences (building_id, boundary) VALUES (?, ?)
+     ON DUPLICATE KEY UPDATE boundary=VALUES(boundary)`,
+    [req.params.id, JSON.stringify(boundary)],
+  );
+  res.json({ buildingId: req.params.id, boundary });
+}));
 api.get("/buildings/:id/floors", wrap(async (req, res) => {
   if (!isId(req.params.id)) return badRequest(res, "building id must be valid");
   res.json(await getBuildingFloors(req.params.id));
@@ -109,19 +147,6 @@ api.post("/gps/update", wrap(async (req, res) => {
     alignment: "pending-survey",
   });
 }));
-
-const requireAdmin = (req, res, next) => {
-  const configured = process.env.ADMIN_API_TOKEN;
-  if (!configured) return res.status(503).json({ error: "admin-api-token-not-configured" });
-  const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-  const tokenBytes = Buffer.from(token);
-  const configuredBytes = Buffer.from(configured);
-  if (!token || tokenBytes.length !== configuredBytes.length ||
-      !crypto.timingSafeEqual(tokenBytes, configuredBytes)) {
-    return res.status(401).json({ error: "unauthorized" });
-  }
-  next();
-};
 
 function parseGpsRecord(record) {
   const timestamp = record?.timestamp ? new Date(record.timestamp) : new Date();
@@ -341,11 +366,15 @@ api.post("/wifi/position", wrap(async (req, res) => {
   }
   const hash = crypto.createHash("sha256").update(pairingToken).digest("hex");
   const [[session]] = await pool.query(
-    "SELECT id FROM positioning_sessions WHERE pairing_token_hash=? AND mode <> 'CALIBRATION' AND expires_at > NOW()",
+    "SELECT id, last_position AS lastPosition FROM positioning_sessions WHERE pairing_token_hash=? AND mode <> 'CALIBRATION' AND expires_at > NOW()",
     [hash],
   );
   if (!session) return res.status(401).json({ error: "invalid-or-expired-pairing-token" });
-  const position = await matchWifiFingerprint(measurements);
+  const validation = validateWifiScan(measurements, { requireTimestamp: true });
+  if (!validation.valid) return badRequest(res, validation.reason);
+  const matched = await matchWifiFingerprint(measurements);
+  if (typeof session.lastPosition === "string") session.lastPosition = JSON.parse(session.lastPosition);
+  const position = smoothWifiPosition(matched, session.lastPosition);
   await pool.query(
     "UPDATE positioning_sessions SET mode=?, last_position=?, last_seen_at=NOW() WHERE id=?",
     [position.status === "resolved" ? "INDOOR_WIFI" : "UNKNOWN", JSON.stringify(position), session.id],
@@ -403,8 +432,6 @@ api.post("/wifi/calibration/submit", wrap(async (req, res) => {
   if (typeof pairingToken !== "string" || pairingToken.length < 24) {
     return res.status(401).json({ error: "pairing-token-required" });
   }
-  const validation = validateWifiScan(measurements);
-  if (!validation.valid) return badRequest(res, validation.reason);
   const hash = crypto.createHash("sha256").update(pairingToken).digest("hex");
   const [[session]] = await pool.query(
     `SELECT id, reference_point_id AS referencePointId
@@ -413,6 +440,8 @@ api.post("/wifi/calibration/submit", wrap(async (req, res) => {
     [hash],
   );
   if (!session) return res.status(401).json({ error: "invalid-or-expired-calibration-token" });
+  const validation = validateWifiScan(measurements, { requireTimestamp: true });
+  if (!validation.valid) return badRequest(res, validation.reason);
   for (const m of measurements) {
     await pool.query(
       `INSERT INTO wifi_access_points (bssid,ssid,building_id,floor_id,enabled,verification_status)

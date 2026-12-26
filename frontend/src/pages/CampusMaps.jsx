@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import AppHeader from "../components/AppHeader";
 import FloorMap from "../components/FloorMap";
 import Icon from "../components/Icon";
 import OutdoorMap from "../components/OutdoorMap";
+import { getDefaultFloorForBuilding } from "../utils/buildingMapSelection";
 
 const buildingTabId = (name) => `map-building-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 const BUILDING_NAMES = {
@@ -12,7 +13,7 @@ const BUILDING_NAMES = {
   MECH: "Civil & Mechanical",
 };
 
-export default function CampusMaps({ floors, outdoor, livePosition, onBack }) {
+export default function CampusMaps({ floors, outdoor, livePosition, liveLocation, wifiStatus, onBack }) {
   const groups = useMemo(() => {
     const byBuilding = new Map([["CAMPUS", { id: "CAMPUS", maps: [] }]]);
     floors.forEach((floor) => {
@@ -27,12 +28,36 @@ export default function CampusMaps({ floors, outdoor, livePosition, onBack }) {
   const [buildingId, setBuildingId] = useState("CAMPUS");
   const [floorId, setFloorId] = useState(null);
   const group = groups.find((item) => item.id === buildingId) ?? groups[0];
-  const floor = group?.maps.find((item) => item.id === floorId) ?? group?.maps[0];
+  const floor = group?.maps.find((item) => item.id === floorId) ??
+    (group?.id === "CAMPUS" ? null : getDefaultFloorForBuilding(group?.maps ?? [], group?.id));
   const subtitle = floor && `${floor.buildingName || BUILDING_NAMES[floor.buildingId] || floor.buildingId} · ${floor.dept}`;
+
+  useEffect(() => {
+    if (liveLocation?.source === "wifi" && wifiStatus === "active") {
+      const nextGroup = groups.find((item) => item.id === liveLocation.buildingId);
+      if (nextGroup) {
+        setBuildingId(nextGroup.id);
+        setFloorId(liveLocation.floorId);
+      }
+    } else if (liveLocation?.source === "gps") {
+      const nextGroup = groups.find((item) => item.id === liveLocation.buildingId);
+      if (nextGroup) {
+        setBuildingId(nextGroup.id);
+        setFloorId(
+          nextGroup.maps.some((item) => item.id === liveLocation.floorId)
+            ? liveLocation.floorId
+            : getDefaultFloorForBuilding(nextGroup.maps, nextGroup.id)?.id ?? null,
+        );
+      } else {
+        setBuildingId("CAMPUS");
+        setFloorId(null);
+      }
+    }
+  }, [groups, liveLocation, wifiStatus]);
 
   const selectBuilding = (item) => {
     setBuildingId(item.id);
-    setFloorId(item.maps[0]?.id ?? null);
+    setFloorId(getDefaultFloorForBuilding(item.maps, item.id)?.id ?? null);
   };
 
   return (
@@ -89,7 +114,8 @@ export default function CampusMaps({ floors, outdoor, livePosition, onBack }) {
               </div>
             </div>
             <div className="maps-canvas">
-              <FloorMap key={floor.id} floor={floor} segment={null} startNode={null} youNode={null} destNode={null} />
+              <FloorMap key={floor.id} floor={floor} segment={null} startNode={null} youNode={null} destNode={null}
+                livePosition={wifiStatus === "active" && liveLocation?.floorId === floor.id ? liveLocation.indoorPosition : null} />
             </div>
             <small className="maps-hint">Pan and zoom to inspect this plan. Select a destination on Home to get directions.</small>
           </section>

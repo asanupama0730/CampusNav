@@ -57,7 +57,7 @@ GPS updates are not a route origin until the fix is aligned to a surveyed campus
 ```
 
 The fingerprint matching response is explicitly one of `uncalibrated`, `unknown`, `low-confidence`, or `resolved`.
-An active temporary token from `POST /api/positioning/pair` is required. `/api/positioning/sessions/:id/position` requires the same token in an `Authorization: Bearer` header (not in the URL).
+An active temporary token from `POST /api/positioning/pair` is required. Live readings must include a scan timestamp no more than 45 seconds old (or 5 seconds in the future). `/api/positioning/sessions/:id/position` requires the same token in an `Authorization: Bearer` header (not in the URL).
 
 `POST /api/positioning/pair` (admin bearer token) returns a temporary session ID and 24-hour pairing token for the Android scanner and browser. Keep both private.
 

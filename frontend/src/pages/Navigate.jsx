@@ -110,7 +110,8 @@ export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, fr
           transition={exit ? `${exit.type === "lift" ? "Lift" : exit.name} ${exit.dir === "up" ? "▲" : "▼"} ${floors.find((f) => f.id === exit.toFloorId).name.replace(" floor", "")}` : null}
           arrival={prevFloor ? `Arrive from ${prevFloor}` : null}
           startNode={startNode.floorId === floorId ? startNode : null} youNode={youNode}
-          destNode={destNode.floorId === floorId ? destNode : null} />
+          destNode={destNode.floorId === floorId ? destNode : null}
+          livePosition={from.source === "wifi" && from.floorId === floorId ? from.indoorPosition : null} />
           : <OutdoorMap map={outdoor} routeNodeIds={segment?.nodeIds ?? []}
               currentNodeId={youNode?.id || (floorId === null ? startNode?.id : null)}
               livePosition={from.current && from.source === "gps" ? from.gps?.rawPosition : null}

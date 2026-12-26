@@ -6,8 +6,10 @@ import { dbConfig } from "../src/config/db.js";
 import { BUILDING_FLOORS, MECHANICAL_FLOORS, OUTDOOR_FACILITIES, OUTDOOR_EDGES } from "../../database/tools/source/data/extended-campus.js";
 
 const dbName = dbConfig.database;
-const sqlFile = new URL("../../database/migrations/001_extension.sql", import.meta.url);
-const sql = readFileSync(sqlFile, "utf8").replace(/USE campusnav;/g, `USE \`${dbName}\`;`);
+const migrationSql = ["001_extension.sql", "002_building_geofences.sql"].map((file) =>
+  readFileSync(new URL(`../../database/migrations/${file}`, import.meta.url), "utf8")
+    .replace(/USE campusnav;/g, `USE \`${dbName}\`;`),
+);
 
 const conn = await mysql.createConnection({ ...dbConfig, database: undefined, multipleStatements: true });
 let transactionStarted = false;
@@ -22,7 +24,7 @@ async function hasColumn(table, column) {
 }
 
 try {
-  await conn.query(sql);
+  for (const sql of migrationSql) await conn.query(sql);
 
   if (!(await hasColumn("floors", "building_id"))) {
     await conn.query("ALTER TABLE floors ADD COLUMN building_id VARCHAR(16) NULL AFTER id");
