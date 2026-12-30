@@ -7,7 +7,7 @@ export default function Workspace({ loc, children, map, menu, title, subtitle, o
   const [full, setFull] = useState(false),
     [open, setOpen] = useState(false),
     [more, setMore] = useState(false);
-  const [hidden, setHidden] = useState("");
+  const {hiddenWarning:hidden,dismissWarning:setHidden}=loc;
   const warning = loc.outside ? "Location detected. You are outside the campus navigation area." : loc.gpsMessage;
   const status =
     loc.wifiStatus === "active"

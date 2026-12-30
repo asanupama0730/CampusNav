@@ -20,6 +20,7 @@ const REASON = {
 
 export function useCurrentLocation(qrStart, buildings = [], floors = []) {
   const [state, setState] = useState({ status: "idle", loc: null, message: "" });
+  const [hiddenWarning,dismissWarning]=useState("");
   const [far,setFar]=useState(0);
   const [fix,setFix] = useState(null);
   const [gpsMessage,setGpsMessage] = useState("");
@@ -89,6 +90,7 @@ export function useCurrentLocation(qrStart, buildings = [], floors = []) {
     }
     setState((s) => ({ ...s, status: "locating" }));
     if (watchId.current != null) navigator.geolocation.clearWatch(watchId.current);
+    dismissWarning("");
     setGpsMessage("");
     setTracking(true);
     const token=++generation.current;
@@ -320,5 +322,5 @@ export function useCurrentLocation(qrStart, buildings = [], floors = []) {
     },Math.max(0,fix.timestamp+15001-Date.now()));
     return ()=>clearTimeout(timer);
   },[fix]);
-  return { ...state, outside:far>=2, fix, gpsMessage, useGps, detect, stop, tracking, wifiStatus, fromQr, connectWifi, sessionId: sessionId.current };
+  return { ...state, hiddenWarning,dismissWarning, outside:far>=2, fix, gpsMessage, useGps, detect, stop, tracking, wifiStatus, fromQr, connectWifi, sessionId: sessionId.current };
 }

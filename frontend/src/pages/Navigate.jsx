@@ -283,7 +283,7 @@ export default function Navigate({
                         : "Checkpoint guidance"}
           </strong>
           {state.mode === "LOCATION_UNCERTAIN" && sim == null && (
-            <small>{loc.gpsMessage || "Location uncertain"}</small>
+            loc.fix && <small>Location uncertain</small>
           )}
           {sim == null && loc.fix && !state.building && (!geographic || floor) && (
             <small>GPS +/-{Math.round(loc.fix.accuracy)} m</small>
