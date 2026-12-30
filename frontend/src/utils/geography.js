@@ -1,3 +1,6 @@
+import footprints from "../data/footprints.json" with { type: "json" };
+const { other, ...named } = footprints;
+export const obstacles = [...Object.values(named), ...other];
 import approachRoad from "../data/approach-road.json" with {type:"json"};
 import osm from "../data/osm.json" with { type: "json" };
 import survey from "../data/survey.json" with { type: "json" };
@@ -78,15 +81,46 @@ export function match(p, paths = roads, polygons = []) {
     }
   return best;
 }
+function clearSegments(paths) {
+  return paths.flatMap(path => path.slice(1).flatMap((b, i) =>
+    obstacles.some(poly => crosses(path[i], b, poly)) ? [] : [[path[i], b]]
+  ));
+}
+export const mappedSegments = clearSegments(roads);
+const serviceSegments = clearSegments(roads.slice(0, 3));
+
+// A provisional stop is a point ON a service road. The gap to the
+// machine-detected outline is never drawn or used as a walking connection.
+export const gateJunctions = { O_GATE1: roads[2][0], O_GATE2: roads[1][0] };
+function roadStop(id) {
+  if (gateJunctions[id]) return coordinate(gateJunctions[id]);
+  const shape = named[id];
+  if (!shape) return;
+  let best;
+  for (const corner of shape) {
+    const hit = match(coordinate(corner), serviceSegments);
+    if (!hit || hit.distance > 25 || hit.distance >= (best?.distance ?? Infinity)) continue;
+    const stop = [hit.point.lat, hit.point.lng];
+    if (obstacles.some(poly => poly !== shape && crosses(corner, stop, poly))) continue;
+    best = hit;
+  }
+  return best?.point;
+}
 export function targetFor(to, floors) {
   const building = floors.find((f) => f.id === to.floorId)?.buildingId;
   const id = doors[building]?.[0] || to.nodeId;
-  const coords = survey.entrances[building] || survey.nodes[id] || landmarks[id];
-  return coords && { id, point: coordinate(coords), building };
+  const coords = survey.entrances[building] || survey.nodes[id];
+  if (coords) return { id, point: coordinate(coords), building };
+  const point = id === "O_ADMIN" ? coordinate(landmarks[id]) : roadStop(id);
+  return point && { id, point, building, estimated: true };
 }
 // Split the two matched edges at their projected points. Never draw a shortcut to a building centroid.
 export function approach(p, target, polygons = [], paths = roads) {
   if (!target || !valid(target.point) || !fresh(p) || p.accuracy > 12 || !covered(p)) return null;
+  if (paths === roads) {
+    paths = mappedSegments;
+    polygons = [...polygons, ...obstacles];
+  }
   const start = match(p, paths, polygons),
     end = match(target.point, paths);
   if (!start || !end || start.distance > Math.min(10, p.accuracy + 3) || end.distance > 25) return null;

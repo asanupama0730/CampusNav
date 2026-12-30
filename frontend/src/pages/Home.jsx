@@ -69,7 +69,13 @@ export default function Home({
         indoor ? (
           <FloorMap floor={indoor} livePosition={detected.source === "wifi" ? detected.indoorPosition : null} />
         ) : (
-          <GeoMap buildings={buildings} fix={loc.fix} message={loc.gpsMessage} />
+          <GeoMap onDestination={(id) => {
+            const place = items.find(p => p.nodeId === id);
+            if (place) {
+              setTo(place);
+              close();
+            } else setPicker({ group: "CAMPUS" });
+          }} buildings={buildings} fix={loc.fix} message={loc.gpsMessage} />
         )
       }
     >

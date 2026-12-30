@@ -52,3 +52,21 @@ For Phase 2, keep exports of `wifi_access_points`, `wifi_reference_points` and `
 Run `npm test --prefix frontend`, `npm run build --prefix frontend`, then `npm run test:browser --prefix frontend`. Playwright needs installed Chromium or set `$env:BROWSER_CHANNEL='msedge'` in PowerShell for installed Edge. The browser harness serves the production build on loopback, blocks remote tiles and fonts, and supplies controlled fixes and a test-only building in intercepted JSON. No fixtures ship in the site. Use an isolated populated test database for `npm test --prefix backend`.
 
 Field checks still needed include smartphone permission, marker accuracy while walking, both gate identities, road safety and accessibility, all entrance links and polygons, nearby-building false positives, indoor signal loss, repeated entry/exit with the same destination, stairs, Civil access points and the printed QR.
+
+## Campus landmark overlay
+
+The 22 exported outdoor nodes are schematic. The 13 non-junction entries are selectable on the directions map. During guidance, tapping a pin only shows information so the current journey is preserved. The approximation sign applies to geographic labels and dashed outlines. The ATM is informational, from [OSM node 8187931826](https://www.openstreetmap.org/node/8187931826).
+
+The 18 outlines in frontend/src/data/footprints.json are a local subset of [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), India quadkey 123303210, 2026-02-03 release. Coordinates were reordered to latitude and longitude and rounded to seven decimals for storage. The [CDLA Permissive 2.0 license](../frontend/public/microsoft-footprints-license.txt) is included. These machine detections have no building names. Seven outlines are left unnamed.
+
+The supplied illustration and database layout put the gates below the academic block, while OSM places the road connections to the north. We used relative relationships around the academic block, without projecting pixels onto latitude and longitude.
+
+| Label | Evidence and required checks |
+| --- | --- |
+| Admin, Library/MDAA, Hostel | Team area anchors near the distinctive central block, broad southwest building and western residential cluster. Confirm individual outlines and hostel identity. |
+| ECE, Civil and Mechanical, Niramaya | Estimated sequence along the east side from the gate inward. Verify order and shared wings. |
+| Canteen, Workshop | Estimated from the separate building across the west branch and long building beyond Admin. Verify occupancy. |
+| Temple, two-wheeler parking, Power House | Low confidence matches based on proximity to the gate fork, eastern access and workshop respectively. Check exact structures and inventory additional parking. |
+| Gate 1, Gate 2 | Actual OSM junctions. Eastern and western numbering inferred from the schematic. Verify numbers, gate setbacks and pedestrian restrictions. |
+
+The geographic graph excludes the eastern junction segment conflicting with a roof. Stops for estimated buildings use the closest eligible service-road projection of a footprint vertex within 25 m. Admin retains its team reference and gates use road junctions. No final link to an assumed door is drawn. Check sidewalk continuity, public-road walking access, crossings, stairs, fences, locked gates and ramps before relying on these approaches. Collect door fixes and surveyed boundaries separately. Neither the estimates nor these outlines populate switching data.

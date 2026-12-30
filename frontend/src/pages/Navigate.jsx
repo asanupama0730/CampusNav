@@ -357,7 +357,7 @@ export default function Navigate({
                   (leg.pending ? "Checking deviation. " : leg.rerouted ? "Route updated. " : "") +
                   "Estimated road approach: " +
                   Math.round(leg.distance) +
-                  " m left."
+                  " m left. Check access on site."
                 : "Estimated plan route. Geographic connection unavailable."
         }
         onAccessible={onAccessible}

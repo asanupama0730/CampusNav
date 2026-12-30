@@ -90,6 +90,10 @@ try {
       ).toBeTruthy();
     };
     await checkMap();
+    await expect(page.locator(".campus-pin span:visible")).toHaveCount(14);
+    await page.locator('.campus-pin[title^="ECE"] span').click();
+    await expect(page.getByLabel("Choose destination")).toContainText("ECE and Communication");
+
     if (viewport.width <= 768) {
       const height = (await page.locator(".stage").boundingBox()).height;
       await page.getByLabel("Expand panel").click();

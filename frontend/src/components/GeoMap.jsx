@@ -1,18 +1,22 @@
+import { addCampusMarkers } from "./campusMarkers";
+const fitCampus = map => map.fitBounds(campus, { paddingTopLeft:[10,68], paddingBottomRight:[10,52], animate:false });
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { covered, campus, roads, landmarks, describe, sitesFor } from "../utils/geography";
+import { covered, campus, mappedSegments, landmarks, describe, sitesFor } from "../utils/geography";
 import survey from "../data/survey.json";
 
-export default function GeoMap({ fix, leg, buildings = [], message }) {
+export default function GeoMap({ fix, leg, buildings = [], message, onDestination }) {
+  const select = useRef();
+  select.current = onDestination;
   const container = useRef(),
     layers = useRef();
   const [remote,setRemote]=useState(false);
   const [follow, setFollow] = useState(true);
   const [offline, setOffline] = useState(false);
   useEffect(() => {
-    const map = L.map(container.current, { attributionControl: false, zoomSnap:0.25, zoomAnimation:false,fadeAnimation:false }).setView(landmarks.O_ADMIN, 17);
-    L.control.attribution({ prefix: false }).addTo(map);
+    const map = L.map(container.current, { attributionControl: false, zoomSnap:0, zoomAnimation:false,fadeAnimation:false }).setView(landmarks.O_ADMIN, 17);
+    L.control.attribution({ prefix: false }).addTo(map).addAttribution('≈ Estimated · <a href="/microsoft-footprints-license.txt" target="_blank">Microsoft footprints</a>');
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
       maxZoom: 19,
@@ -21,15 +25,9 @@ export default function GeoMap({ fix, leg, buildings = [], message }) {
       .on("tileload", () => setOffline(false))
       .addTo(map);
     L.polygon(campus, { color: "#761536", weight: 2, fillOpacity: 0.04, dashArray: "5 6" }).addTo(map);
-    roads.forEach((path) => L.polyline(path, { color: "#896e54", weight: 3, dashArray: "4 5" }).addTo(map));
-    for (const [id, point] of Object.entries({ ...landmarks, ...survey.nodes })) {
-      const title = { O_ADMIN: "Admin Block", O_LIBRARY: "Library / MDAA", O_HOSTEL: "Hostel" }[id] || id;
-      L.circleMarker(point, { radius: 5, color: "#761536" }).bindTooltip(title, { permanent:true,direction:id==="O_HOSTEL"?"left":id==="O_LIBRARY"?"right":"top" }).addTo(map);
-    }
-    for(const access of [roads[1][0], roads[2][0]]) {
-      L.circleMarker(access,{color:"#296c56",fillOpacity:1,radius:5}).bindTooltip("Campus road junction").addTo(map);
-    }
-    map.fitBounds(campus,{padding:[30,35],animate:false});
+    mappedSegments.forEach((path) => L.polyline(path, { color: "#896e54", weight: 3, dashArray: "4 5" }).addTo(map));
+    fitCampus(map);
+    addCampusMarkers(map, select);
     const dynamic = L.layerGroup().addTo(map);
     const buildingsLayer = L.layerGroup().addTo(map);
     const dot = L.marker([0, 0], {
@@ -39,7 +37,7 @@ export default function GeoMap({ fix, leg, buildings = [], message }) {
     const ring = L.circle([0, 0], { color: "#176fee", weight: 1, fillOpacity: 0.13 });
     layers.current = { map, dynamic, dot, ring, buildingsLayer };
     map.on("dragstart", () => setFollow(false));
-    const observer = new ResizeObserver(() => {map.invalidateSize();if(!map.hasLayer(dot))map.fitBounds(campus,{padding:[24,35],animate:false})});
+    const observer = new ResizeObserver(() => {map.invalidateSize();if(!map.hasLayer(dot))fitCampus(map)});
     observer.observe(container.current);
     return () => {
       observer.disconnect();
@@ -69,7 +67,7 @@ export default function GeoMap({ fix, leg, buildings = [], message }) {
     if (!fix || (!covered(fix) && !remote)) {
       dot.remove();
       ring.remove();
-      if(fix && follow)map.fitBounds(campus,{padding:[30,35],animate:false});
+      if(fix && follow)fitCampus(map);
       return;
     }
     const point = [fix.lat, fix.lng];
@@ -105,7 +103,7 @@ export default function GeoMap({ fix, leg, buildings = [], message }) {
         <button
           onClick={() => {
             setFollow(false);
-            setRemote(false);layers.current.map.fitBounds(campus,{padding:[30,35],animate:false});
+            setRemote(false);fitCampus(layers.current.map);
           }}
         >
           SMVITM

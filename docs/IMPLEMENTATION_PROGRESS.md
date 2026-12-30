@@ -62,3 +62,7 @@ The OSM approach road uses consecutive vertices 82 through 99 of way 160729901. 
 Verification included 29 isolated backend tests, 20 frontend tests and a production build. Browser checks cover 14 routes per viewport, 360/390/768/1366/1920 widths, one map, full screen and panel sizing, permission retry, live marker input, controlled entry and exit, QR fallback, accessible routing, search, map browsing and destination retention. Screenshots were reviewed. Sampled corridor checks cover the five newly traced floors. These tests do not establish physical door locations, sidewalk access, gate identities, indoor positioning or on-site GPS accuracy.
 
 The local project database account was inaccessible. No credentials, live sessions, test positioning overrides or screenshots belong in the deployed bundle. Still needed from campus: verified gates, road access and building polygons, doorway measurements, Wi-Fi calibration and phone walkthroughs in both directions.
+
+## Campus landmark overlay
+
+All 13 outdoor destinations now have selectable geographic markers and estimated road approaches. See [source evidence and field checks](PHASE1_NAVIGATION.md#campus-landmark-overlay). No new automatic switching sites were enabled.

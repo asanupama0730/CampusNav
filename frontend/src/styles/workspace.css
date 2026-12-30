@@ -590,3 +590,36 @@
 }
 
 .maps-card .map__chip, .maps-card .map__legend { display: none; }
+
+.campus-pin {
+  background: #761536;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #39101d55;
+}
+.campus-pin i, .campus-pin span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.campus-pin i {
+  transform-origin: left;
+  height: 1px;
+  background: #761536aa;
+  pointer-events: none;
+}
+.campus-pin span {
+  background: white;
+  color: #671431;
+  font-weight: 650;
+  white-space: nowrap;
+  line-height: 1.25;
+  padding: 4px 6px;
+  border-radius: 7px;
+  box-shadow: 0 1px 5px #44223338;
+}
+.campus-pin:is(:focus,:hover) span {
+  background: #761536;
+  color: white;
+}
+.geo-view .leaflet-control-attribution { font-size: 10px; }
