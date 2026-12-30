@@ -1,3 +1,5 @@
+import Tools from "./pages/Tools";
+import {vectorFloor} from "./utils/vectorPlans";
 import { approach, targetFor, sitesFor } from './utils/geography';
 import { useEffect, useState } from "react";
 import Home from "./pages/Home";
@@ -29,12 +31,12 @@ export default function App() {
   const loc = useCurrentLocation(qrStart, buildings, floors ?? []);
 
   const say = (m) => { setToast(m); setTimeout(() => setToast(""), 3200); };
-  const load = () => { setLoadError(false); Promise.all([getFloors(), listPlaces(), getOutdoorMap(), getBuildings()]).then(([f, p, o, b]) => { setFloors(f); setPlaces(p); setOutdoor(o); setBuildings(b); }).catch(() => setLoadError(true)); };
+  const load = () => { setLoadError(false); Promise.all([getFloors(), listPlaces(), getOutdoorMap(), getBuildings()]).then(([f, p, o, b]) => { setFloors(f.map(vectorFloor)); setPlaces(p); setOutdoor(o); setBuildings(b); }).catch(() => setLoadError(true)); };
   useEffect(load, []);
 
   const current = loc.loc && {
     type: "current", current: ["gps", "wifi"].includes(loc.loc.source), roomId: null, nodeId: loc.loc.nodeId, floorId: loc.loc.floorId,
-    buildingId: loc.loc.buildingId, title: "Your location", subtitle: `${loc.loc.title} · ${loc.loc.subtitle}`, source: loc.loc.source,
+    buildingId: loc.loc.buildingId, title: loc.loc.source==="qr"?loc.loc.title:"Your location", subtitle: `${loc.loc.title} · ${loc.loc.subtitle}`, source: loc.loc.source,
     gps: loc.loc.gps,
     indoorPosition: loc.loc.indoorPosition,
     confidence: loc.loc.confidence,
@@ -47,7 +49,7 @@ export default function App() {
 
   const go = (dest = to) => {
     if (!dest) return say("Choose a destination.");
-    if (!from?.nodeId || from.source==="gps") {
+    if (!from?.nodeId || (from.source==="gps" && !from.floorId)) {
       const target=targetFor(dest,floors);
       const leg=!accessible && approach(loc.fix,target,sitesFor(buildings).map(s=>s.polygon).filter(Boolean));
       if(!leg) {
@@ -73,8 +75,9 @@ export default function App() {
         livePosition={loc.fix} buildings={buildings}
         liveLocation={loc.loc} wifiStatus={loc.wifiStatus}
         onBack={() => setView("home")} />}
+      {view==="tools" && <Tools loc={loc} floors={floors} outdoor={outdoor} demoMode={DEMO_MODE} onBack={()=>setView("home")}/>}
       {view === "home" && (
-        <Home buildings={buildings} demoMode={DEMO_MODE} floors={floors ?? []} places={places} outdoor={outdoor} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
+        <Home onTools={()=>setView("tools")} buildings={buildings} demoMode={DEMO_MODE} floors={floors ?? []} places={places} outdoor={outdoor} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
           current={{ text: loc.status === "found" ? `${loc.loc.title} · ${loc.loc.subtitle}` : loc.status === "locating" ? "Detecting…" : loc.message || "Tap to detect", onUse: useCurrent }}
           accessible={accessible} setAccessible={setAccessible} onScan={() => setScan(true)}
           onQuick={quick} onPickPerson={go} onDirections={() => go()} onSwap={swap} onFaculty={() => setView("faculty")}

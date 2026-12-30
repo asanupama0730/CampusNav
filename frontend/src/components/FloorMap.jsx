@@ -1,3 +1,4 @@
+import {vectorTrace} from "../utils/vectorPlans";
 import {traceCorridors} from "../utils/corridors";
 import { useEffect, useRef, useState } from "react";
 import Icon, { Glyph } from "./Icon";
@@ -39,6 +40,7 @@ function ShapeLabel({ s, u }) {
     return (<g><Marker x={s.lx} y={showLabel ? s.ly - u * 0.9 : s.ly} m={m} type={s.type} />
       {showLabel && <text className="lbl lbl--room" x={s.lx} y={s.ly + m + u * 0.4} fontSize={u} textAnchor="middle" dominantBaseline="central">{s.label}</text>}</g>);
   }
+  if(s.pts && ["hall","corridor"].includes(s.type)) return null;
   const area = s.type === "corridor" || s.type === "hall" || s.type === "balcony";
   const fs = area ? u * 0.85 : u;
   const rot = s.w != null && s.h > 2 * s.w;
@@ -52,15 +54,6 @@ function ShapeLabel({ s, u }) {
   );
 }
 
-function Pill({ x, y, u, text, tone }) {
-  const w = text.length * u * 0.58 + u * 2.2;
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect x={-w / 2} y={-u * 0.95} width={w} height={u * 1.9} rx={u * 0.95} className={`pill pill--${tone}`} />
-      <text className="pill__text" fontSize={u * 0.95} textAnchor="middle" dominantBaseline="central">{text}</text>
-    </g>
-  );
-}
 
 /** Interactive SVG floor viewer: drag to pan, pinch / wheel / buttons to zoom. Auto-fits the route. */
 export default function FloorMap({ floor, segment, startNode, youNode, destNode, transition, arrival, destRoomId, livePosition }) {
@@ -69,7 +62,8 @@ export default function FloorMap({ floor, segment, startNode, youNode, destNode,
   const svgRef = useRef(null);
   const ptrs = useRef(new Map());
   const byId = Object.fromEntries(floor.nodes.map((n) => [n.id, n]));
-  const pts = traceCorridors(segment?.nodeIds.map((id) => byId[id]).filter(Boolean) ?? []);
+  const nodes=segment?.nodeIds.map(id=>byId[id]).filter(Boolean)??[];
+  const pts=floor.vector?vectorTrace(floor,nodes):traceCorridors(nodes);
   const last = pts[pts.length - 1], first = pts[0];
 
   const fit = () => {
@@ -77,7 +71,7 @@ export default function FloorMap({ floor, segment, startNode, youNode, destNode,
     if (!all.length) return { k: 1, x: 0, y: 0 };
     const xs = all.map((p) => p.x), ys = all.map((p) => p.y);
     const bw = Math.max(...xs) - Math.min(...xs) + 14 * u, bh = Math.max(...ys) - Math.min(...ys) + 14 * u;
-    const k = Math.min(2.4, Math.max(1, Math.min(W / bw, H / bh)));
+    const k = Math.min(pts.length===1?1.25:2.1, Math.max(1, Math.min(W / bw, H / bh)));
     const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
     return { k, x: W / 2 - k * cx, y: H / 2 - k * cy };
   };
@@ -106,13 +100,12 @@ export default function FloorMap({ floor, segment, startNode, youNode, destNode,
   const buildingName = floor.buildingName || floor.dept || floor.buildingId;
   const subtitle = floor.dept && floor.dept !== buildingName ? `${buildingName} · ${floor.dept}` : buildingName;
   return (
-    <div className={`map${floor.mapImage ? " map--raster" : ""}`}>
+    <div className={`map${floor.vector ? " map--vector" : ""}`}>
       <div className="map__chip"><b>{floor.name}</b><span>{subtitle}</span></div>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="map__svg" role="img" aria-label={`${floor.name} map`}
         onPointerDown={down} onPointerUp={up} onPointerCancel={up} onPointerMove={move} onWheel={(e) => zoom(e.deltaY < 0 ? 1.12 : 0.89)}>
         <g transform={`translate(${v.x} ${v.y}) scale(${v.k})`}>
-          {floor.mapImage && <image href={floor.mapImage} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />}
-          {!floor.mapImage && floor.shapes.map((s, i) => {
+          {floor.shapes.map((s, i) => {
             const cls = `shape shape--${s.type}${s.roomId && s.roomId === destRoomId ? " is-dest" : ""}`;
             const geo = s.pts ? <polygon className={cls} points={s.pts.map((p) => p.join(",")).join(" ")} />
               : s.d ? <path className={cls} d={s.d} />
@@ -120,6 +113,15 @@ export default function FloorMap({ floor, segment, startNode, youNode, destNode,
             return <g key={i}>{geo}<ShapeLabel s={s} u={u} /></g>;
           })}
 
+          {/* Existing Admin room nodes on a plan wall mark its access point. */}
+          {floor.buildingId==="ADMIN" && floor.shapes.filter(s=>s.roomId && s.w).map(s=>{
+            const n=byId[s.roomId.replace("ADMIN_","")];
+            if(!n)return null;
+            const vertical=(n.x===s.x || n.x===s.x+s.w)&&n.y>s.y&&n.y<s.y+s.h;
+            const horizontal=(n.y===s.y || n.y===s.y+s.h)&&n.x>s.x&&n.x<s.x+s.w;
+            return vertical||horizontal?<line key={s.roomId} x1={n.x-(horizontal?u*.42:0)} x2={n.x+(horizontal?u*.42:0)}
+              y1={n.y-(vertical?u*.42:0)} y2={n.y+(vertical?u*.42:0)} stroke="#fff" strokeWidth={u*.3}/>:null;
+          })}
           {pts.length > 1 && (<>
             <polyline className="route-halo" points={poly} style={{ strokeWidth: u * 0.95 }} />
             <polyline className="route" points={poly} style={{ strokeWidth: u * 0.5, strokeDasharray: `${u * 0.05} ${u * 1.05}` }} />
@@ -142,10 +144,10 @@ export default function FloorMap({ floor, segment, startNode, youNode, destNode,
           )}
           {transition && last && (<g>
             <circle cx={last.x} cy={last.y} r={u * 1.7} className="ring" style={{ strokeWidth: u * 0.3 }} />
-            <Pill x={last.x} y={last.y - u * 3} u={u} text={transition} tone="out" /></g>)}
+            </g>)}
           {arrival && first && (<g>
             <circle cx={first.x} cy={first.y} r={u * 1.7} className="ring" style={{ strokeWidth: u * 0.3 }} />
-            <Pill x={first.x} y={first.y - u * 3} u={u} text={arrival} tone="in" /></g>)}
+            </g>)}
         </g>
       </svg>
 

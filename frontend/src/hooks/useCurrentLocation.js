@@ -2,7 +2,7 @@ import { findBuildingAtPosition } from "../utils/buildingMapSelection";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getWifiSessionPosition, locate, updateGpsPosition } from "../services/api";
 import { isInsideBuildingBoundary } from "../utils/buildingGeofence";
-import { fresh, describe, gpsError, metres, sitesFor } from "../utils/geography";
+import { doors, outsideCount, fresh, describe, gpsError, metres, sitesFor } from "../utils/geography";
 import { transition } from "../utils/transitions";
 
 const REASON = {
@@ -20,6 +20,7 @@ const REASON = {
 
 export function useCurrentLocation(qrStart, buildings = [], floors = []) {
   const [state, setState] = useState({ status: "idle", loc: null, message: "" });
+  const [far,setFar]=useState(0);
   const [fix,setFix] = useState(null);
   const [gpsMessage,setGpsMessage] = useState("");
   const generation=useRef(0);
@@ -61,11 +62,12 @@ export function useCurrentLocation(qrStart, buildings = [], floors = []) {
     const smooth=previous && fresh(previous) && metres(previous,reading)<40;
     const filteredPosition=smooth ? {...reading,lat:(previous.lat+reading.lat)/2,lng:(previous.lng+reading.lng)/2} : reading;
     stableGps.current=filteredPosition;
-    const floor=buildingId && floorsRef.current.find(f=>f.buildingId===buildingId && f.short==="G");
+    const entrance=doors[buildingId]?.[1];
+    const floor=entrance && floorsRef.current.find(f=>f.nodes.some(n=>n.id===entrance));
     const gps={rawPosition:reading,filteredPosition,snappedPosition:null};
     setState(s=>s.loc?.source==="qr" ? s : {status:"found",message:"",loc:{
-      source:"gps",resolved:true,buildingId,floorId:floor?.id || null,nodeId:null,
-      title:"Device location",subtitle:describe(reading),gps
+      source:"gps",resolved:true,buildingId,floorId:floor?.id || null,nodeId:entrance||null,
+      title:buildingId?floor?.buildingName:"Device location",subtitle:buildingId?"Entrance checkpoint":describe(reading),gps
     }});
     try {
       const result=await updateGpsPosition({...reading,sessionId:sessionId.current});
@@ -106,6 +108,7 @@ export function useCurrentLocation(qrStart, buildings = [], floors = []) {
           return;
         }
         latestGps.current = reading;
+        setFar(count=>outsideCount(count,reading));
         setFix(reading);
         setGpsMessage("");
         const sites=sitesFor(buildingsRef.current);
@@ -146,7 +149,7 @@ export function useCurrentLocation(qrStart, buildings = [], floors = []) {
         if(token!==generation.current) return;
         const message=gpsError(err.code);
         setGpsMessage(message);
-        setFix(null);
+        setFix(null);setFar(0);
         latestGps.current=null;
         if(err.code===1) setTracking(false);
         setState(s=>["wifi","qr"].includes(s.loc?.source)?s:{status:err.code===1?"denied":"unknown",loc:null,message});
@@ -158,7 +161,7 @@ export function useCurrentLocation(qrStart, buildings = [], floors = []) {
   const stop = useCallback(() => {
     generation.current++;
     latestGps.current=stableGps.current=null;
-    setFix(null);
+    setFix(null);setFar(0);
     setGpsMessage("Tracking stopped");
     setState(s=>s.loc?.source==="qr"?s:{status:"idle",loc:null,message:"Tracking stopped"});
     if (watchId.current != null) navigator.geolocation.clearWatch(watchId.current);
@@ -209,13 +212,14 @@ export function useCurrentLocation(qrStart, buildings = [], floors = []) {
           updateIndoorStatus("unavailable", "Indoor Wi-Fi readings are unavailable or stale.");
           return;
         }
-        if (lastWifiUpdate.current === updateTime) return;
-        lastWifiUpdate.current = updateTime;
+
         const age = Date.now() - updateTime;
         if (age > 45000 || age < -5000) {
           updateIndoorStatus("unavailable", "Indoor Wi-Fi readings are unavailable or stale.");
           return;
         }
+        if (lastWifiUpdate.current === updateTime) return;
+        lastWifiUpdate.current = updateTime;
         if (position?.status !== "resolved" || !position.indoorPosition ||
             !position.buildingId || !position.floorId || !position.nearestNodeId) {
           candidate.current = { buildingId: null, floorId: null, count: 0 };
@@ -310,11 +314,11 @@ export function useCurrentLocation(qrStart, buildings = [], floors = []) {
   useEffect(()=>{
     if(!fix) return;
     const timer=setTimeout(()=>{
-      setFix(null);
+      setFix(null);setFar(0);
       setGpsMessage("Location stale. Waiting for a fresh fix.");
       setState(s=>s.loc?.source==="gps"?{status:"unknown",loc:null,message:"Waiting for a fresh fix."}:s);
     },Math.max(0,fix.timestamp+15001-Date.now()));
     return ()=>clearTimeout(timer);
   },[fix]);
-  return { ...state, fix, gpsMessage, useGps, detect, stop, tracking, wifiStatus, fromQr, connectWifi, sessionId: sessionId.current };
+  return { ...state, outside:far>=2, fix, gpsMessage, useGps, detect, stop, tracking, wifiStatus, fromQr, connectWifi, sessionId: sessionId.current };
 }

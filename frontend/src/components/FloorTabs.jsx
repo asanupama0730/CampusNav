@@ -16,13 +16,13 @@ export default function FloorTabs({ floors, active, onChange, marked = [] }) {
         <button role="tab" aria-selected={active === null}
           className={`maps-building ${active === null ? "is-active" : ""}`}
           onClick={() => onChange(null)}>
-          Campus map
+          Campus
         </button>
         {buildings.map((floor) => (
           <button key={floor.buildingId} role="tab" aria-selected={floor.buildingId === currentBuildingId}
             className={`maps-building ${floor.buildingId === currentBuildingId ? "is-active" : ""}`}
-            onClick={() => onChange(floors.find((item) => item.buildingId === floor.buildingId).id)}>
-            {buildingName(floor)}
+            onClick={() => onChange(floors.find((item) => item.buildingId === floor.buildingId && item.short==="G")?.id || floor.id)}>
+            {{ADMIN:"Admin",ECE:"ECE",MECH:"Civil / Mech"}[floor.buildingId] || buildingName(floor)}
           </button>
         ))}
       </div>
@@ -32,7 +32,7 @@ export default function FloorTabs({ floors, active, onChange, marked = [] }) {
             <button key={f.id} role="tab" aria-selected={active === f.id} aria-label={f.name}
               className={`tabs__tab ${active === f.id ? "is-active" : ""}`} onClick={() => onChange(f.id)}>
               <b>{f.short}</b>
-              <small>{f.name.split(" ")[0]}</small>
+              <small>{f.name.split(" ").at(-2) || f.name}</small>
               {marked.includes(f.id) && <i className="tabs__dot" aria-label="route on this floor" />}
             </button>
           ))}

@@ -1,3 +1,4 @@
+import approachRoad from "../data/approach-road.json" with {type:"json"};
 import osm from "../data/osm.json" with { type: "json" };
 import survey from "../data/survey.json" with { type: "json" };
 import { CAMPUS_ANCHORS } from "./gpsMapProjection.js";
@@ -5,7 +6,7 @@ import { isInsideBuildingBoundary as inside } from "./buildingGeofence.js";
 import { dijkstra } from "../services/demo-routing.js";
 
 export const campus = osm.find((w) => w.id === 225005870).points;
-export const roads = [...osm.filter((w) => !w.name).map((w) => w.points), ...survey.paths];
+export const roads = [...osm.filter((w) => !w.name).map((w) => w.points), approachRoad,...survey.paths];
 export const doors = { ADMIN: ["O_ADMIN", "G_ENT"], MECH: ["O_MECH", "MCG_ENT"], ECE: ["O_ECE", "ECG_ENT"] };
 export const landmarks = Object.fromEntries(
   CAMPUS_ANCHORS.map(({ lat, lng }, i) => [["O_LIBRARY", "O_ADMIN", "O_HOSTEL"][i], [lat, lng]]),
@@ -37,8 +38,17 @@ export function clearance(p, polygon) {
     ...polygon.map((v, i) => project(p, coordinate(v), coordinate(polygon[(i + 1) % polygon.length])).distance),
   );
 }
+export const coverageBuffer=180;
+export function covered(p,buffer=coverageBuffer){
+  return valid(p) && (inside(p,campus)||clearance(p,campus)<=buffer);
+}
+export function outsideCount(count,p){
+  if(!fresh(p)||p.accuracy>60||covered(p,coverageBuffer+p.accuracy)) return 0;
+  return Math.min(2,count+1);
+}
 export function describe(p) {
   if (!fresh(p)) return "Waiting for a fresh location";
+  if (!inside(p, campus) && covered(p)) return "Near campus";
   if (!inside(p, campus))
     return clearance(p, campus) > p.accuracy ? "Outside campus" : "Campus boundary uncertain";
   if (p.accuracy > 20) return "Low accuracy · location uncertain";
@@ -76,7 +86,7 @@ export function targetFor(to, floors) {
 }
 // Split the two matched edges at their projected points. Never draw a shortcut to a building centroid.
 export function approach(p, target, polygons = [], paths = roads) {
-  if (!target || !valid(target.point) || !fresh(p) || p.accuracy > 12 || !inside(p, campus)) return null;
+  if (!target || !valid(target.point) || !fresh(p) || p.accuracy > 12 || !covered(p)) return null;
   const start = match(p, paths, polygons),
     end = match(target.point, paths);
   if (!start || !end || start.distance > Math.min(10, p.accuracy + 3) || end.distance > 25) return null;
@@ -129,8 +139,19 @@ function crosses(a, b, poly) {
     return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
   });
 }
-export function progress(old, p, target, polygons) {
-  if (!fresh(p) || p.accuracy > 12 || !inside(p, campus)) return null;
+export function progress(old,p,target,polygons){
+  const next=advance(old,p,target,polygons);
+  if(!next) return null;
+  const same=old?.target===target.id;
+  const close=next.distance<=7 && p.accuracy<=8 && metres(p,coordinate(next.line.at(-1)))<=10;
+  const since=close?(same && old.closeSince || p.timestamp):null;
+  const total=same && !next.rerouted?old.total:next.distance;
+  const arrived=close && p.timestamp-since>=3500;
+  if(next===old && old.arrived===arrived && old.closeSince===since)return old;
+  return {...next,total,closeSince:since,arrived};
+}
+function advance(old, p, target, polygons) {
+  if (!fresh(p) || p.accuracy > 12 || !covered(p)) return null;
   if (old && !old.pending && old.target === target?.id && metres(old.origin, p) < Math.max(3, p.accuracy / 2)) {
     const hit = match(p, roads, polygons);
     if (hit && hit.distance <= Math.min(10, p.accuracy + 3)) return old;

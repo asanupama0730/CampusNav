@@ -1,3 +1,4 @@
+import {routingNode} from "../utils/vectorPlans.js";
 // This static-site copy mirrors the pure backend routing helpers because Vercel builds frontend/ alone.
 export function dijkstra(nodes, edges, start, end, { accessible = false } = {}) {
   const adjacency = Object.fromEntries(nodes.map((node) => [node.id, []]));
@@ -192,7 +193,7 @@ function buildRoute(route, nodeMap, floors) {
 }
 
 export function findDemoRoute({ nodes, edges, floors, startNodeId, endNodeId, accessible = false }) {
-  const nodeMap = Object.fromEntries(nodes.map((node) => [node.id, node]));
+  const nodeMap = Object.fromEntries(nodes.map((node) => [node.id, routingNode(node)]));
   if (!nodeMap[startNodeId] || !nodeMap[endNodeId]) return { found: false, reason: "unknown-node" };
   const route = accessible
     ? dijkstra(nodes, edges, startNodeId, endNodeId, { accessible: true })

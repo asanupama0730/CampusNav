@@ -4,3 +4,5 @@ import App from "./App.jsx";
 import "./styles/global.css";
 
 createRoot(document.getElementById("root")).render(<App />);
+
+import "./styles/workspace.css";

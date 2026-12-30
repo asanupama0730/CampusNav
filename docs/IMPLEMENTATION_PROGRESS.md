@@ -52,3 +52,13 @@ The project login could not access the local MySQL service. No existing database
 The production dependency audit reported zero vulnerabilities. The full frontend install reported two development dependency advisories. No forced upgrades. Existing Hobby project and alias verified, no Git integration configured. Release uses the linked CLI project.
 
 See [Phase 1 navigation](PHASE1_NAVIGATION.md) for sources and input format. The three measured landmarks and public service roads support an estimated Admin-area approach. No surveyed door polygons or entrance pairs were available for automatic campus switching. Physical validation, additional road connections and Phase 2 indoor calibration remain open.
+
+## Responsive navigation update
+
+Continued feature/live-gps-switching-phase1 from c7290f1. The desktop navigation rail and mobile bottom panel share Workspace. Only one live, schematic preview or floor map is mounted. Building filters combine all floors. Map browsing is independent of live fixes. Use Menu for secondary tools. The five image-based plans have traced vector shapes, labelled rooms, stairs and corridor-side approaches. The stored campus measurements and original photographs are unchanged.
+
+The OSM approach road uses consecutive vertices 82 through 99 of way 160729901. It shares two vertices with the existing campus network. They are unnumbered junctions until field verification. The buffer, far-position warning, raw location, heading, confidence thresholds, stable approach arrival and segment routing are described in PHASE1_NAVIGATION.md. The Admin approach remains the only mapped landmark within the configured destination-gap limit.
+
+Verification included 29 isolated backend tests, 20 frontend tests and a production build. Browser checks cover 14 routes per viewport, 360/390/768/1366/1920 widths, one map, full screen and panel sizing, permission retry, live marker input, controlled entry and exit, QR fallback, accessible routing, search, map browsing and destination retention. Screenshots were reviewed. Sampled corridor checks cover the five newly traced floors. These tests do not establish physical door locations, sidewalk access, gate identities, indoor positioning or on-site GPS accuracy.
+
+The local project database account was inaccessible. No credentials, live sessions, test positioning overrides or screenshots belong in the deployed bundle. Still needed from campus: verified gates, road access and building polygons, doorway measurements, Wi-Fi calibration and phone walkthroughs in both directions.

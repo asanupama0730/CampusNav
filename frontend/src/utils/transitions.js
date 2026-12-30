@@ -12,7 +12,8 @@ export function transition(state, p, sites, next, now = Date.now(), rules = limi
     return { ...idle, mode: "LOCATION_UNCERTAIN", approached: null };
   if (state.last >= p.timestamp) return state;
   idle.last = p.timestamp;
-  const site = sites.find((s) => s.id === (building || next));
+  const nearby=sites.filter(s=>s.entrance && metres(p,s.entrance)<=rules.approach);
+  const site = !building && nearby.length===1 ? nearby[0] : sites.find((s) => s.id === (building || next));
   if (idle.candidate !== site?.id) {
     idle.approached = null;
     idle.candidate = site?.id;

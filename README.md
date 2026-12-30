@@ -1,11 +1,11 @@
 # CampusNav
 
-CampusNav is a React/Vite website with an Express API and MySQL map data for SMVITM. It preserves the existing Admin Block map and displays the supplied campus, ECE, and Civil/Mechanical images without box overlays. Digitized geometry continues to power searchable routing.
+CampusNav is a React/Vite website with an Express API and MySQL map data for SMVITM. It keeps the original campus illustration in the map browser and renders all eleven indoor plans as interactive vectors. Digitized geometry continues to power searchable routing.
 
 ## Status and limitations
 
 - [Phase 1 navigation and data guide](docs/PHASE1_NAVIGATION.md) covers GPS, geographic sources, switching tests and field checks.
-- Allow location on HTTPS to see the device marker and accuracy circle anywhere. Drag to pause following and tap Recenter to resume. SMVITM shows the campus. The Leaflet map includes OpenStreetMap service roads and three measured landmarks. The original campus plan remains available.
+- Allow location on HTTPS to see the device marker and accuracy circle anywhere. Drag to pause following and tap Recenter to resume. SMVITM shows the campus. The Leaflet map includes OpenStreetMap service roads and three measured landmarks. Distant positions stay off the map until Show me is chosen. Tracking may pause while the browser is suspended. The menu contains the original campus plan, faculty directory and scanner tools.
 - The estimated GPS approach currently covers the Admin area from matched campus road positions. For other routes, choose a known start or scan a checkpoint. Confirmation remains necessary where verified door and building data are unavailable.
 - Indoor Wi-Fi positioning needs real BSSID/RSSI fingerprints collected with the Android companion. It reports an uncalibrated or unknown result until there is sufficient real data.
 - Automatic indoor/outdoor map switching also requires a surveyed geographic boundary for each building. Configure boundaries and Wi-Fi points at `http://localhost:5173/wifi-calibration.html`; no boundary or live position is guessed.
@@ -89,7 +89,7 @@ See [docs/API.md](./docs/API.md) for request formats and protected calibration/a
 
 - The source GPS collection tool can be used in local development at `http://localhost:5173/gps-survey.html` with the local backend. Record actual outdoor readings, download and review the CSV, then import only after verifying the local database target. Do not import guessed coordinates.
 - The source Wi-Fi calibration tool can be used in local development at `http://localhost:5173/wifi-calibration.html` with the local backend. Select a building/floor/node, pair the Android app, and collect real measurements while stationary.
-- The Home page has a separate, clearly labeled indoor map-switch simulation for demonstrations. It uses saved building layouts and nodes only; it is not live tracking and creates no Wi-Fi/GPS readings.
+- The menu has a separate, clearly labeled indoor map-switch simulation for demonstrations. It uses saved building layouts and nodes only; it is not live tracking and creates no Wi-Fi/GPS readings.
 - The admin token is only held in each tool page's memory and sent as a bearer header. Do not publish it. Do not expose exported Wi-Fi identifiers or survey files.
 - The public Vercel demo intentionally replaces both tool pages with a disabled notice; it has no backend or admin token.
 

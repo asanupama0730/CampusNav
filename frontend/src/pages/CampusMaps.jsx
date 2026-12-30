@@ -1,5 +1,4 @@
-import GeoMap from "../components/GeoMap";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import AppHeader from "../components/AppHeader";
 import FloorMap from "../components/FloorMap";
 import Icon from "../components/Icon";
@@ -33,28 +32,7 @@ export default function CampusMaps({ buildings, floors, outdoor, livePosition, l
     (group?.id === "CAMPUS" ? null : getDefaultFloorForBuilding(group?.maps ?? [], group?.id));
   const subtitle = floor && `${floor.buildingName || BUILDING_NAMES[floor.buildingId] || floor.buildingId} · ${floor.dept}`;
 
-  useEffect(() => {
-    if (liveLocation?.source === "wifi" && wifiStatus === "active") {
-      const nextGroup = groups.find((item) => item.id === liveLocation.buildingId);
-      if (nextGroup) {
-        setBuildingId(nextGroup.id);
-        setFloorId(liveLocation.floorId);
-      }
-    } else if (liveLocation?.source === "gps") {
-      const nextGroup = groups.find((item) => item.id === liveLocation.buildingId);
-      if (nextGroup) {
-        setBuildingId(nextGroup.id);
-        setFloorId(
-          nextGroup.maps.some((item) => item.id === liveLocation.floorId)
-            ? liveLocation.floorId
-            : getDefaultFloorForBuilding(nextGroup.maps, nextGroup.id)?.id ?? null,
-        );
-      } else {
-        setBuildingId("CAMPUS");
-        setFloorId(null);
-      }
-    }
-  }, [groups, liveLocation, wifiStatus]);
+
 
   const selectBuilding = (item) => {
     setBuildingId(item.id);
@@ -101,7 +79,6 @@ export default function CampusMaps({ buildings, floors, outdoor, livePosition, l
                 <p>Outdoor paths and landmarks are provisional pending an on-site survey.</p>
               </div>
             </div>
-            <GeoMap buildings={buildings} fix={livePosition}/>
             <div className="maps-canvas maps-canvas--outdoor">
               <OutdoorMap map={outdoor} />
             </div>

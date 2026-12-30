@@ -16,10 +16,14 @@ const routes = [
   ["ECE and Communication", "Civil and Mechanical Department"],
   ["A204", "Canteen"],
   ["Seminar Hall", "A204"],
+  ["A204", "Embedded System"],
+  ["Embedded System", "C204"],
+  ["A203", "A204"],
+  ["Gate 2", "Hostel"],
 ];
 async function pick(page, field, text) {
   await page.getByLabel("Choose " + field, { exact: true }).click();
-  await page.locator(".dir input[placeholder]").fill(text);
+  await page.locator(".chooser input[placeholder]").fill(text);
   await page
     .locator(".pp__row b")
     .filter({ hasText: new RegExp("^" + text, "i") })
@@ -30,16 +34,20 @@ async function directions(page, text) {
   await pick(page, "destination", text);
   await page.locator(".cta").first().click();
   await expect(page.locator(".sheet__summary")).toBeVisible();
-  await expect(page.locator(".sheet__head h2")).toContainText(text);
+  await expect(page.locator(".rail-top h1")).toContainText(text);
 }
 try {
   for (const viewport of [
+    { width: 360, height: 740 },
+    { width: 768, height: 1024 },
+    { width: 1920, height: 1080 },
     { width: 390, height: 844 },
     { width: 1366, height: 820 },
   ]) {
     const page = await browser.newPage({ viewport });
+    page.setDefaultTimeout(5000);
     page.on("pageerror", (e) => {
-      console.error(e.message);
+      console.error(e.stack);
       errors.push(e);
     });
     await page.route("https://**/*", (r) => r.abort());
@@ -64,7 +72,50 @@ try {
     await page.goto("http://127.0.0.1:4178");
     await page.locator(".geo").waitFor();
     await page.evaluate(() => window.deny());
-    await expect(page.locator(".locstat")).toContainText("denied");
+    await expect(page.locator(".notice")).toContainText("denied");
+    await page.getByRole("button", { name: "Retry" }).click();
+    await page.getByLabel("Full screen map").click();
+    await expect(page.locator(".geo-view")).toBeVisible();
+    await page.getByLabel("Restore controls").click();
+    const checkMap = async () => {
+      await expect(page.locator(".stage .geo-view,.stage .map__svg,.stage .campus-map svg[role=img]")).toHaveCount(
+        1,
+      );
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth <= innerWidth &&
+            document.querySelector(".rail").scrollWidth <= document.querySelector(".rail").clientWidth + 1,
+        ),
+      ).toBeTruthy();
+    };
+    await checkMap();
+    if (viewport.width <= 768) {
+      const height = (await page.locator(".stage").boundingBox()).height;
+      await page.getByLabel("Expand panel").click();
+      expect((await page.locator(".stage").boundingBox()).height).toBeLessThan(height);
+      await page.getByLabel("Collapse panel").click();
+    }
+    await page.getByLabel("Menu", { exact: true }).click();
+    await page.getByText("Campus maps", { exact: true }).click();
+    await page.getByRole("tab", { name: "Electronics & Communication" }).click();
+    await expect(page.locator(".map--vector .map__svg polygon").first()).toBeVisible();
+    await page.getByLabel("Back to home").click();
+    await page.getByLabel("Choose destination").click();
+    await page.locator(".chooser").getByText("ECE Block", { exact: true }).click();
+    await expect(page.locator(".chooser [role=option]").first()).toBeVisible();
+    await page.getByLabel("Close search").click();
+    await page.locator(".preferences input").check();
+    await pick(page, "starting point", "Gate 1");
+    await directions(page, "A204");
+    await page.getByText("Show directions").click();
+    await expect(page.locator(".steps")).toContainText(/lift/i);
+    await page.getByLabel("Back to search").click();
+    await page.locator(".preferences input").uncheck();
+    await page.getByLabel("Choose destination").click();
+    await page.locator(".chooser input").fill("Nagaraj");
+    await expect(page.locator(".pp__row").first()).toBeVisible();
+    await page.getByLabel("Close search").click();
     for (const [start, end] of routes) {
       await pick(page, "starting point", start);
       await directions(page, end);
@@ -80,6 +131,9 @@ try {
         const poly = page.locator(".nav__stage polyline.campus-map__route");
         if (await poly.count()) expect((await poly.getAttribute("points")).split(" ").length).toBeGreaterThan(1);
         expect((await page.locator(".nav__stage").boundingBox()).height).toBeGreaterThan(140);
+        await checkMap();
+        if (start === "C204" && visited < 2)
+          await page.screenshot({ path: "dist/route" + viewport.width + "-" + visited + ".png" });
         visited++;
         if (await controls.getByText("Next").isDisabled()) break;
         await controls.getByText("Next").click();
@@ -127,17 +181,20 @@ try {
       await page.waitForTimeout(80);
     };
     await feed(12, 75);
-    await expect(page.locator(".geo-caption")).toContainText("Outside campus");
-    await expect(page.locator(".gps-dot")).toBeVisible();
-    await page.getByRole("button",{name:"Following"}).click();
-    const marker = page.locator(".gps-dot");
-    const before = await marker.getAttribute("style");
-    await feed(12.0001,75);
-    await expect(marker).not.toHaveAttribute("style", before);
-    await page.getByRole("button",{name:"Recenter"}).click();
-    await page.getByText("Stop Tracking", { exact: true }).click();
+    await feed(12.0001, 75);
+    await expect(page.locator(".notice")).toContainText("outside the campus");
     await expect(page.locator(".gps-dot")).toHaveCount(0);
-    await page.getByText("Start Tracking", { exact: true }).click();
+    await page.getByLabel("Dismiss").click();
+    await page.getByText("Show me", { exact: true }).click();
+    await expect(page.locator(".gps-dot")).toBeVisible();
+    await page.getByText("Following", { exact: true }).click();
+    const marker = page.locator(".gps-dot"),
+      before = await marker.getAttribute("style");
+    await feed(12.0002, 75);
+    await expect(marker).not.toHaveAttribute("style", before);
+    await page.locator(".device").click();
+    await expect(marker).toHaveCount(0);
+    await page.locator(".device").click();
     await feed(...roads[1][4]);
     await expect(page.locator(".geo-caption")).not.toContainText("Outside campus");
     await directions(page, "A204");
@@ -152,26 +209,26 @@ try {
     await mode("INDOOR");
     await expect(page.locator(".map__svg")).toHaveAttribute("aria-label", /Ground/i);
     await expect(page.locator("polyline.route")).toBeVisible();
-    await expect(page.locator(".sheet__head h2")).toHaveText("A204");
+    await expect(page.locator(".rail-top h1")).toHaveText("A204");
     for (let i = 0; i < 4; i++) await feed(lat + 0.0001, lng);
     await feed(lat - 0.00012, lng);
     await mode("EXIT_PENDING");
     for (let i = 0; i < 2; i++) await feed(lat - 0.00012, lng);
     await mode("OUTDOOR");
     await expect(page.locator(".gps-dot")).toBeVisible();
-    await expect(page.locator(".sheet__head h2")).toHaveText("A204");
+    await expect(page.locator(".rail-top h1")).toHaveText("A204");
     await page.evaluate(() =>
       window.dispatchEvent(new CustomEvent("campusnav:location", { detail: { nodeId: "G_ENT" } })),
     );
     await mode("INDOOR");
     await expect(page.locator(".map__svg")).toBeVisible();
-    await expect(page.locator(".sheet__head h2")).toHaveText("A204");
+    await expect(page.locator(".rail-top h1")).toHaveText("A204");
     console.log("GPS, approach, entry, exit, QR and destination verified", viewport.width);
     await page.getByRole("button", { name: "Confirm exit" }).click();
     await expect(page.locator(".gps-dot")).toBeVisible();
     await page.getByRole("button", { name: /I entered/ }).click();
     await expect(page.locator(".map__svg")).toBeVisible();
-    await expect(page.locator(".sheet__head h2")).toHaveText("A204");
+    await expect(page.locator(".rail-top h1")).toHaveText("A204");
     await page.close();
   }
   expect(errors).toEqual([]);

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { doors, progress, sitesFor, targetFor } from "../utils/geography";
+import { covered, doors, progress, sitesFor, targetFor } from "../utils/geography";
 import { checkpoint, transition } from "../utils/transitions";
 
 export function useJourney(origin, to, floors, buildings, loc, accessible, preview) {
@@ -8,7 +8,7 @@ export function useJourney(origin, to, floors, buildings, loc, accessible, previ
   const buildingFor = (p) => floors.find((f) => f.id === p.floorId)?.buildingId || null;
   const [state, setState] = useState(() => checkpoint(buildingFor(origin), origin.floorId ? Date.now() : 0));
   const [leg, setLeg] = useState(null);
-  const [geographic, setGeographic] = useState(origin.source === "gps");
+  const [geographic, setGeographic] = useState(origin.source === "gps" || covered(loc.fix));
   const target = useMemo(() => targetFor(to, floors), [to, floors]);
   const next = buildingFor(to);
   const sites = useMemo(() => sitesFor(buildings), [buildings]);
@@ -40,12 +40,12 @@ export function useJourney(origin, to, floors, buildings, loc, accessible, previ
     }
     setFrom({ ...p, current: p.source === "wifi" });
     setState(checkpoint(buildingFor(p)));
-    setGeographic(false);
+    setGeographic(!p.floorId && covered(loc.fix));
     setLeg(null);
   }, [loc.loc, loc.wifiStatus, preview]);
   useEffect(() => {
     if (preview) return;
-    const updated = transition(state, loc.fix, sites, next);
+    const updated = loc.outside && !state.building ? {...checkpoint(null,0),mode:"OUTSIDE_COVERAGE"} : transition(state, loc.fix, sites, next);
     if (updated.building !== state.building) {
       resume(updated.building, "automatic");
       return;
@@ -56,6 +56,6 @@ export function useJourney(origin, to, floors, buildings, loc, accessible, previ
       setLeg(route);
       if (route && !leg) setGeographic(true);
     } else setLeg(null);
-  }, [loc.fix, sites, next, accessible, preview, target, state.building]);
+  }, [loc.fix, loc.outside, sites, next, accessible, preview, target, state.building]);
   return { from, state, next, resume, leg, geographic, setGeographic };
 }
