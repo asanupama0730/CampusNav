@@ -88,7 +88,7 @@ test("ECE and Mechanical cross-building routing and outdoor map", async () => {
   assert.equal(outdoor.mapImage, "/maps/campus-overview.jpeg");
   assert.deepEqual([outdoor.width, outdoor.height], [1020, 768]);
   assert.ok(!outdoor.shapes, "campus map uses the original image, not footprint boxes");
-  assert.ok(outdoor.nodes.some((node) => node.id === "O_ADMIN" && node.y === 390));
+  assert.ok(outdoor.nodes.some((node) => node.id === "O_ADMIN" && node.y === 430));
   assert.ok(outdoor.nodes.some((n) => n.id === "O_GATE1"));
   assert.ok(outdoor.entrances.length >= 3);
   const routes = [
@@ -218,4 +218,40 @@ test("locate: QR url, beacon, GPS not configured", async () => {
   assert.equal((await post("/api/locate", { beacons: [{ id: "BLE-F2-CSE", rssi: -60 }] })).floorId, "F2");
   assert.equal((await post("/api/locate", { gps: { lat: 1, lng: 1, accuracy: 10 } })).resolved, false);
   assert.equal((await post("/api/locate", { qr: "nonsense" })).resolved, false);
+});
+
+test("cross-building routes preserve one continuous estimated campus segment", async () => {
+  for (const [startNodeId, endNodeId] of [
+    ["MC2_C204", "F2_A204"],
+    ["F2_A204", "MC2_C204"],
+  ]) {
+    const route = await post("/api/route", { startNodeId, endNodeId, accessible: false });
+    assert.equal(route.found, true, `${startNodeId} -> ${endNodeId}`);
+    const campus = route.segments.find((segment) => segment.floorId === null);
+    assert.ok(campus, "the route includes an outdoor campus segment");
+    const expectedOutdoorOrder = startNodeId === "MC2_C204"
+      ? ["O_MECH", "O_J2", "O_ADMIN"]
+      : ["O_ADMIN", "O_J2", "O_MECH"];
+    assert.deepEqual(campus.nodeIds, expectedOutdoorOrder);
+    assert.equal(campus.buildingId, "CAMPUS");
+    assert.equal(campus.distanceEstimated, true);
+    assert.equal(route.distanceEstimated, true);
+    if (startNodeId === "F2_A204") {
+      assert.equal(route.segments.find((segment) => segment.floorId === "G").distanceEstimated, true);
+    }
+    assert.ok(route.steps.some((step) => step.type === "building_exit" && step.text.startsWith("Exit ")));
+    assert.ok(route.steps.some((step) => step.type === "walk" && /Walk towards (Admin Block|Civil and Mechanical Block)/.test(step.text)));
+    assert.ok(route.steps.some((step) => step.type === "building_exit" && step.text.startsWith("Enter ")));
+    assert.ok(route.steps.some((step) => /Second floor/.test(step.text)));
+  }
+
+  for (const [startNodeId, endNodeId] of [
+    ["ECG_ENT", "O_ADMIN"],
+    ["ECG_ENT", "O_MECH"],
+    ["MCG_ENT", "O_CANTEEN"],
+    ["O_GATE1", "G_SEM"],
+    ["G_ENT", "F2_A204"],
+  ]) {
+    assert.equal((await post("/api/route", { startNodeId, endNodeId })).found, true, `${startNodeId} -> ${endNodeId}`);
+  }
 });

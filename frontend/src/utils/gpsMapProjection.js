@@ -1,4 +1,4 @@
-const CAMPUS_ANCHORS = [
+export const CAMPUS_ANCHORS = [
   { lat: 13.2541, lng: 74.7845, x: 710, y: 185 },
   { lat: 13.2548, lng: 74.7851, x: 510, y: 430 },
   { lat: 13.2538, lng: 74.7836, x: 880, y: 135 },

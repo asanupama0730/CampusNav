@@ -22,7 +22,10 @@ export default function PlacePicker({ kind, value, onChange, places, current, on
   const groups = useMemo(() => {
     const t = q.toLowerCase().split(/\s+/).filter(Boolean);
     return places.map((g) => ({ ...g, items: g.items.filter((i) => t.every((w) => `${i.title} ${i.subtitle} ${g.floorName} ${i.alias}`.toLowerCase().includes(w))) }))
-      .filter((g) => g.items.length);
+      .filter((g) => g.items.length)
+      .map(g=>({...g,items:g.items.sort((a,b)=>Number(b.title.toLowerCase()===q.trim().toLowerCase())-Number(a.title.toLowerCase()===q.trim().toLowerCase()))}))
+      .sort((a,b) => Number(b.items.some(i=>i.title.toLowerCase()===q.trim().toLowerCase())) -
+                     Number(a.items.some(i=>i.title.toLowerCase()===q.trim().toLowerCase())));
   }, [places, q]);
 
   const choose = (p) => { onChange(p); setOpen(false); setQ(""); };

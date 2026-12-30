@@ -1,0 +1,152 @@
+import osm from "../data/osm.json" with { type: "json" };
+import survey from "../data/survey.json" with { type: "json" };
+import { CAMPUS_ANCHORS } from "./gpsMapProjection.js";
+import { isInsideBuildingBoundary as inside } from "./buildingGeofence.js";
+import { dijkstra } from "../services/demo-routing.js";
+
+export const campus = osm.find((w) => w.id === 225005870).points;
+export const roads = [...osm.filter((w) => !w.name).map((w) => w.points), ...survey.paths];
+export const doors = { ADMIN: ["O_ADMIN", "G_ENT"], MECH: ["O_MECH", "MCG_ENT"], ECE: ["O_ECE", "ECG_ENT"] };
+export const landmarks = Object.fromEntries(
+  CAMPUS_ANCHORS.map(({ lat, lng }, i) => [["O_LIBRARY", "O_ADMIN", "O_HOSTEL"][i], [lat, lng]]),
+);
+export const coordinate = ([lat, lng]) => ({ lat, lng });
+export const valid = (p) =>
+  Number.isFinite(p?.lat) && Number.isFinite(p?.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
+export const fresh = (p, now = Date.now()) =>
+  valid(p) &&
+  Number.isFinite(p.accuracy) &&
+  p.accuracy > 0 &&
+  Number.isFinite(p.timestamp) &&
+  now - p.timestamp <= 15000 &&
+  now - p.timestamp >= -2000;
+export const gpsError = (code) =>
+  ({ 1: "Location permission denied. Enable it in site settings.", 3: "Location timed out. Retrying…" })[code] ||
+  "Location unavailable. Check device location services.";
+const xy = (a, b) => [(b.lng - a.lng) * 111320 * Math.cos((a.lat * Math.PI) / 180), (b.lat - a.lat) * 111320];
+export const metres = (a, b) => Math.hypot(...xy(a, b));
+function project(p, a, b) {
+  const [x, y] = xy(a, b),
+    [u, v] = xy(a, p);
+  const t = Math.max(0, Math.min(1, (x * u + y * v) / (x * x + y * y || 1)));
+  const point = { lat: a.lat + t * (b.lat - a.lat), lng: a.lng + t * (b.lng - a.lng) };
+  return { point, distance: metres(p, point), bearing: Math.atan2(x, y) };
+}
+export function clearance(p, polygon) {
+  return Math.min(
+    ...polygon.map((v, i) => project(p, coordinate(v), coordinate(polygon[(i + 1) % polygon.length])).distance),
+  );
+}
+export function describe(p) {
+  if (!fresh(p)) return "Waiting for a fresh location";
+  if (!inside(p, campus))
+    return clearance(p, campus) > p.accuracy ? "Outside campus" : "Campus boundary uncertain";
+  if (p.accuracy > 20) return "Low accuracy · location uncertain";
+  const near = Object.entries(landmarks).find(([, v]) => metres(p, coordinate(v)) + p.accuracy < 30);
+  return near
+    ? "Near " + { O_ADMIN: "Admin Block", O_LIBRARY: "Library / MDAA", O_HOSTEL: "Hostel" }[near[0]]
+    : "Within mapped campus";
+}
+export function match(p, paths = roads, polygons = []) {
+  let best;
+  for (const line of paths)
+    for (let i = 1; i < line.length; i++) {
+      const a = line[i - 1],
+        b = line[i],
+        hit = project(p, coordinate(a), coordinate(b));
+      const penalty =
+        p.speed > 0.8 && Number.isFinite(p.heading)
+          ? 3 * Math.abs(Math.sin((p.heading * Math.PI) / 180 - hit.bearing))
+          : 0;
+      const score = hit.distance + penalty;
+      if (best && score >= best.score) continue;
+      if (
+        polygons.some((poly) => inside(p, poly) || inside(hit.point, poly) || clearance(p, poly) <= hit.distance)
+      )
+        continue;
+      best = { ...hit, a, b, score };
+    }
+  return best;
+}
+export function targetFor(to, floors) {
+  const building = floors.find((f) => f.id === to.floorId)?.buildingId;
+  const id = doors[building]?.[0] || to.nodeId;
+  const coords = survey.entrances[building] || survey.nodes[id] || landmarks[id];
+  return coords && { id, point: coordinate(coords), building };
+}
+// Split the two matched edges at their projected points. Never draw a shortcut to a building centroid.
+export function approach(p, target, polygons = [], paths = roads) {
+  if (!target || !valid(target.point) || !fresh(p) || p.accuracy > 12 || !inside(p, campus)) return null;
+  const start = match(p, paths, polygons),
+    end = match(target.point, paths);
+  if (!start || !end || start.distance > Math.min(10, p.accuracy + 3) || end.distance > 25) return null;
+  const points = new Map(),
+    edges = [];
+  function link(a, b) {
+    const from = a.join(","),
+      to = b.join(",");
+    points.set(from, a);
+    points.set(to, b);
+    edges.push({ from, to, distance: metres(coordinate(a), coordinate(b)) });
+  }
+  for (const line of paths)
+    for (let i = 1; i < line.length; i++) {
+      const a = line[i - 1],
+        b = line[i];
+      if (polygons.some((poly) => crosses(a, b, poly))) continue;
+      link(a, b);
+      for (const hit of [start, end])
+        if (hit.a === a && hit.b === b) {
+          const v = [hit.point.lat, hit.point.lng];
+          link(a, v);
+          link(v, b);
+        }
+    }
+  const key = (h) => [h.point.lat, h.point.lng].join(",");
+  if (!points.has(key(start)) || !points.has(key(end))) return null;
+  if (start.a === end.a && start.b === end.b) link(points.get(key(start)), points.get(key(end)));
+  const r = dijkstra(
+    [...points.keys()].map((id) => ({ id })),
+    edges,
+    key(start),
+    key(end),
+  );
+  return (
+    r && {
+      line: r.nodeIds.map((id) => points.get(id)),
+      distance: r.distance,
+      gap: end.distance,
+      origin: p,
+      target: target.id,
+    }
+  );
+}
+function crosses(a, b, poly) {
+  if (inside(coordinate(a), poly) || inside(coordinate(b), poly)) return true;
+  const side = (u, v, w) => (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0]);
+  return poly.some((c, i) => {
+    const d = poly[(i + 1) % poly.length];
+    return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+  });
+}
+export function progress(old, p, target, polygons) {
+  if (!fresh(p) || p.accuracy > 12 || !inside(p, campus)) return null;
+  if (old && !old.pending && old.target === target?.id && metres(old.origin, p) < Math.max(3, p.accuracy / 2)) {
+    const hit = match(p, roads, polygons);
+    if (hit && hit.distance <= Math.min(10, p.accuracy + 3)) return old;
+  }
+  const next = approach(p, target, polygons);
+  if (!next) return null;
+  const deviation = old?.line.length > 1 && match(p, [old.line])?.distance > Math.max(7, p.accuracy);
+  if (deviation && !old.pending) return { ...old, pending: true };
+  return { ...next, rerouted: !!deviation };
+}
+export function sitesFor(buildings) {
+  return Object.keys(doors).map((id) => ({
+    id,
+    polygon: survey.boundaries[id] || buildings.find((b) => b.id === id)?.geographicBoundary,
+    entrance: survey.entrances[id]
+      ? coordinate(survey.entrances[id])
+      : buildings.find((b) => b.id === id)?.geographicEntrance,
+  }));
+}

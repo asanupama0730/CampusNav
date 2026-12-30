@@ -1,3 +1,4 @@
+import GeoMap from "../components/GeoMap";
 import { useEffect, useMemo, useState } from "react";
 import AppHeader from "../components/AppHeader";
 import FloorMap from "../components/FloorMap";
@@ -13,7 +14,7 @@ const BUILDING_NAMES = {
   MECH: "Civil & Mechanical",
 };
 
-export default function CampusMaps({ floors, outdoor, livePosition, liveLocation, wifiStatus, onBack }) {
+export default function CampusMaps({ buildings, floors, outdoor, livePosition, liveLocation, wifiStatus, onBack }) {
   const groups = useMemo(() => {
     const byBuilding = new Map([["CAMPUS", { id: "CAMPUS", maps: [] }]]);
     floors.forEach((floor) => {
@@ -100,8 +101,9 @@ export default function CampusMaps({ floors, outdoor, livePosition, liveLocation
                 <p>Outdoor paths and landmarks are provisional pending an on-site survey.</p>
               </div>
             </div>
+            <GeoMap buildings={buildings} fix={livePosition}/>
             <div className="maps-canvas maps-canvas--outdoor">
-              <OutdoorMap map={outdoor} livePosition={livePosition} />
+              <OutdoorMap map={outdoor} />
             </div>
             <small className="maps-hint">Choose a building to browse its available floor plans.</small>
           </section>

@@ -1,6 +1,6 @@
 # CampusNav Implementation Progress
 
-## Current deployment
+## Prior baseline (superseded by Phase 1 below)
 
 - Public Vercel site: https://frontend-dusky-two-27.vercel.app
 - The existing Vercel `frontend` project serves a static campus-data snapshot. It uses no hosted backend or database; shortest paths are calculated in the browser.
@@ -37,3 +37,18 @@
 - Preserve the production URL above when updating the existing Vercel project so the presentation QR remains valid.
 
 See [CAMPUS_CALIBRATION.md](./CAMPUS_CALIBRATION.md), [ANDROID_COMPANION.md](./ANDROID_COMPANION.md), and [API.md](./API.md) for field, device, and API procedures.
+
+## Phase 1 checklist (2026-12-30)
+- [x] Verify main, branch, inspect measurements and baseline
+- [x] Restore segmentation and geometry
+- [x] Geographic GPS and matching
+- [x] Entry and exit session
+- [x] Browser, tests, build and release preflight
+
+Recovered applicable behavior from 8297166 and 8a27cdb on top of 60c83c2. Kept Android, Wi-Fi, API mode and all eleven floor plans. Restored continuous outdoor segments, estimates, Next/Previous and Campus map. Added image-space frontage and Civil corridor bends, a separate geographic map, a raw device marker, matching, rerouting and a destination-independent journey controller.
+
+The project login could not access the local MySQL service. No existing database records were changed. On a separate temporary MySQL instance the original Admin test still expected drawing Y=390. The current source and snapshot both give 430. After correcting the assertion all 29 backend tests passed. Frontend baseline 11 passed, final 17 passed. Production Vite build passed. Headless Edge at 390x844 and 1366x820 rendered all ten requested journeys. Controlled fixes covered permission denial, movement, stop/restart, approach, uncertain state, entry, indoor route, exit, QR, manual entry/exit and destination retention. Remote tiles were blocked in that harness.
+
+The production dependency audit reported zero vulnerabilities. The full frontend install reported two development dependency advisories. No forced upgrades. Existing Hobby project and alias verified, no Git integration configured. Release uses the linked CLI project.
+
+See [Phase 1 navigation](PHASE1_NAVIGATION.md) for sources and input format. The three measured landmarks and public service roads support an estimated Admin-area approach. No surveyed door polygons or entrance pairs were available for automatic campus switching. Physical validation, additional road connections and Phase 2 indoor calibration remain open.

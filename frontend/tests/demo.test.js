@@ -105,3 +105,48 @@ test("QR start resolves while GPS remains unsnapped and Wi-Fi remains disabled",
   assert.equal(gps.snappedPosition, null);
   await assert.rejects(demo.wifiUnavailable(), /requires a connected backend and physical campus calibration/);
 });
+
+test("cross-building route preview retains and estimates the entire outdoor segment", async () => {
+  for (const [startNodeId, endNodeId, outdoorOrder] of [
+    ["MC2_C204", "F2_A204", ["O_MECH", "O_J2", "O_ADMIN"]],
+    ["F2_A204", "MC2_C204", ["O_ADMIN", "O_J2", "O_MECH"]],
+  ]) {
+    const route = await demo.getRoute({ startNodeId, endNodeId });
+    assert.equal(route.found, true);
+    assert.ok(route.nodeIds.includes("MC2_C204") && route.nodeIds.includes("F2_A204"));
+    assert.deepEqual(route.nodeIds.filter((id) => outdoorOrder.includes(id)), outdoorOrder);
+    const campus = route.segments.find((segment) => segment.floorId === null);
+    assert.deepEqual(campus.nodeIds, outdoorOrder);
+    assert.equal(campus.buildingId, "CAMPUS");
+    assert.equal(campus.distanceEstimated, true);
+    assert.equal(route.distanceEstimated, true);
+    if (startNodeId === "F2_A204") {
+      assert.equal(route.segments.find((segment) => segment.floorId === "G").distanceEstimated, true);
+    }
+    const outdoor = await demo.getOutdoorMap();
+    for (const id of outdoorOrder) {
+      const node = outdoor.nodes.find((candidate) => candidate.id === id);
+      assert.ok(Number.isFinite(node?.x) && Number.isFinite(node?.y), `${id} has campus-map coordinates`);
+    }
+    for (let index = 0; index < outdoorOrder.length - 1; index++) {
+      assert.ok(outdoor.edges.some((edge) =>
+        (edge.fromId === outdoorOrder[index] && edge.toId === outdoorOrder[index + 1]) ||
+        (edge.toId === outdoorOrder[index] && edge.fromId === outdoorOrder[index + 1])),
+      `${outdoorOrder[index]} connects to ${outdoorOrder[index + 1]}`);
+    }
+    assert.ok(route.steps.some((step) => step.type === "building_exit" && step.text.startsWith("Exit ")));
+    assert.ok(route.steps.some((step) => step.type === "walk" && step.text.includes("Walk towards ")));
+    assert.ok(route.steps.some((step) => step.type === "building_exit" && step.text.startsWith("Enter ")));
+    assert.ok(route.steps.some((step) => /Second floor/.test(step.text)));
+  }
+
+  for (const [startNodeId, endNodeId] of [
+    ["ECG_ENT", "O_ADMIN"],
+    ["ECG_ENT", "O_MECH"],
+    ["MCG_ENT", "O_CANTEEN"],
+    ["O_GATE1", "G_SEM"],
+    ["G_ENT", "F2_A204"],
+  ]) {
+    assert.equal((await demo.getRoute({ startNodeId, endNodeId })).found, true, `${startNodeId} -> ${endNodeId}`);
+  }
+});

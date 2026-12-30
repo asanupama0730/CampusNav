@@ -1,3 +1,4 @@
+import { approach, targetFor, sitesFor } from './utils/geography';
 import { useEffect, useState } from "react";
 import Home from "./pages/Home";
 import Faculty from "./pages/Faculty";
@@ -38,17 +39,23 @@ export default function App() {
     indoorPosition: loc.loc.indoorPosition,
     confidence: loc.loc.confidence,
   };
-  useEffect(() => { if (current && !manual) setFromRaw(current); }, [loc.loc, manual]); // eslint-disable-line
+  useEffect(() => { if (view!=="navigate" && !manual) setFromRaw(current || null); }, [loc.loc, manual, view]); // eslint-disable-line
 
   const setFrom = (p, byHand) => { setFromRaw(p); if (byHand) setManual(true); };
-  const useCurrent = () => { setManual(false); if (current) setFromRaw(current); else loc.detect(); };
+  const useCurrent = () => { setManual(false); if (current?.source==="qr") {loc.useGps(); if(!loc.tracking) loc.detect();} else if(current) setFromRaw(current); else loc.detect(); };
   const swap = () => { if (!from || !to) return; setFromRaw(to); setManual(true); setTo(from); };
 
   const go = (dest = to) => {
-    if (!from) return say("Choose where you are first (or scan a QR code).");
-    if (!from.nodeId) return say("Your location is not aligned to a surveyed campus path yet. Choose a starting point or scan a QR checkpoint.");
     if (!dest) return say("Choose a destination.");
-    if (from.nodeId === dest.nodeId) return say("You’re already there. Choose a different destination.");
+    if (!from?.nodeId || from.source==="gps") {
+      const target=targetFor(dest,floors);
+      const leg=!accessible && approach(loc.fix,target,sitesFor(buildings).map(s=>s.polygon).filter(Boolean));
+      if(!leg) {
+        setTo(dest);
+        return say("No reliable mapped GPS route. Choose a known starting point or scan a checkpoint.");
+      }
+      setFromRaw({source:"gps",current:true,nodeId:target.id,title:"GPS approach",subtitle:"Estimated road approach",floorId:null});
+    } else if (from.nodeId === dest.nodeId) return say("You’re already there. Choose a different destination.");
     setTo(dest); setView("navigate");
   };
   const quick = async (q) => { const [hit] = await search(q); hit ? go(hit) : say("Room not found."); };
@@ -63,11 +70,11 @@ export default function App() {
   return (
     <>
       {view === "maps" && <CampusMaps floors={floors ?? []} outdoor={outdoor}
-        livePosition={loc.loc?.source === "gps" ? loc.loc.gps?.rawPosition : null}
+        livePosition={loc.fix} buildings={buildings}
         liveLocation={loc.loc} wifiStatus={loc.wifiStatus}
         onBack={() => setView("home")} />}
       {view === "home" && (
-        <Home demoMode={DEMO_MODE} floors={floors ?? []} places={places} outdoor={outdoor} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
+        <Home buildings={buildings} demoMode={DEMO_MODE} floors={floors ?? []} places={places} outdoor={outdoor} from={from} to={to} setFrom={setFrom} setTo={setTo} loc={loc}
           current={{ text: loc.status === "found" ? `${loc.loc.title} · ${loc.loc.subtitle}` : loc.status === "locating" ? "Detecting…" : loc.message || "Tap to detect", onUse: useCurrent }}
           accessible={accessible} setAccessible={setAccessible} onScan={() => setScan(true)}
           onQuick={quick} onPickPerson={go} onDirections={() => go()} onSwap={swap} onFaculty={() => setView("faculty")}
@@ -75,7 +82,7 @@ export default function App() {
       )}
       {view === "faculty" && <Faculty demoMode={DEMO_MODE} onBack={() => setView("home")} onPick={(p) => { setView("home"); go(p); }} />}
       {view === "navigate" && from && to && (
-        <Navigate demoMode={DEMO_MODE} floors={floors} outdoor={outdoor} from={from} to={to} accessible={accessible} onAccessible={setAccessible} onBack={() => setView("home")} />
+        <Navigate loc={loc} buildings={buildings} onScan={()=>setScan(true)} demoMode={DEMO_MODE} floors={floors} outdoor={outdoor} from={from} to={to} accessible={accessible} onAccessible={setAccessible} onBack={() => setView("home")} />
       )}
       {scan && <QrScanner onResult={onScanned} onClose={() => setScan(false)} />}
       {toast && <div className="toast" role="status">{toast}</div>}

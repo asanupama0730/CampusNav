@@ -1,3 +1,4 @@
+import GeoMap from "../components/GeoMap";
 import { useEffect, useMemo, useState } from "react";
 import Icon from "../components/Icon";
 import AppHeader from "../components/AppHeader";
@@ -12,7 +13,7 @@ import { getDefaultFloorForBuilding } from "../utils/buildingMapSelection";
 const QUICK = ["Canteen", "Admin Block", "Seminar Hall", "A203", "ECE Lab", "Mechanical"];
 const SRC = { qr: "QR checkpoint", beacon: "legacy beacon", gps: "GPS", wifi: "Wi-Fi fingerprint" };
 
-export default function Home({ demoMode, floors, places, outdoor, from, to, setFrom, setTo, loc, current, accessible, setAccessible, onScan, onQuick, onPickPerson, onDirections, onSwap, onFaculty, onMaps }) {
+export default function Home({ buildings, demoMode, floors, places, outdoor, from, to, setFrom, setTo, loc, current, accessible, setAccessible, onScan, onQuick, onPickPerson, onDirections, onSwap, onFaculty, onMaps }) {
   const [leaders, setLeaders] = useState([]);
   const [pairId, setPairId] = useState(() => sessionStorage.getItem("campusnav-wifi-session") || "");
   const [pairToken, setPairToken] = useState(() => sessionStorage.getItem("campusnav-wifi-token") || "");
@@ -61,7 +62,7 @@ export default function Home({ demoMode, floors, places, outdoor, from, to, setF
     : loc.tracking && loc.loc?.source === "gps" && loc.loc.buildingId ? "Building Boundary Detected"
       : loc.tracking && loc.loc?.source === "gps" ? "Outdoor GPS Active"
       : loc.wifiStatus === "unavailable" ? "Indoor Position Unavailable"
-        : loc.wifiStatus === "detecting" || loc.tracking ? "Detecting Building" : "Tracking Stopped";
+        : loc.wifiStatus === "detecting" || loc.tracking ? (loc.fix?"Outdoor GPS Active":"Waiting for GPS") : "Tracking Stopped";
   const trackingTone = trackingStatus === "Indoor Wi-Fi Active" || trackingStatus === "Building Boundary Detected" ? "indoor"
     : trackingStatus === "Indoor Position Unavailable" ? "unavailable" : "outdoor";
   const indoorFloor = loc.loc?.source === "wifi"
@@ -82,6 +83,7 @@ export default function Home({ demoMode, floors, places, outdoor, from, to, setF
           <p>Search rooms across campus, choose where you’re going, and follow the route floor by floor.</p>
         </section>
 
+        <GeoMap buildings={buildings} fix={loc.fix} message={loc.gpsMessage}/>
         <section className="dir" aria-label="Directions">
           <div className="dir__row">
             <div className="dir__fields">
@@ -106,8 +108,8 @@ export default function Home({ demoMode, floors, places, outdoor, from, to, setF
           </div>
           {demoMode && loc.loc?.source === "gps" && loc.loc.gps?.rawPosition && (
             <p className="demo-gps-reading">
-              Actual browser GPS reading (not map-aligned): {loc.loc.gps.rawPosition.lat.toFixed(6)}, {loc.loc.gps.rawPosition.lng.toFixed(6)}
-              {" "}±{Math.round(loc.loc.gps.rawPosition.accuracy)} m. This reading stays in this browser and cannot start a mapped route.
+              Device coordinates: {loc.loc.gps.rawPosition.lat.toFixed(6)}, {loc.loc.gps.rawPosition.lng.toFixed(6)}
+              {" "}±{Math.round(loc.loc.gps.rawPosition.accuracy)} m. Use a known start if no road match is available.
             </p>
           )}
 
@@ -195,8 +197,8 @@ export default function Home({ demoMode, floors, places, outdoor, from, to, setF
               </p>
               <div className="home-floor-map">
                 {simulationMode === "indoor" && simulationFloor && simulationNode
-                  ? <FloorMap key={simulationFloor.id} floor={simulationFloor} segment={null} startNode={null} youNode={null} destNode={null}
-                      livePosition={{ x: simulationNode.x, y: simulationNode.y }} />
+                  ? <FloorMap key={simulationFloor.id} floor={simulationFloor} segment={null} startNode={null} youNode={simulationNode} destNode={null}
+                       />
                   : <OutdoorMap map={outdoor} />}
               </div>
             </>
@@ -219,7 +221,7 @@ export default function Home({ demoMode, floors, places, outdoor, from, to, setF
               </div>
             : <OutdoorMap map={outdoor}
                 currentNodeId={loc.loc?.gps?.snappedPosition?.nodeId || loc.loc?.nodeId}
-                livePosition={loc.loc?.source === "gps" ? loc.loc.gps?.rawPosition : null} />}
+                 />}
         </section>
 
         <section className="maps-promo">

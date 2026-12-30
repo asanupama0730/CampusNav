@@ -13,8 +13,8 @@ export async function loadGraph() {
     pool.query("SELECT from_id AS `from`, to_id AS `to`, distance, type, step_free AS stepFree FROM edges"),
     pool.query("SELECT id, node_id AS nodeId FROM beacons"),
     pool.query("SELECT id, kind, name, schematic_x AS x, schematic_y AS y, building_id AS buildingId, verification_status AS verificationStatus FROM outdoor_nodes"),
-    pool.query("SELECT from_id AS `from`, to_id AS `to`, distance, edge_type AS type, `accessible` AS stepFree FROM outdoor_edges"),
-    pool.query("SELECT from_id AS `from`, to_id AS `to`, distance, type, step_free AS stepFree, building_id AS buildingId, floor_id AS floorId FROM navigation_edges"),
+    pool.query("SELECT from_id AS `from`, to_id AS `to`, distance, edge_type AS type, `accessible` AS stepFree, verification_status AS verificationStatus FROM outdoor_edges"),
+    pool.query("SELECT from_id AS `from`, to_id AS `to`, distance, type, step_free AS stepFree, building_id AS buildingId, floor_id AS floorId, verification_status AS verificationStatus FROM navigation_edges"),
   ]);
   const indoor = nodes.map((n) => ({ ...n, x: Number(n.x), y: Number(n.y), name: n.name ?? undefined, via: n.via ?? undefined, viaType: n.viaType ?? undefined }));
   const outdoor = outdoorNodes.map((n) => ({
@@ -33,8 +33,14 @@ export async function loadGraph() {
     nodeMap: Object.fromEntries(nodeList.map((n) => [n.id, n])),
     edges: [
       ...edges.map((e) => ({ from: e.from, to: e.to, type: e.type, distance: Number(e.distance), accessible: !!e.stepFree })),
-      ...outdoorEdges.map((e) => ({ from: e.from, to: e.to, type: e.type, distance: Number(e.distance), accessible: !!e.stepFree })),
-      ...navigationEdges.map((e) => ({ from: e.from, to: e.to, type: e.type, distance: Number(e.distance), accessible: !!e.stepFree })),
+      ...outdoorEdges.map((e) => ({
+        from: e.from, to: e.to, type: e.type, distance: Number(e.distance), accessible: !!e.stepFree,
+        verificationStatus: e.verificationStatus, distanceEstimated: e.verificationStatus !== "verified",
+      })),
+      ...navigationEdges.map((e) => ({
+        from: e.from, to: e.to, type: e.type, distance: Number(e.distance), accessible: !!e.stepFree,
+        verificationStatus: e.verificationStatus, distanceEstimated: e.verificationStatus !== "verified",
+      })),
     ],
     beacons: Object.fromEntries(beacons.map((b) => [b.id, b.nodeId])),
   };

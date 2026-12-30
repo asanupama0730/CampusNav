@@ -1,3 +1,4 @@
+import {traceCorridors} from "../utils/corridors";
 import { useEffect, useRef, useState } from "react";
 import Icon, { Glyph } from "./Icon";
 
@@ -68,7 +69,7 @@ export default function FloorMap({ floor, segment, startNode, youNode, destNode,
   const svgRef = useRef(null);
   const ptrs = useRef(new Map());
   const byId = Object.fromEntries(floor.nodes.map((n) => [n.id, n]));
-  const pts = segment?.nodeIds.map((id) => byId[id]).filter(Boolean) ?? [];
+  const pts = traceCorridors(segment?.nodeIds.map((id) => byId[id]).filter(Boolean) ?? []);
   const last = pts[pts.length - 1], first = pts[0];
 
   const fit = () => {
@@ -151,7 +152,7 @@ export default function FloorMap({ floor, segment, startNode, youNode, destNode,
       <div className="map__legend" aria-label="Map symbols">
         <span><i className="sym sym--stairs"><Icon name="stairs" size={14} /></i>Stairs</span>
         <span><i className="sym sym--lift"><Icon name="lift" size={14} /></i>Lift</span>
-        <span><i className="sym sym--you" />You</span>
+        {youNode && <span><i className="sym sym--you" />Preview</span>}
         <span><i className="sym sym--dest"><Icon name="pin" size={14} /></i>Destination</span>
       </div>
       <div className="map__controls">

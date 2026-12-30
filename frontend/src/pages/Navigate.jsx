@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import GeoMap from "../components/GeoMap";
+import {useJourney} from "../hooks/useJourney";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "../components/Icon";
 import AppHeader from "../components/AppHeader";
 import FloorMap from "../components/FloorMap";
 import FloorTabs from "../components/FloorTabs";
 import RouteSheet from "../components/RouteSheet";
 import OutdoorMap from "../components/OutdoorMap";
-import MapStatusBanner from "../components/MapStatusBanner";
+
 import { getOutdoorMap, getRoute } from "../services/api";
 
 const HOP_MS = 1300;
@@ -25,13 +27,17 @@ function HopOverlay({ hop, floors }) {
   );
 }
 
-export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, from, to, accessible, onAccessible, onBack }) {
+export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, from:origin, to, buildings, loc, onScan, accessible, onAccessible, onBack }) {
+  const [sim,setSim]=useState(null);
+  const {from,state,next,resume,leg,geographic,setGeographic}=useJourney(origin,to,floors,buildings,loc,accessible,sim!=null);
   const [route, setRoute] = useState(null);
   const [status, setStatus] = useState("loading");
-  const [floorId, setFloorId] = useState(from.floorId);
+  const [floorId, setFloorId] = useState(from.floorId ?? null);
+  const [segmentIndex, setSegmentIndex] = useState(null);
   const [attempt, setAttempt] = useState(0);
+  const hopTimer = useRef();
   const [hop, setHop] = useState(null);
-  const [sim, setSim] = useState(null);
+
   const [outdoor, setOutdoor] = useState(initialOutdoor);
 
   const nodeMap = useMemo(() => Object.fromEntries([
@@ -45,57 +51,94 @@ export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, fr
 
   useEffect(() => {
     let cancelled = false;
+    setRoute(null); setSegmentIndex(null); setFloorId(from.floorId ?? null);
     setStatus("loading"); setSim(null); setHop(null);
     getRoute({ startNodeId: from.nodeId, endNodeId: to.nodeId, accessible })
       .then((r) => {
         if (cancelled) return;
         if (!r.found) { setRoute(null); setStatus("noroute"); return; }
-        setRoute(r); setStatus("ready"); setFloorId(r.segments[0].floorId ?? null);
+        setRoute(r); setStatus("ready"); setSegmentIndex(0); setFloorId(r.segments[0].floorId ?? null);
       })
       .catch(() => !cancelled && setStatus("error"));
-    return () => { cancelled = true; };
+    return () => { cancelled = true; clearTimeout(hopTimer.current); };
   }, [from.nodeId, to.nodeId, accessible, attempt]);
 
   // show the symbol, then bring up the next floor's map
   const hopTo = (exit, after) => {
     setHop(exit);
-    setTimeout(() => { setFloorId(exit.toFloorId); setHop(null); after?.(); }, HOP_MS);
+    hopTimer.current = setTimeout(() => {
+      const next = route?.segments.findIndex((item) => item.floorId === exit.toFloorId) ?? -1;
+      if (next >= 0) setSegmentIndex(next);
+      setFloorId(exit.toFloorId);
+      setHop(null);
+      after?.();
+    }, HOP_MS);
   };
 
-  // "Preview the walk": the blue dot walks the route and changes floor at stairs / lift
+  // This is a simulated route preview; it does not use or change live location tracking.
   useEffect(() => {
     if (sim == null || !route || hop) return;
-    if (sim >= route.nodeIds.length - 1) { const t = setTimeout(() => setSim(null), 1800); return () => clearTimeout(t); }
+    if (sim >= route.nodeIds.length - 1) { const t = setTimeout(() => selectSegment(0), 1800); return () => clearTimeout(t); }
     const cur = nodeMap[route.nodeIds[sim]], nxt = nodeMap[route.nodeIds[sim + 1]];
     const t = setTimeout(() => {
-      if (nxt.floorId !== cur.floorId && (nxt.floorId || cur.floorId)) {
-        const seg = route.segments.find((s) => s.nodeIds.includes(cur.id));
-        if (seg?.exit && ["stairs", "lift"].includes(seg.exit.type)) hopTo(seg.exit, () => setSim((i) => i + 1));
-        else setSim((i) => i + 1);
+      const currentIndex = route.segments.findIndex((item) => item.nodeIds.includes(cur.id));
+      const nextIndex = route.segments.findIndex((item) => item.nodeIds.includes(nxt.id));
+      if (nextIndex !== currentIndex && nextIndex >= 0) {
+        const transition = route.segments[currentIndex]?.exit;
+        if (transition && ["stairs", "lift"].includes(transition.type)) {
+          hopTo({ ...transition, toFloorId: route.segments[nextIndex].floorId }, () => setSim((i) => i + 1));
+        } else {
+          setSegmentIndex(nextIndex);
+          setFloorId(route.segments[nextIndex].floorId);
+          setSim((i) => i + 1);
+        }
       } else setSim(sim + 1);
     }, sim === 0 ? 500 : 520);
     return () => clearTimeout(t);
   }, [sim, route, hop]); // eslint-disable-line
 
   const toggleSim = () => {
-    if (sim != null) return setSim(null);
-    setFloorId(nodeMap[route.nodeIds[0]].floorId); setSim(0);
+    if (sim != null) return selectSegment(0);
+    const firstIndex = route.segments.findIndex((item) => item.nodeIds.includes(route.nodeIds[0]));
+    setSegmentIndex(firstIndex);
+    setFloorId(route.segments[firstIndex].floorId);
+    setSim(0);
   };
 
+  const stopPreview = () => {
+    clearTimeout(hopTimer.current);
+    setHop(null);
+    setSim(null);
+  };
+  const selectSegment = (index) => {
+    if (!route?.segments[index]) return;
+    stopPreview();
+    setSegmentIndex(index);
+    setFloorId(route.segments[index].floorId);
+  };
+  const selectFloor = (id) => {
+    const index = route?.segments.findIndex((item) => item.floorId === id) ?? -1;
+    stopPreview();
+    setSegmentIndex(index >= 0 ? index : null);
+    setFloorId(id);
+  };
   const floor = floors.find((f) => f.id === floorId) ?? null;
-  const segIndex = route ? route.segments.findIndex((s) => s.floorId === floorId) : -1;
-  const segment = segIndex >= 0 ? route.segments[segIndex] : null;
-  const prevFloorId = segIndex > 0 ? route.segments[segIndex - 1]?.floorId : null;
+  const segIndex = segmentIndex ?? -1;
+  const segment = segIndex >= 0 ? route?.segments[segIndex] ?? null : null;
+  const prevFloorId = segIndex > 0 ? route?.segments[segIndex - 1]?.floorId : null;
   const prevFloor = segment?.entry && prevFloorId ? floors.find((f) => f.id === prevFloorId)?.name : null;
   const startNode = nodeMap[from.nodeId], destNode = nodeMap[to.nodeId];
-  const youRaw = sim != null && route ? nodeMap[route.nodeIds[sim]] : from.current ? startNode : null;
+  const youRaw = sim != null && route ? nodeMap[route.nodeIds[sim]] : null;
   const youNode = youRaw?.floorId === floorId ? youRaw : null;
   const exit = ["stairs", "lift"].includes(segment?.exit?.type) ? segment.exit : null;
+  const outdoorRouteNodeIds = route?.nodeIds.filter((id) => nodeMap[id]?.floorId == null) ?? [];
+  const outdoorStartNodeId = outdoorRouteNodeIds[0] ?? null;
+  const outdoorEndNodeId = outdoorRouteNodeIds[outdoorRouteNodeIds.length - 1] ?? null;
 
   return (
     <div className="nav">
       <AppHeader left={<button className="icon-btn icon-btn--glass" onClick={onBack} aria-label="Back to search"><Icon name="back" /></button>} />
-      {demoMode && <MapStatusBanner />}
+
       <div className="routebar">
         <span className="routebar__rail"><Icon name={from.current ? "myLocation" : "originDot"} size={18} /><i /><Icon name="pin" size={18} /></span>
         <span className="routebar__txt">
@@ -103,19 +146,30 @@ export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, fr
           <span><b>{to.title}</b><small>{to.subtitle}</small></span>
         </span>
       </div>
-      <div className="nav__tabs"><FloorTabs floors={floors} active={floorId} onChange={setFloorId} marked={route?.segments.map((s) => s.floorId).filter(Boolean)} /></div>
+      <div className="nav__tabs">
+        <div className="journey-state" data-mode={state.mode}>
+          <strong>{sim!=null?"Simulated preview":state.mode==="ENTRY_PENDING"?"Approaching entrance":state.mode==="EXIT_PENDING"?"Checking exit":state.building?"Indoor guidance":loc.fix?"Outdoor GPS":"Checkpoint guidance"}</strong>
+          {state.mode==="LOCATION_UNCERTAIN" && sim==null && <small>{loc.gpsMessage || "Location uncertain"}</small>}
+          {sim==null && loc.fix && !state.building && (!geographic || floor) && <small>GPS +/-{Math.round(loc.fix.accuracy)} m</small>}
+          {floor && <small>{floor.buildingName} &middot; {floor.name}</small>}
+          {!floor && sim==null && <button onClick={()=>setGeographic(!geographic)}>{geographic?"Campus plan":"GPS map"}</button>}
+          {sim==null && <>
+            {state.building ? <button onClick={()=>resume(null)}>Confirm exit</button> :
+              next && <button onClick={()=>resume(next)}>I entered {floors.find(f=>f.buildingId===next)?.buildingName}</button>}
+            <button onClick={onScan}>Scan QR</button>
+          </>}
+        </div>
+        <FloorTabs floors={floors} active={floorId} onChange={selectFloor} marked={route?.segments.map((s) => s.floorId).filter(Boolean)} /></div>
 
       <div className="nav__stage">
         {floor ? <FloorMap floor={floor} segment={segment} destRoomId={to.roomId}
           transition={exit ? `${exit.type === "lift" ? "Lift" : exit.name} ${exit.dir === "up" ? "▲" : "▼"} ${floors.find((f) => f.id === exit.toFloorId).name.replace(" floor", "")}` : null}
           arrival={prevFloor ? `Arrive from ${prevFloor}` : null}
           startNode={startNode.floorId === floorId ? startNode : null} youNode={youNode}
-          destNode={destNode.floorId === floorId ? destNode : null}
-          livePosition={from.source === "wifi" && from.floorId === floorId ? from.indoorPosition : null} />
-          : <OutdoorMap map={outdoor} routeNodeIds={segment?.nodeIds ?? []}
-              currentNodeId={youNode?.id || (floorId === null ? startNode?.id : null)}
-              livePosition={from.current && from.source === "gps" ? from.gps?.rawPosition : null}
-              className="campus-map--navigation" />}
+          destNode={destNode.floorId === floorId ? destNode : null} livePosition={sim==null && loc.wifiStatus==="active" && from.source === "wifi" && from.floorId === floorId ? from.indoorPosition : null} />
+          : geographic && sim==null ? <GeoMap fix={loc.fix} leg={leg} buildings={buildings} message={loc.gpsMessage}/> : <OutdoorMap map={outdoor} routeNodeIds={segment?.nodeIds ?? []} currentNodeId={youNode?.id ?? null}
+            routeStartNodeId={outdoorStartNodeId} routeEndNodeId={outdoorEndNodeId}
+            className="campus-map--navigation" />}
         {exit && !hop && (
           <button className={`hopfab hopfab--${exit.type}`} onClick={() => hopTo(exit)}>
             <Icon name={exit.type} size={22} />
@@ -126,8 +180,17 @@ export default function Navigate({ demoMode, floors, outdoor: initialOutdoor, fr
         {hop && <HopOverlay hop={hop} floors={floors} />}
       </div>
 
-      <RouteSheet floors={floors} dest={to} route={route} status={status} accessible={accessible}
-        liveTracking={from.current} onAccessible={onAccessible} onStep={setFloorId} onClose={onBack} onRetry={() => setAttempt((a) => a + 1)}
+      <RouteSheet roadOnly={from.source==="gps" && from.nodeId===to.nodeId} floors={floors} dest={to} route={route} status={status} accessible={accessible}
+        activeSegmentIndex={segIndex} approach={sim!=null ? null : state.building ? "Indoor guidance from checkpoint. Follow the floor steps." :
+          leg ? (leg.distance<15?"Near the end of the mapped road approach. ":"")+(leg.pending?"Checking deviation. ":leg.rerouted?"Route updated. ":"")+"Estimated road approach: "+Math.round(leg.distance)+" m remaining. Confirm access from the road. Plan distances are separate." :
+          "No reliable road match. Showing estimated checkpoint directions."}
+        liveTracking={false} onAccessible={onAccessible}
+        onStep={(step) => {
+          const index = route?.segments.findIndex((item) => item.nodeIds.includes(step.nodeId)) ?? -1;
+          if (index >= 0) selectSegment(index);
+          else selectFloor(step.floorId);
+        }}
+        onSegmentChange={selectSegment} onClose={onBack} onRetry={() => setAttempt((a) => a + 1)}
         onSim={toggleSim} simulating={sim != null} />
     </div>
   );
